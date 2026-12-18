@@ -44,6 +44,28 @@ def test_all_verbs_have_templates(ccg: CompleteConjugator):
     assert len(missing_templates) == 0
 
 
+@pytest.mark.parametrize(
+    "verb,expected",
+    [
+        ("contar", "nós contámos"),
+        ("pensar", "nós pensámos"),
+        ("chegar", "nós chegámos"),
+        ("passar", "nós passámos"),
+        ("deixar", "nós deixámos"),
+        ("ajudar", "nós ajudámos"),
+        ("cantar", "nós cantámos"),
+        ("comprar", "nós comprámos"),
+    ],
+)
+def test_regular_ar_preterito_perfeito_nos(
+    ccg: CompleteConjugator, verb: str, expected: str
+):
+    conjugation = ccg.conjugate_mood_tense(
+        verb, Moods.pt.Indicativo, Tenses.pt.PretéritoPerfeito
+    )
+    assert conjugation[5][0] == expected
+
+
 def test_conjugate_ter_subjuntivo_preterito_perfeito(ccg: CompleteConjugator):
     tc = ccg.conjugate_mood_tense(
         "ter", Moods.pt.Subjuntivo, Tenses.pt.PretéritoPerfeito
