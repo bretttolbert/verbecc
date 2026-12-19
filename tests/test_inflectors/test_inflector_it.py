@@ -267,6 +267,57 @@ def test_passato_prossimo(
 @pytest.mark.parametrize(
     "infinitive,expected_result",
     [
+        ("vedere", "lui ha visto/veduto"),
+        ("prevedere", "lui ha previsto/preveduto"),
+        ("rivedere", "lui ha rivisto/riveduto"),
+        ("intravedere", "lui ha intravisto/intraveduto"),
+        ("cuocere", "lui ha cotto/cociuto"),
+        ("perdere", "lui ha perso/perduto"),
+        ("apparire", "lui è apparso/apparito"),
+        ("comparire", "lui è comparso/comparito"),
+        ("scomparire", "lui è scomparso/scomparito"),
+    ],
+)
+def test_passato_prossimo_prefers_standard_participle(
+    ccg: CompleteConjugator, infinitive: str, expected_result: str
+):
+    tc = ccg.conjugate_mood_tense(
+        infinitive, Moods.it.Indicativo, Tenses.it.PassatoProssimo
+    )
+    assert [c[0] for c in tc if c[0].startswith("lui ")] == [expected_result]
+
+
+@pytest.mark.parametrize(
+    "infinitive,expected_result",
+    [
+        ("restare", "lui è restato"),
+        ("apparire", "lui è apparso/apparito"),
+        ("comparire", "lui è comparso/comparito"),
+        ("scomparire", "lui è scomparso/scomparito"),
+        ("sparire", "lui è sparito"),
+        ("piacere", "lui è piaciuto"),
+        ("sembrare", "lui è sembrato"),
+        ("bastare", "lui è bastato"),
+        ("risultare", "lui è risultato"),
+        ("esistere", "lui è esistito"),
+        ("riuscire", "lui è riuscito"),
+        ("occorrere", "lui è occorso"),
+        ("parere", "lui è parso/paruto"),
+        ("bisognare", "lui è bisognato"),
+    ],
+)
+def test_passato_prossimo_uses_essere(
+    ccg: CompleteConjugator, infinitive: str, expected_result: str
+):
+    tc = ccg.conjugate_mood_tense(
+        infinitive, Moods.it.Indicativo, Tenses.it.PassatoProssimo
+    )
+    assert [c[0] for c in tc if c[0].startswith("lui ")] == [expected_result]
+
+
+@pytest.mark.parametrize(
+    "infinitive,expected_result",
+    [
         (
             "alzarsi",
             [

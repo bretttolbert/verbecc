@@ -582,9 +582,9 @@
 	<Infinito>
 		<gerundio>
 			<p><i>ire</i></p>
-			<p><i>ito/apparso</i></p>
+			<p><i>so/apparito</i></p>
 			<p><i>endo</i></p>
-			<p><i>ito/apparso</i></p>
+			<p><i>so/apparito</i></p>
 		</gerundio>
 	</Infinito>
 	<Participio>
@@ -592,10 +592,10 @@
 			<p><i>ente</i></p>
 		</participio-presente>
 		<participio-passato>
-			<p><i>ito/apparso</i></p>
-			<p><i>ita/apparsa</i></p>
-			<p><i>iti/apparsi</i></p>
-			<p><i>ite/apparse</i></p>
+			<p><i>so/apparito</i></p>
+			<p><i>sa/apparita</i></p>
+			<p><i>si/appariti</i></p>
+			<p><i>se/apparite</i></p>
 		</participio-passato>
 	</Participio>
 </template>
@@ -3002,9 +3002,9 @@
 	<Infinito>
 		<gerundio>
 			<p><i>uocere</i></p>
-			<p><i>ociuto/cotto</i></p>
+			<p><i>otto/cociuto</i></p>
 			<p><i>ocendo/cuocendo</i></p>
-			<p><i>ociuto/cotto</i></p>
+			<p><i>otto/cociuto</i></p>
 		</gerundio>
 	</Infinito>
 	<Participio>
@@ -3012,10 +3012,10 @@
 			<p><i>ocente/cuocente</i></p>
 		</participio-presente>
 		<participio-passato>
-			<p><i>ociuto/cotto</i></p>
-			<p><i>ociuta/cotta</i></p>
-			<p><i>ociuti/cotti</i></p>
-			<p><i>ociute/cotte</i></p>
+			<p><i>otto/cociuto</i></p>
+			<p><i>otta/cociuta</i></p>
+			<p><i>otti/cociuti</i></p>
+			<p><i>otte/cociute</i></p>
 		</participio-passato>
 	</Participio>
 </template>
@@ -6192,9 +6192,9 @@
 	<Infinito>
 		<gerundio>
 			<p><i>ere</i></p>
-			<p><i>o/perduto</i></p>
+			<p><i>-so/perduto</i></p>
 			<p><i>endo</i></p>
-			<p><i>o/perduto</i></p>
+			<p><i>-so/perduto</i></p>
 		</gerundio>
 	</Infinito>
 	<Participio>
@@ -6202,10 +6202,10 @@
 			<p><i>ente</i></p>
 		</participio-presente>
 		<participio-passato>
-			<p><i>o/perduto</i></p>
-			<p><i>a/perduta</i></p>
-			<p><i>i/perduti</i></p>
-			<p><i>e/perdute</i></p>
+			<p><i>-so/perduto</i></p>
+			<p><i>-sa/perduta</i></p>
+			<p><i>-si/perduti</i></p>
+			<p><i>-se/perdute</i></p>
 		</participio-passato>
 	</Participio>
 </template>
@@ -9492,9 +9492,9 @@
 	<Infinito>
 		<gerundio>
 			<p><i>edere</i></p>
-			<p><i>eduto/visto</i></p>
+			<p><i>isto/veduto</i></p>
 			<p><i>edendo</i></p>
-			<p><i>eduto/visto</i></p>
+			<p><i>isto/veduto</i></p>
 		</gerundio>
 	</Infinito>
 	<Participio>
@@ -9502,10 +9502,10 @@
 			<p><i>edente/veggente</i></p>
 		</participio-presente>
 		<participio-passato>
-			<p><i>eduto/visto</i></p>
-			<p><i>eduta/vista</i></p>
-			<p><i>eduti/visti</i></p>
-			<p><i>edute/viste</i></p>
+			<p><i>isto/veduto</i></p>
+			<p><i>ista/veduta</i></p>
+			<p><i>isti/veduti</i></p>
+			<p><i>iste/vedute</i></p>
 		</participio-passato>
 	</Participio>
 </template>
@@ -17522,9 +17522,9 @@
 	<Infinito>
 		<gerundio>
 			<p><i>ire</i></p>
-			<p><i>ito/comparso</i></p>
+			<p><i>so/comparito</i></p>
 			<p><i>endo</i></p>
-			<p><i>ito/comparso</i></p>
+			<p><i>so/comparito</i></p>
 		</gerundio>
 	</Infinito>
 	<Participio>
@@ -17532,10 +17532,10 @@
 			<p><i>ente</i></p>
 		</participio-presente>
 		<participio-passato>
-			<p><i>ito/comparso</i></p>
-			<p><i>ita/comparsa</i></p>
-			<p><i>iti/comparsi</i></p>
-			<p><i>ite/comparse</i></p>
+			<p><i>so/comparito</i></p>
+			<p><i>sa/comparita</i></p>
+			<p><i>si/compariti</i></p>
+			<p><i>se/comparite</i></p>
 		</participio-passato>
 	</Participio>
 </template>
@@ -33362,9 +33362,9 @@
 	<Infinito>
 		<gerundio>
 			<p><i>edere</i></p>
-			<p><i>eduto/intravisto</i></p>
+			<p><i>isto/intraveduto</i></p>
 			<p><i>edendo</i></p>
-			<p><i>eduto/intravisto</i></p>
+			<p><i>isto/intraveduto</i></p>
 		</gerundio>
 	</Infinito>
 	<Participio>
@@ -33372,10 +33372,10 @@
 			<p><i>edente/intraveggente</i></p>
 		</participio-presente>
 		<participio-passato>
-			<p><i>eduto/intravisto</i></p>
-			<p><i>eduta/intravista</i></p>
-			<p><i>eduti/intravisti</i></p>
-			<p><i>edute/intraviste</i></p>
+			<p><i>isto/intraveduto</i></p>
+			<p><i>ista/intraveduta</i></p>
+			<p><i>isti/intraveduti</i></p>
+			<p><i>iste/intravedute</i></p>
 		</participio-passato>
 	</Participio>
 </template>
@@ -40072,9 +40072,9 @@
 	<Infinito>
 		<gerundio>
 			<p><i>edere</i></p>
-			<p><i>eduto/previsto</i></p>
+			<p><i>isto/preveduto</i></p>
 			<p><i>edendo</i></p>
-			<p><i>eduto/previsto</i></p>
+			<p><i>isto/preveduto</i></p>
 		</gerundio>
 	</Infinito>
 	<Participio>
@@ -40082,10 +40082,10 @@
 			<p><i>edente</i></p>
 		</participio-presente>
 		<participio-passato>
-			<p><i>eduto/previsto</i></p>
-			<p><i>eduta/prevista</i></p>
-			<p><i>eduti/previsti</i></p>
-			<p><i>edute/previste</i></p>
+			<p><i>isto/preveduto</i></p>
+			<p><i>ista/preveduta</i></p>
+			<p><i>isti/preveduti</i></p>
+			<p><i>iste/prevedute</i></p>
 		</participio-passato>
 	</Participio>
 </template>
@@ -53052,9 +53052,9 @@
 	<Infinito>
 		<gerundio>
 			<p><i>edere</i></p>
-			<p><i>eduto/rivisto</i></p>
+			<p><i>isto/riveduto</i></p>
 			<p><i>edendo</i></p>
-			<p><i>eduto/rivisto</i></p>
+			<p><i>isto/riveduto</i></p>
 		</gerundio>
 	</Infinito>
 	<Participio>
@@ -53062,10 +53062,10 @@
 			<p><i>edente/riveggente</i></p>
 		</participio-presente>
 		<participio-passato>
-			<p><i>eduto/rivisto</i></p>
-			<p><i>eduta/rivista</i></p>
-			<p><i>eduti/rivisti</i></p>
-			<p><i>edute/riviste</i></p>
+			<p><i>isto/riveduto</i></p>
+			<p><i>ista/riveduta</i></p>
+			<p><i>isti/riveduti</i></p>
+			<p><i>iste/rivedute</i></p>
 		</participio-passato>
 	</Participio>
 </template>
@@ -55142,9 +55142,9 @@
 	<Infinito>
 		<gerundio>
 			<p><i>ire</i></p>
-			<p><i>ito/scomparso</i></p>
+			<p><i>so/scomparito</i></p>
 			<p><i>endo</i></p>
-			<p><i>ito/scomparso</i></p>
+			<p><i>so/scomparito</i></p>
 		</gerundio>
 	</Infinito>
 	<Participio>
@@ -55152,10 +55152,10 @@
 			<p><i>ente</i></p>
 		</participio-presente>
 		<participio-passato>
-			<p><i>ito/scomparso</i></p>
-			<p><i>ita/scomparsa</i></p>
-			<p><i>iti/scomparsi</i></p>
-			<p><i>ite/scomparse</i></p>
+			<p><i>so/scomparito</i></p>
+			<p><i>sa/scomparita</i></p>
+			<p><i>si/scompariti</i></p>
+			<p><i>se/scomparite</i></p>
 		</participio-passato>
 	</Participio>
 </template>
