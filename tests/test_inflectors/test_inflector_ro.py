@@ -303,6 +303,23 @@ def test_inflector_ro_conjugate_mood_tense_str_only(
 
 
 @pytest.mark.parametrize(
+    "infinitive,expected_result",
+    [
+        ("merge", ["mergi", "mergeţi"]),
+        ("trece", ["treci", "treceţi"]),
+        ("tăcea", ["taci", "tăceţi"]),
+    ],
+)
+def test_inflector_ro_imperative_2sg_exceptions(
+    ccg: CompleteConjugator, infinitive: str, expected_result: list[str]
+):
+    tc = ccg.conjugate_mood_tense(
+        infinitive, Moods.ro.Imperativ, Tenses.ro.Imperativ
+    )
+    assert [c[0] for c in tc] == expected_result
+
+
+@pytest.mark.parametrize(
     "infinitive,mood,tense,expected_result",
     [
         (

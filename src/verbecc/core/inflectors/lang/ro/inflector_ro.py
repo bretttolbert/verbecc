@@ -48,6 +48,28 @@ class InflectorRo(Inflector):
             return "nu " + s
         return s
 
+    def add_reflexive_pronoun_or_pronoun_suffix_if_applicable(
+        self,
+        s: str,
+        is_reflexive: bool,
+        mood: Mood,
+        tense: Tense,
+        person: Person,
+        number: Number,
+        gender: Gender,
+        pronoun: Optional[Pronoun],
+    ) -> str:
+        if (
+            mood == Moods.ro.Imperativ
+            and tense == Tenses.ro.Imperativ
+            and person == Person.Second
+            and number == Number.Singular
+        ):
+            s = {"merge": "mergi", "trece": "treci", "tace": "taci"}.get(s, s)
+        return super().add_reflexive_pronoun_or_pronoun_suffix_if_applicable(
+            s, is_reflexive, mood, tense, person, number, gender, pronoun
+        )
+
     """TODO: There are two types of reflexive verbs in Romanian:
     preceded by the reflexive pronouns “se” (in the accusative) and “și” (in the dative).
     """
