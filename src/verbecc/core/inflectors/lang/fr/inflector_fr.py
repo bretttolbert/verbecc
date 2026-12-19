@@ -231,6 +231,7 @@ class InflectorFr(Inflector):
         mood: Optional[Mood] = None,
         tense: Optional[Tense] = None,
         reflexive: bool = False,
+        aspirate_h: bool = False,
     ) -> str:
         """
         Combine the pronoun with the verb conjugation.
@@ -245,7 +246,9 @@ class InflectorFr(Inflector):
         ret = ""
         if (
             pronoun != "elle" and pronoun.endswith("e")
-        ) and string_utils.starts_with_vowel(conj, h_is_vowel=True):
+        ) and string_utils.starts_with_vowel(
+            conj, h_is_vowel=not (aspirate_h and conj.lower().startswith("h"))
+        ):
             ret += pronoun[:-1] + "'"
         else:
             ret += pronoun + " "

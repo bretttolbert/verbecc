@@ -35,6 +35,7 @@ class TenseConjugatorSimple(AbstractConjugator):
         is_reflexive: bool = False,
         conjugate_pronouns: bool = True,
         modify_stem_strip_accents: bool = False,
+        aspirate_h: bool = False,
     ) -> TenseConjugation:
         """
         primary_tense: if this is being conjugated as
@@ -98,6 +99,7 @@ class TenseConjugatorSimple(AbstractConjugator):
                         is_reflexive,
                         primary_tense,
                         tense_conjugated_with_pronoun,
+                        aspirate_h,
                     )
                 )
         if len(ret) == 0:
