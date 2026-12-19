@@ -30,6 +30,20 @@ VERBS_CONJUGATED_WITH_ESSERE = [
     "crescere",
     "morire",
     "nascere",
+    "apparire",
+    "bastare",
+    "bisognare",
+    "comparire",
+    "esistere",
+    "occorrere",
+    "parere",
+    "piacere",
+    "restare",
+    "risultare",
+    "riuscire",
+    "scomparire",
+    "sembrare",
+    "sparire",
 ]
 
 
