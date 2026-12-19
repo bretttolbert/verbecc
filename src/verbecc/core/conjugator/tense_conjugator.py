@@ -85,6 +85,7 @@ class TenseConjugator(AbstractConjugator):
                 mood_key,
                 tense_key,
                 tense_template,
+                aspirate_h=co.verb.aspirate_h,
                 is_reflexive=co.is_reflexive,
                 modify_stem_strip_accents=bool(
                     co.template.modify_stem == "strip-accents"
