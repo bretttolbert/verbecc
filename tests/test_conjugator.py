@@ -109,6 +109,15 @@ def test_conjugate_passe_compose_with_avoir(ccg: CompleteConjugator):
     ]
 
 
+def test_conjugate_passe_compose_impersonal_neiger(ccg: CompleteConjugator):
+    tc = ccg.conjugate_mood_tense("neiger", Moods.fr.Indicatif, Tenses.fr.PasséComposé)
+    assert [c[0] for c in tc] == [
+        "il a neigé",
+        "elle a neigé",
+        "on a neigé",
+    ]
+
+
 def test_conjugate_passe_compose_with_etre(ccg: CompleteConjugator):
     tc = ccg.conjugate_mood_tense("aller", Moods.fr.Indicatif, Tenses.fr.PasséComposé)
     assert [c[0] for c in tc] == [
