@@ -3,7 +3,6 @@ from typing import Optional
 
 from verbecc.core.conjugator.conjugation_object import ConjugationObjects
 from verbecc.core.defs.constants import grammar_defines
-from verbecc.core.defs.types.data.person_ending import PersonEnding
 from verbecc.core.defs.types.gender import Gender
 from verbecc.core.defs.types.number import Number
 from verbecc.core.defs.types.person import Person
@@ -62,13 +61,6 @@ class TenseConjugatorCompound(AbstractConjugator):
         aux_tense_template = copy.deepcopy(
             aux_co.template.mood_templates[aux_mood].tense_templates[aux_tense]
         )
-        aux_person_endings: list[PersonEnding] = []
-        for aux_pe in aux_tense_template.person_endings:
-            if aux_pe.person is not None and aux_pe.person in [
-                pe.person for pe in person_endings if pe.person is not None
-            ]:
-                aux_person_endings.append(aux_pe)
-        aux_tense_template.person_endings = aux_person_endings
         aux_conj = self._tense_conjugator_simple.conjugate_simple_mood_tense(
             aux_co.verb_stem,
             aux_mood,  # todo: investigate (used to be "")
@@ -81,6 +73,17 @@ class TenseConjugatorCompound(AbstractConjugator):
                 and tense
                 not in self._inflector.get_tenses_conjugated_without_pronouns()
             ),
+        )
+        person_numbers = {
+            (pe.person, pe.number) for pe in person_endings if pe.person is not None
+        }
+        aux_conj = TenseConjugation(
+            aux_tense,
+            [
+                aux_pc
+                for aux_pc in aux_conj
+                if (aux_pc.get_person(), aux_pc.get_number()) in person_numbers
+            ],
         )
         # need to skip conjugating primary verb for certain tenses e.g. romanian viitor-1
         ret = self._conjugate_compound_primary_verb(

@@ -302,6 +302,20 @@ def test_inflector_ro_conjugate_mood_tense_str_only(
     assert [c[0] for c in tc] == expected_result
 
 
+def test_inflector_ro_compound_keeps_forms_for_misclassified_present(ccg: CompleteConjugator):
+    tc = ccg.conjugate_mood_tense("aprova", Moods.ro.Indicativ, Tenses.ro.PerfectCompus)
+    assert [c[0] for c in tc] == [
+        "eu am aprovat",
+        "tu ai aprovat",
+        "el a aprovat",
+        "ea a aprovat",
+        "noi am aprovat",
+        "voi aţi aprovat",
+        "ei au aprovat",
+        "ele au aprovat",
+    ]
+
+
 @pytest.mark.parametrize(
     "infinitive,mood,tense,expected_result",
     [
