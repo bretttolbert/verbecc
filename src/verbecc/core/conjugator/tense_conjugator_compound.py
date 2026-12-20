@@ -74,17 +74,22 @@ class TenseConjugatorCompound(AbstractConjugator):
                 not in self._inflector.get_tenses_conjugated_without_pronouns()
             ),
         )
-        person_numbers = {
-            (pe.person, pe.number) for pe in person_endings if pe.person is not None
-        }
-        aux_conj = TenseConjugation(
-            aux_tense,
-            [
-                aux_pc
-                for aux_pc in aux_conj
-                if (aux_pc.get_person(), aux_pc.get_number()) in person_numbers
-            ],
-        )
+        if self._inflector.private_is_impersonal_verb(co.infinitive) or (
+            mood == self._inflector.get_imperative_mood() and not person_endings
+        ):
+            person_numbers = {
+                (pe.person, pe.number)
+                for pe in person_endings
+                if pe.person is not None
+            }
+            aux_conj = TenseConjugation(
+                aux_tense,
+                [
+                    aux_pc
+                    for aux_pc in aux_conj
+                    if (aux_pc.get_person(), aux_pc.get_number()) in person_numbers
+                ],
+            )
         # need to skip conjugating primary verb for certain tenses e.g. romanian viitor-1
         ret = self._conjugate_compound_primary_verb(
             co,
