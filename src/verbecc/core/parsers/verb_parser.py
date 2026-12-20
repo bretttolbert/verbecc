@@ -39,4 +39,9 @@ class VerbParser(Parser):
             raise VerbsParserError(
                 "Error parsing {}: {}".format(xml_element_to_string(elem), str(e))
             )
-        return Verb(infinitive, template, translation_en)
+        return Verb(
+            infinitive,
+            template,
+            translation_en,
+            aspirate_h=xml_element_find(elem, "aspirate-h") is not None,
+        )

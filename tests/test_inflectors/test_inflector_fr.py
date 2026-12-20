@@ -278,9 +278,37 @@ def test_inflector_fr_get_pronouns(
                 "elles s'habillent",
             ],
         ),
+        (
+            "hacher",
+            [
+                "je hache",
+                "tu haches",
+                "il hache",
+                "elle hache",
+                "on hache",
+                "nous hachons",
+                "vous hachez",
+                "ils hachent",
+                "elles hachent",
+            ],
+        ),
+        (
+            "se hurler",
+            [
+                "je me hurle",
+                "tu te hurles",
+                "il se hurle",
+                "elle se hurle",
+                "on se hurle",
+                "nous nous hurlons",
+                "vous vous hurlez",
+                "ils se hurlent",
+                "elles se hurlent",
+            ],
+        ),
     ],
 )
-def test_pronoun_combined_vowel_h_non_aspiré(ccg: CompleteConjugator, infinitive: str, expected_result: list[str]):
+def test_pronoun_combined_vowel_h(ccg: CompleteConjugator, infinitive: str, expected_result: list[str]):
     cc = ccg.conjugate(infinitive)
     moods_conj = cc.get_moods()
     mood_conj = moods_conj[Moods.fr.Indicatif]
@@ -832,6 +860,14 @@ def test_combine_pronoun_and_conj(ccg: CompleteConjugator):
     assert ccg._get_inflector().combine_pronoun_and_conj("elle se", "était") == "elle s'était"
     assert (
         ccg._get_inflector().combine_pronoun_and_conj("ils se", "étaient") == "ils s'étaient"
+    )
+    assert (
+        ccg._get_inflector().combine_pronoun_and_conj("je", "hache", aspirate_h=True)
+        == "je hache"
+    )
+    assert (
+        ccg._get_inflector().combine_pronoun_and_conj("ils se", "hurlent", aspirate_h=True)
+        == "ils se hurlent"
     )
 
 

@@ -52,6 +52,7 @@ class Conjugator(AbstractConjugator):
         is_reflexive: bool = False,
         primary_tense: Optional[Tense | str] = None,
         tense_conjugated_with_pronoun: bool = True,
+        aspirate_h: bool = False,
     ) -> Conjugation:
         mood = cast(Mood, mood)
         tense = cast(Tense, tense)
@@ -98,9 +99,19 @@ class Conjugator(AbstractConjugator):
                         verb_stem, ending
                     )
                     if len(pronoun_str):
-                        s = self._inflector.combine_pronoun_and_conj(
-                            pronoun_str, conj, mood, tense, is_reflexive
-                        )
+                        if aspirate_h:
+                            s = self._inflector.combine_pronoun_and_conj(
+                                pronoun_str,
+                                conj,
+                                mood,
+                                tense,
+                                is_reflexive,
+                                aspirate_h=True,
+                            )
+                        else:
+                            s = self._inflector.combine_pronoun_and_conj(
+                                pronoun_str, conj, mood, tense, is_reflexive
+                            )
                     if mood == self._inflector.get_subjunctive_mood():
                         t = tense
                         if primary_tense:

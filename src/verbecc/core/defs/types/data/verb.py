@@ -4,7 +4,11 @@ from verbecc.core.defs.types.data.element import Element
 
 class Verb(Element):
     def __init__(
-        self, infinitive: str, template: str, translation_en: str = ""
+        self,
+        infinitive: str,
+        template: str,
+        translation_en: str = "",
+        aspirate_h: bool = False,
     ) -> None:
         self.predicted = False
         self.pred_score = 1.0
@@ -13,6 +17,7 @@ class Verb(Element):
         self.template = template
         self.translation_en = translation_en
         self.impersonal = False
+        self.aspirate_h = aspirate_h
 
     def __repr__(self) -> str:
         return (
