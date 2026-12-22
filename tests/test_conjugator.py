@@ -109,6 +109,86 @@ def test_conjugate_passe_compose_with_avoir(ccg: CompleteConjugator):
     ]
 
 
+def test_conjugate_passe_compose_impersonal_neiger(ccg: CompleteConjugator):
+    tc = ccg.conjugate_mood_tense("neiger", Moods.fr.Indicatif, Tenses.fr.PasséComposé)
+    assert [c[0] for c in tc] == [
+        "il a neigé",
+        "elle a neigé",
+        "on a neigé",
+    ]
+
+
+@pytest.mark.parametrize(
+    "infinitive,participle",
+    [
+        ("clore", "clos"),
+        ("déclore", "déclos"),
+        ("éclore", "éclos"),
+        ("enclore", "enclos"),
+    ],
+)
+def test_conjugate_passe_compose_clore_family(
+    ccg: CompleteConjugator, infinitive: str, participle: str
+):
+    tc = ccg.conjugate_mood_tense(
+        infinitive, Moods.fr.Indicatif, Tenses.fr.PasséComposé
+    )
+    assert [c[0] for c in tc] == [
+        f"j'ai {participle}",
+        f"tu as {participle}",
+        f"il a {participle}",
+        f"elle a {participle}",
+        f"on a {participle}",
+        f"nous avons {participle}",
+        f"vous avez {participle}",
+        f"ils ont {participle}",
+        f"elles ont {participle}",
+    ]
+
+
+def test_conjugate_passe_compose_frire(ccg: CompleteConjugator):
+    tc = ccg.conjugate_mood_tense("frire", Moods.fr.Indicatif, Tenses.fr.PasséComposé)
+    assert [c[0] for c in tc] == [
+        "j'ai frit",
+        "tu as frit",
+        "il a frit",
+        "elle a frit",
+        "on a frit",
+        "nous avons frit",
+        "vous avez frit",
+        "ils ont frit",
+        "elles ont frit",
+    ]
+
+
+def test_conjugate_imperatif_passe_frire(ccg: CompleteConjugator):
+    tc = ccg.conjugate_mood_tense(
+        "frire", Moods.fr.Imperatif, Tenses.fr.ImperatifPassé
+    )
+    assert [c[0] for c in tc] == [
+        "aie frit",
+        "ayons frit",
+        "ayez frit",
+    ]
+
+
+def test_conjugate_subjonctif_plus_que_parfait_choir(ccg: CompleteConjugator):
+    tc = ccg.conjugate_mood_tense(
+        "choir", Moods.fr.Subjonctif, Tenses.fr.PlusQueParfait
+    )
+    assert [c[0] for c in tc] == [
+        "que j'eusse chu",
+        "que tu eusses chu",
+        "qu'il eût chu",
+        "qu'elle eût chu",
+        "qu'on eût chu",
+        "que nous eussions chu",
+        "que vous eussiez chu",
+        "qu'ils eussent chu",
+        "qu'elles eussent chu",
+    ]
+
+
 def test_conjugate_passe_compose_with_etre(ccg: CompleteConjugator):
     tc = ccg.conjugate_mood_tense("aller", Moods.fr.Indicatif, Tenses.fr.PasséComposé)
     assert [c[0] for c in tc] == [

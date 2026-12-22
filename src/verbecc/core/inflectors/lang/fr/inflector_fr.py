@@ -6,7 +6,6 @@ from verbecc.core.defs.types.lang_code import LangCodeISO639_1
 from verbecc.core.defs.types.mood import Mood, Moods
 from verbecc.core.defs.types.person import Person
 from verbecc.core.defs.types.number import Number
-from verbecc.core.defs.constants.grammar_defines import PERSONS
 from verbecc.core.defs.types.tense import Tense, Tenses
 from verbecc.core.defs.types.lang_specific_options import (
     LangSpecificOptions,
@@ -333,13 +332,13 @@ class InflectorFr(Inflector):
         return "-" + self.get_pronouns(person, number, gender)[0].replace("tu", "toi")
 
     def private_is_impersonal_verb(self, infinitive: str) -> bool:
-        ret = False
         verb = self.find_verb_by_infinitive(infinitive)
         template = self.find_template(verb.template)
-        if len(
+        person_endings = (
             template.mood_templates[Moods.fr.Indicatif]
             .tense_templates[Tenses.fr.Présent]
             .person_endings
-        ) < len(PERSONS):
-            ret = True
-        return ret
+        )
+        return bool(person_endings) and all(
+            pe.person == Person.Third for pe in person_endings
+        )
