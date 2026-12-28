@@ -99,6 +99,8 @@ def parse_site(page: bytes, infinitive: str) -> Forms:
             text = " ".join(element_text(row).split())
             if not text or (label and text == label):
                 raise ValueError(f"Empty conjugare.ro form in section: {heading}")
+            if not labels and text == "-":
+                continue
             if heading == "Imperativ persoana a doua":
                 imperative = {
                     "singular": ("imperativ", "tu"),

@@ -26,7 +26,8 @@ Add `-q` (or `--quiet`) to omit matches and slots missing from conjugare.ro.
 The summary and exit status still count all differences, including omitted slots.
 
 Provide the infinitive without `a`. The script requires network access and reports
-forms and missing slots on either side. Romanian cedilla and comma-below spellings
+forms and missing slots on either side. A `-` from conjugare.ro denotes an
+unavailable form, not a conjugation. Romanian cedilla and comma-below spellings
 are treated as equivalent. Exit status is 0 if all slots match, 1 if any differ,
 and 2 for lookup or parsing errors.
 

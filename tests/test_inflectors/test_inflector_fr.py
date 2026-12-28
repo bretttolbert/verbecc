@@ -49,6 +49,64 @@ def test_all_verbs_have_templates(ccg: CompleteConjugator):
     assert len(missing_templates) == 0
 
 
+def test_complete_conjugation_neiger(ccg: CompleteConjugator):
+    complete = ccg.conjugate("neiger")
+    forms = {
+        mood: {
+            tense: [list(conjugation) for conjugation in complete[mood][tense]]
+            for tense in complete[mood]
+        }
+        for mood in complete
+    }
+    assert forms == {
+        Moods.fr.Infinitif: {Tenses.fr.InfinitifPrésent: [["neiger"]]},
+        Moods.fr.Indicatif: {
+            Tenses.fr.Présent: [["-"]],
+            Tenses.fr.Imparfait: [["-"]],
+            Tenses.fr.FuturSimple: [["-"]],
+            Tenses.fr.PasséSimple: [["-"]],
+            Tenses.fr.PasséComposé: [
+                ["il a neigé"], ["elle a neigé"], ["on a neigé"]
+            ],
+            Tenses.fr.PlusQueParfait: [
+                ["il avait neigé"], ["elle avait neigé"], ["on avait neigé"]
+            ],
+            Tenses.fr.FuturAntérieur: [
+                ["il aura neigé"], ["elle aura neigé"], ["on aura neigé"]
+            ],
+            Tenses.fr.PasséAntérieur: [
+                ["il eut neigé"], ["elle eut neigé"], ["on eut neigé"]
+            ],
+        },
+        Moods.fr.Conditionnel: {
+            Tenses.fr.Présent: [["-"]],
+            Tenses.fr.Passé: [
+                ["il aurait neigé"], ["elle aurait neigé"], ["on aurait neigé"]
+            ],
+        },
+        Moods.fr.Subjonctif: {
+            Tenses.fr.Présent: [["que -"]],
+            Tenses.fr.Imparfait: [["que -"]],
+            Tenses.fr.Passé: [
+                ["qu'il ait neigé"], ["qu'elle ait neigé"], ["qu'on ait neigé"]
+            ],
+            Tenses.fr.PlusQueParfait: [
+                ["qu'il eût neigé"], ["qu'elle eût neigé"], ["qu'on eût neigé"]
+            ],
+        },
+        Moods.fr.Imperatif: {
+            Tenses.fr.ImperatifPrésent: [],
+            Tenses.fr.ImperatifPassé: [],
+        },
+        Moods.fr.Participe: {
+            Tenses.fr.ParticipePresent: [["neigeant"]],
+            Tenses.fr.ParticipePassé: [
+                ["neigé"], ["neigés"], ["neigée"], ["neigées"]
+            ],
+        },
+    }
+
+
 def test_add_subjunctive_relative_prounoun(ccg: CompleteConjugator):
     assert (
         ccg._get_inflector().add_subjunctive_relative_pronoun("tu manges", "")

@@ -30,6 +30,26 @@ PAGE = """
 </body></html>
 """.encode()
 
+DEFECTIVE_PAGE = """
+<html><body>
+<div class="box_conj"><b>Infinitiv</b><div class="cont_conj">ninge</div></div>
+<div class="box_conj"><b>Imperativ persoana a doua</b>
+  <div class="cont_conj">-</div>
+  <div class="cont_conj">- </div>
+  <div class="cont_conj">-</div>
+  <div class="cont_conj">- </div>
+</div>
+<div class="box_conj"><b>Prezent</b>
+  <div class="cont_conj">-</div>
+  <div class="cont_conj">-</div>
+  <div class="cont_conj"><i>el/ea</i> ninge</div>
+  <div class="cont_conj">-</div>
+  <div class="cont_conj">-</div>
+  <div class="cont_conj">-</div>
+</div>
+</body></html>
+""".encode()
+
 
 def test_parse_site_selects_variant_and_expands_persons():
     forms = comparison.parse_site(PAGE, "dogori")
@@ -42,6 +62,35 @@ def test_parse_site_selects_variant_and_expands_persons():
     assert comparison.parse_site(PAGE, "dogorî")[("indicativ", "prezent", "el")] == {"el dogorăște"}
     with pytest.raises(ValueError, match="No unique"):
         comparison.parse_site(PAGE, "absent")
+
+
+def test_parse_site_omits_unavailable_forms():
+    forms = comparison.parse_site(DEFECTIVE_PAGE, "ninge")
+    assert forms == {
+        ("infinitiv", "afirmativ", ""): {"ninge"},
+        ("indicativ", "prezent", "el"): {"el ninge"},
+        ("indicativ", "prezent", "ea"): {"ea ninge"},
+    }
+
+
+def test_unknown_imperative_label_is_still_an_error():
+    page = DEFECTIVE_PAGE.replace(b'<div class="cont_conj">-</div>', b'<div class="cont_conj">unexpected</div>', 1)
+    with pytest.raises(ValueError, match="Unknown imperative label"):
+        comparison.parse_site(page, "ninge")
+
+
+def test_main_handles_defective_verb(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+):
+    def fake_urlopen(*args: object, **kwargs: object) -> BytesIO:
+        return BytesIO(DEFECTIVE_PAGE)
+
+    monkeypatch.setattr(comparison, "urlopen", fake_urlopen)
+    assert comparison.main(["ninge"]) == 1
+    captured = capsys.readouterr()
+    assert "Comparing ninge:" in captured.out
+    assert "Compared " in captured.out
+    assert captured.err == ""
 
 
 def test_compare_normalizes_diacritics_and_reports_missing_slots(capsys):

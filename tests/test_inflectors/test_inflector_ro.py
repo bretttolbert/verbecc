@@ -457,6 +457,55 @@ def test_defective_complete_conjugation_and_unrestricted_forms(ccg: CompleteConj
     ] == ["el reiese", "ea reiese", "ei reies", "ele reies"]
 
 
+def test_complete_conjugation_ninge(ccg: CompleteConjugator):
+    complete = ccg.conjugate("ninge")
+    forms = {
+        mood: {
+            tense: [list(conjugation) for conjugation in complete[mood][tense]]
+            for tense in complete[mood]
+        }
+        for mood in complete
+    }
+    assert forms == {
+        Moods.ro.Indicativ: {
+            Tenses.ro.Prezent: [["el ninge"], ["ea ninge"], ["-"], ["-"]],
+            Tenses.ro.Imperfect: [["el ningea"], ["ea ningea"], ["-"], ["-"]],
+            Tenses.ro.PerfectSimplu: [["el ninse"], ["ea ninse"], ["-"], ["-"]],
+            Tenses.ro.MaiMultCaPerfect: [
+                ["el ninsese"], ["ea ninsese"], ["-"], ["-"]
+            ],
+            Tenses.ro.PerfectCompus: [
+                ["el a nins"], ["ea a nins"], ["ei au nins"], ["ele au nins"]
+            ],
+            Tenses.ro.Viitor1: [
+                ["el va ninge"], ["ea va ninge"], ["ei vor ninge"], ["ele vor ninge"]
+            ],
+            Tenses.ro.Viitor2: [
+                ["el va fi nins"], ["ea va fi nins"],
+                ["ei vor fi nins"], ["ele vor fi nins"],
+            ],
+            Tenses.ro.Viitor1Popular: [
+                ["el o să ningă"], ["ea o să ningă"], ["-"], ["-"]
+            ],
+            Tenses.ro.Viitor2Popular: [
+                ["el are să fi nins"], ["ea are să fi nins"],
+                ["ei au să fi nins"], ["ele au să fi nins"],
+            ],
+        },
+        Moods.ro.Conjunctiv: {
+            Tenses.ro.Prezent: [["el să ningă"], ["ea să ningă"], ["-"], ["-"]],
+            Tenses.ro.Perfect: [
+                ["el să fi nins"], ["ea să fi nins"],
+                ["ei să fi nins"], ["ele să fi nins"],
+            ],
+        },
+        Moods.ro.Infinitiv: {Tenses.ro.Afirmativ: [["ninge"]]},
+        Moods.ro.Imperativ: {Tenses.ro.Imperativ: [], Tenses.ro.Negativ: []},
+        Moods.ro.Gerunziu: {Tenses.ro.Gerunziu: [["ningând"]]},
+        Moods.ro.Participiu: {Tenses.ro.Participiu: [["nins"]]},
+    }
+
+
 @pytest.mark.parametrize(
     "infinitive,expected_result",
     [
