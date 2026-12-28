@@ -29,7 +29,7 @@
     <!ATTLIST verbs-es
       xmlns CDATA #FIXED ''>
 
-    <!ELEMENT v (i,t)> <!-- verb's conjugation information (infinitive, radical) -->
+    <!ELEMENT v (i,t,xr?)> <!-- verb's conjugation information (infinitive, radical) -->
     <!ATTLIST v
       xmlns CDATA #FIXED ''>
 
@@ -39,6 +39,11 @@
 
     <!ELEMENT t (#PCDATA)> <!-- template (radical:termination) -->
     <!ATTLIST t
+        xmlns CDATA #FIXED ''>
+
+    <!ELEMENT xr (en)>
+    <!ELEMENT en (#PCDATA)> <!-- English translation -->
+    <!ATTLIST en
         xmlns CDATA #FIXED ''>
 ]>
 
@@ -103,7 +108,7 @@
 <v><i>abatir</i>		<t>viv:ir</t></v>
 <v><i>abatojar</i>		<t>cort:ar</t></v>
 <v><i>abayuncar</i>		<t>sa:car</t></v>
-<v><i>abañar</i>		<t>cort:ar</t><en>sift</en></v>
+<v><i>abañar</i>		<t>cort:ar</t><xr><en>sift</en></xr></v>
 <v><i>abdicar</i>		<t>sa:car</t></v>
 <v><i>abducir</i>		<t>produ:cir</t></v>
 <v><i>abejonear</i>		<t>cort:ar</t></v>

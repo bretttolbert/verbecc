@@ -29,7 +29,7 @@
     <!ATTLIST verbs-it
       xmlns CDATA #FIXED ''>
 
-    <!ELEMENT v (i,t)> <!-- verb's conjugation information (infinitive, radical) -->
+    <!ELEMENT v (i,t,xr?)> <!-- verb's conjugation information (infinitive, radical) -->
     <!ATTLIST v
       xmlns CDATA #FIXED ''>
 
@@ -39,6 +39,11 @@
 
     <!ELEMENT t (#PCDATA)> <!-- template (radical:termination) -->
     <!ATTLIST t
+        xmlns CDATA #FIXED ''>
+
+    <!ELEMENT xr (en)>
+    <!ELEMENT en (#PCDATA)> <!-- English translation -->
+    <!ATTLIST en
         xmlns CDATA #FIXED ''>
 ]>
 

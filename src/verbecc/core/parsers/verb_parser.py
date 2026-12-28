@@ -31,7 +31,7 @@ class VerbParser(Parser):
                 txt : str | None = xml_element_get_text(e)
                 template = txt if txt is not None else ""
             translation_en : str = ""
-            e = xml_element_find(elem, "en")
+            e = xml_element_find(elem, "xr/en")
             if e is not None:
                 txt : str | None = xml_element_get_text(e)
                 translation_en = txt if txt is not None else ""
