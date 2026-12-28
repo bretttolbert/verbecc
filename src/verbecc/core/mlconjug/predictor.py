@@ -9,6 +9,8 @@ from verbecc.core.mlconjug.data_set import DataSet
 from verbecc.core.mlconjug.mltypes import VerbTemplatePair
 from verbecc.core.utils.logging_utils import LoggingUtils
 
+# cspell:ignore proba
+
 
 class TemplatePredictor:
     def __init__(

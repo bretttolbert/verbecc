@@ -424,6 +424,7 @@ class InflectorPt(Inflector):
         mood: Optional[Mood] = None,
         tense: Optional[Tense] = None,
         reflexive: bool = False,
+        aspirate_h: bool = False,
     ) -> str:
         if (
             reflexive

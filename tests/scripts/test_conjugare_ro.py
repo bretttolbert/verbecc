@@ -1,4 +1,5 @@
 from io import BytesIO
+from typing import NoReturn
 from urllib.error import URLError
 
 import pytest
@@ -93,7 +94,7 @@ def test_main_handles_defective_verb(
     assert captured.err == ""
 
 
-def test_compare_normalizes_diacritics_and_reports_missing_slots(capsys):
+def test_compare_normalizes_diacritics_and_reports_missing_slots(capsys: pytest.CaptureFixture[str]):
     slot = ("indicativ", "prezent", "voi")
     assert comparison.compare({slot: {"voi dogoriți"}}, {slot: {"voi dogoriţi"}}) == 0
     assert "MATCH" in capsys.readouterr().out
@@ -101,9 +102,15 @@ def test_compare_normalizes_diacritics_and_reports_missing_slots(capsys):
     assert "(missing)" in capsys.readouterr().out
 
 
-def test_quiet_comparison_only_shows_differences(monkeypatch, capsys):
+def test_quiet_comparison_only_shows_differences(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+):
     page = PAGE.replace("dogorește".encode(), "dogorăște".encode(), 1)
-    monkeypatch.setattr(comparison, "urlopen", lambda *args, **kwargs: BytesIO(page))
+
+    def fake_urlopen(*args: object, **kwargs: object) -> BytesIO:
+        return BytesIO(page)
+
+    monkeypatch.setattr(comparison, "urlopen", fake_urlopen)
     assert comparison.main(["-q", "dogori"]) == 1
     output = capsys.readouterr().out
     assert "MATCH " not in output
@@ -113,7 +120,7 @@ def test_quiet_comparison_only_shows_differences(monkeypatch, capsys):
     assert "Compared " in output
 
 
-def test_quiet_comparison_with_no_differences(capsys):
+def test_quiet_comparison_with_no_differences(capsys: pytest.CaptureFixture[str]):
     forms = {("indicativ", "prezent", "eu"): {"eu dogoresc"}}
     assert comparison.compare(forms, forms, quiet=True) == 0
     output = capsys.readouterr().out
@@ -122,11 +129,11 @@ def test_quiet_comparison_with_no_differences(capsys):
     assert "1 slots; 0 differ" in output
 
 
-def test_quiet_hides_slots_missing_from_site_but_counts_them(capsys):
+def test_quiet_hides_slots_missing_from_site_but_counts_them(capsys: pytest.CaptureFixture[str]):
     site_only = ("indicativ", "prezent", "eu")
     project_only = ("indicativ", "prezent", "tu")
-    site = {site_only: {"eu dogoresc"}}
-    project = {project_only: {"tu dogorești"}}
+    site: comparison.Forms = {site_only: {"eu dogoresc"}}
+    project: comparison.Forms = {project_only: {"tu dogorești"}}
 
     assert comparison.compare(site, project, quiet=True) == 1
     output = capsys.readouterr().out
@@ -147,11 +154,13 @@ def test_project_forms_assigns_imperatives_by_number():
     assert forms[("imperativ", "negativ", "voi")] == {"nu dogoriţi"}
 
 
-def test_invalid_site_response_and_network_error(monkeypatch, capsys):
+def test_invalid_site_response_and_network_error(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+):
     with pytest.raises(ValueError, match="No unique"):
         comparison.parse_site(b"<html><body>Verbul nu a fost gasit.</body></html>", "dogori")
 
-    def fail(*args, **kwargs):
+    def fail(*args: object, **kwargs: object) -> NoReturn:
         raise URLError("unavailable")
 
     monkeypatch.setattr(comparison, "urlopen", fail)

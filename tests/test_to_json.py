@@ -12,6 +12,9 @@ def tcg():
     yield tcg
 
 
+# cspell:ignore mang
+
+
 def test_ensure_ascii(tcg: TenseConjugator) -> None:
     """
     Test to ensure json.dumps is being called with ensure_ascii=True

@@ -62,7 +62,9 @@ def test_all_verbs_have_templates(ccg: CompleteConjugator):
         (Moods.ro.Indicativ, Tenses.ro.Viitor1Popular, "tu o să "),
     ],
 )
-def test_diacritic_pairs_second_person(ccg, infinitive, form, mood, tense, prefix):
+def test_diacritic_pairs_second_person(
+    ccg: CompleteConjugator, infinitive: str, form: str, mood: Mood, tense: Tense, prefix: str
+):
     result = ccg.conjugate_mood_tense(infinitive, mood, tense)
     assert result[1][0] == prefix + form
 
@@ -96,7 +98,9 @@ def test_diacritic_pairs_second_person(ccg, infinitive, form, mood, tense, prefi
         ),
     ],
 )
-def test_diacritic_infinitives(ccg, infinitive, present, participle):
+def test_diacritic_infinitives(
+    ccg: CompleteConjugator, infinitive: str, present: list[str], participle: str
+):
     assert ccg.conjugate(infinitive)
     result = ccg.conjugate_mood_tense(infinitive, Moods.ro.Indicativ, Tenses.ro.Prezent)
     assert [c[0] for c in result] == present
@@ -118,7 +122,9 @@ def test_diacritic_infinitives(ccg, infinitive, present, participle):
         ("horî", Moods.ro.Infinitiv, Tenses.ro.Afirmativ, 0, "horî"),
     ],
 )
-def test_diacritic_infinitives_other_tenses(ccg, infinitive, mood, tense, index, expected):
+def test_diacritic_infinitives_other_tenses(
+    ccg: CompleteConjugator, infinitive: str, mood: Mood, tense: Tense, index: int, expected: str
+):
     result = ccg.conjugate_mood_tense(infinitive, mood, tense)
     assert result[index][0] == expected
 

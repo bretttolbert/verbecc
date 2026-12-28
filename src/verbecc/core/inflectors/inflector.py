@@ -105,7 +105,9 @@ class Inflector(ABC):
     def add_reflexive_pronoun(self, s: str) -> str:
         return s
 
-    def add_subjunctive_relative_pronoun(self, s: str, tense: Tense | str | None) -> str:
+    def add_subjunctive_relative_pronoun(
+        self, s: str, tense: Tense | str | None
+    ) -> str:
         return s
 
     def auxiliary_verb_uses_alternate_conjugation(self, tense: Tense) -> bool:
@@ -220,6 +222,7 @@ class Inflector(ABC):
         mood: Optional[Mood] = None,
         tense: Optional[Tense] = None,
         reflexive: bool = False,
+        aspirate_h: bool = False,
     ) -> str:
         return pronoun + " " + conj
 
@@ -230,7 +233,7 @@ class Inflector(ABC):
 
         Now for Catalan/enhanced templates we need to support stem-modifying verbs.
 
-        E.g. for infintive "pertànyer" in the indicative mood simple-past tense,
+        E.g. for infinitive "pertànyer" in the indicative mood simple-past tense,
         two new stem-modifying template feature will be used:
 
         First the template's modify-stem="strip-accents" attribute is used to

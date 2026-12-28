@@ -5,6 +5,6 @@ from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.linear_model import SGDClassifier
 
 VerbTemplatePair = Tuple[str, str]  # (verb, template)
-Vectorizor = Union[CountVectorizer, Any]
+Vectorizer = Union[CountVectorizer, Any]
 FeatureSelector = Union[SelectFromModel, Any]
 Classifier = Union[SGDClassifier, Any]

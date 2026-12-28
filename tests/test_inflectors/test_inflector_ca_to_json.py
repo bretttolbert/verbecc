@@ -347,6 +347,6 @@ def test_inflector_ca_conjugate_ser_to_json(ccg: CompleteConjugator):
     assert_json_str_equal(str(cc), json.dumps(expected_value_conj_ser))
 
 
-def test_inflector_conjugate_ser_noconjpronouns_to_json(ccg: CompleteConjugator):
+def test_inflector_conjugate_ser_no_conj_pronouns_to_json(ccg: CompleteConjugator):
     cc = ccg.conjugate("ser", conjugate_pronouns=False)
     assert_json_str_equal(str(cc), json.dumps(expected_value_conj_ser_nopronouns))

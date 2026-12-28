@@ -36,7 +36,7 @@ def test_or_do_portuguese_conjugation_xml_mods():
 
 
 @pytest.mark.parametrize("encoding", ["utf-8", "iso-8859-1", "unicode"])
-def test_xml_element_to_string_decodes_serialized_xml(encoding):
+def test_xml_element_to_string_decodes_serialized_xml(encoding: str):
     elem = etree.fromstring("<root>café</root>")
 
     result = xml_element_to_string(
@@ -46,7 +46,7 @@ def test_xml_element_to_string_decodes_serialized_xml(encoding):
     assert result == "<root>café</root>"
 
 
-def test_write_output_file_produces_parseable_utf8(tmp_path):
+def test_write_output_file_produces_parseable_utf8(tmp_path: Path):
     root = etree.fromstring("<root>café</root>")
     output = tmp_path / "output.xml"
 

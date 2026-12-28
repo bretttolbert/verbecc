@@ -120,6 +120,8 @@ PARTICIPLE_INFLECTIONS: dict[
     LangCodeISO639_1.ro: PARTICIPLE_INFLECTION_RO,
 }
 
+# cspell:ignore aáàâeêéèiîïoôöœuûùy aàeéèiìîoóòuùy aàãáeêéiíoóõuúy aáeiíoóuúy aáàâeéèiïoôuûùy aăâeiîouy bcdfghjklmnpqrstvwxyz bcdfghjklmnpqrsșştțţvwxyz bcdfghjklmnñpqrstvwxyz bcçdfghjklmnpqrstvwxyz
+
 ALPHABET = {
     LangCodeISO639_1.fr: {
         "vowels": "aáàâeêéèiîïoôöœuûùy",

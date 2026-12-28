@@ -11,7 +11,7 @@ from verbecc.core.defs.types.lang_code import LangCodeISO639_1
 
 from verbecc.core.mlconjug.mltypes import (
     Classifier,
-    Vectorizor,
+    Vectorizer,
     FeatureSelector,
     CountVectorizer,
 )
@@ -33,7 +33,7 @@ class Model:
 
     def __init__(
         self,
-        vectorizer: Vectorizor = None,
+        vectorizer: Vectorizer = None,
         feature_selector: FeatureSelector = None,
         classifier: Classifier = None,
         lang: LangCodeISO639_1 = LangCodeISO639_1.fr,
@@ -44,7 +44,9 @@ class Model:
                 binary=True,
             )
         if not feature_selector:
-            feature_selector = SelectFromModel(LinearSVC(penalty="l1", max_iter=20000, dual=False, verbose=0))
+            feature_selector = SelectFromModel(
+                LinearSVC(penalty="l1", max_iter=20000, dual=False, verbose=0)
+            )
         if not classifier:
             classifier = SGDClassifier(
                 loss="log_loss",
@@ -91,7 +93,7 @@ class Model:
         :param verbs: list[str].
             List of verbs.
         :return: list[np.int64].
-            List of incices of predicted conjugation templates
+            List of indices of predicted conjugation templates
 
         """
         prediction = cast(Any, self.pipeline).predict(verbs)

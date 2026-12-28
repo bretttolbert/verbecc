@@ -16,6 +16,7 @@ def verb_template_pairs():
     yield [(v.infinitive, v.template) for v in inf.get_verbs()]
 
 
+# cspell:ignore rler arler
 def test_extract_verb_features():
     if config.ENABLE_ML_PREDICTION:
         assert extract_verb_features("parler", Lang.fr, (2, 7)) == [
@@ -36,12 +37,12 @@ def test_extract_verb_features():
         ]
 
 
-def test_DataSet_construct_dict_conjug(
+def test_DataSet_construct_conjugation_templates_dict(
     verb_template_pairs: list[tuple[str, str]],
 ):
     if config.ENABLE_ML_PREDICTION:
-        dict_conjug = DataSet(verb_template_pairs).dict_conjug
-        assert "abaisser" in dict_conjug["aim:er"]
+        conjugation_templates_dict = DataSet(verb_template_pairs).conjugation_templates_dict
+        assert "abaisser" in conjugation_templates_dict["aim:er"]
 
 
 def test_DataSet_split_test_train(

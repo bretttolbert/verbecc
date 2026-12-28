@@ -17,6 +17,7 @@ from verbecc.core.defs.types.mood import Moods
 from verbecc.core.defs.types.number import Number
 from verbecc.core.defs.types.person import Person
 from verbecc.core.defs.types.tense import Tenses
+from verbecc.core.inflectors.lang.fr.inflector_fr import InflectorFr
 from verbecc.core.parsers.tense_template_parser import TenseTemplateParser
 from verbecc.core.defs.types.pronoun import Pronouns
 
@@ -913,12 +914,11 @@ def test_combine_pronoun_and_conj(ccg: CompleteConjugator):
     assert (
         ccg._get_inflector().combine_pronoun_and_conj("ils se", "étaient") == "ils s'étaient"
     )
+    inflector = ccg._get_inflector()
+    assert isinstance(inflector, InflectorFr)
+    assert inflector.combine_pronoun_and_conj("je", "hache", aspirate_h=True) == "je hache"
     assert (
-        ccg._get_inflector().combine_pronoun_and_conj("je", "hache", aspirate_h=True)
-        == "je hache"
-    )
-    assert (
-        ccg._get_inflector().combine_pronoun_and_conj("ils se", "hurlent", aspirate_h=True)
+        inflector.combine_pronoun_and_conj("ils se", "hurlent", aspirate_h=True)
         == "ils se hurlent"
     )
 

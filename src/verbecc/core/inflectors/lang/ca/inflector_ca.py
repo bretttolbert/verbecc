@@ -82,7 +82,7 @@ class InflectorCa(inflector.Inflector):
         gender: Optional[Gender] = None,
         imperative: bool = False,
     ) -> list[Pronoun]:
-        ret : list[Pronoun] = []
+        ret: list[Pronoun] = []
         if (person is None or person == Person.First) and (
             number is None or number == Number.Singular
         ):
@@ -183,7 +183,7 @@ class InflectorCa(inflector.Inflector):
         self,
     ) -> dict[Mood, dict[Tense, Tuple[Mood, Tense]]]:
         """
-        TODO: Implement all these compound tenses (Spanish compound tenses in this commment, for reference)
+        TODO: Implement all these compound tenses (Spanish compound tenses in this comment, for reference)
         return {
             'indicatiu': {
                 'pretèrit-perfet-compuest': ('indicatiu', 'present'),
@@ -206,7 +206,7 @@ class InflectorCa(inflector.Inflector):
     def get_verb_stem_from_template_name(
         self, infinitive: str, template_name: str
     ) -> str:
-        """Get the verb stem given an ininitive and a colon-delimited template name.
+        """Get the verb stem given an infinitive and a colon-delimited template name.
         E.g. infinitive='parlar' template_name='cant:ar' -> 'parl'
 
         Note: Base class get_verb_stem_from_template_name raises exception if template
@@ -228,8 +228,8 @@ class InflectorCa(inflector.Inflector):
         """
         _, template_ending = template_name.split(":")
         infinitive_no_accents = strip_accents(infinitive)
-        template_ending_no_accents = strip_accents(infinitive)
-        infinitive_ending_no_accents = infinitive_no_accents[-len(template_ending):]
+        template_ending_no_accents = strip_accents(template_ending)
+        infinitive_ending_no_accents = infinitive_no_accents[-len(template_ending) :]
         if (
             not infinitive_ending_no_accents == template_ending_no_accents
             and not infinitive_no_accents[1:] == template_ending_no_accents[1:]

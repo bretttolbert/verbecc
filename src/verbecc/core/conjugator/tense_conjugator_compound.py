@@ -78,9 +78,7 @@ class TenseConjugatorCompound(AbstractConjugator):
             mood == self._inflector.get_imperative_mood() and not person_endings
         ):
             person_numbers = {
-                (pe.person, pe.number)
-                for pe in person_endings
-                if pe.person is not None
+                (pe.person, pe.number) for pe in person_endings if pe.person is not None
             }
             aux_conj = TenseConjugation(
                 aux_tense,
@@ -124,7 +122,7 @@ class TenseConjugatorCompound(AbstractConjugator):
         Forms a compound conjugation composed of an auxiliary verb (aka helping verb)
         conjugation and a primary verb, typically the participle tense.
         Typically the primary verb is a participle but there are exceptions e.g.
-        the Romanian indicativ viitor-1 uses the inifitive form instead of the participle
+        the Romanian indicativ viitor-1 uses the infinitive form instead of the participle
 
         E.g. in the French conjugation "j'ai parlé", "ai" is the conjugated form of the
         auxiliary verb "avoir" and "parlé" is the participle tense of the primary verb "parler".
