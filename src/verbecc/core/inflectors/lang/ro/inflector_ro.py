@@ -14,6 +14,78 @@ from verbecc.core.inflectors.inflector import Inflector
 from verbecc.core.defs.types.pronoun import Pronoun, Pronouns
 
 
+def _third_person_tenses() -> dict[Mood, dict[Tense, list[tuple[str, str]]]]:
+    return {
+        Moods.ro.Indicativ: {
+            tense: [("3", "s"), ("3", "p")]
+            for tense in (
+                Tenses.ro.Prezent,
+                Tenses.ro.Imperfect,
+                Tenses.ro.PerfectSimplu,
+                Tenses.ro.MaiMultCaPerfect,
+                Tenses.ro.PerfectCompus,
+                Tenses.ro.Viitor1,
+                Tenses.ro.Viitor1Popular,
+                Tenses.ro.Viitor2,
+                Tenses.ro.Viitor2Popular,
+            )
+        },
+        Moods.ro.Conjunctiv: {
+            tense: [("3", "s"), ("3", "p")]
+            for tense in (Tenses.ro.Prezent, Tenses.ro.Perfect)
+        },
+        Moods.ro.Condițional: {
+            tense: [("3", "s"), ("3", "p")]
+            for tense in (Tenses.ro.Prezent, Tenses.ro.Perfect)
+        },
+        Moods.ro.Imperativ: {
+            Tenses.ro.Imperativ: [],
+            Tenses.ro.Negativ: [],
+        },
+    }
+
+
+def _no_participle_tenses() -> dict[Mood, dict[Tense, list[tuple[str, str]]]]:
+    return {
+        Moods.ro.Indicativ: {
+            Tenses.ro.PerfectSimplu: [],
+            Tenses.ro.MaiMultCaPerfect: [],
+            Tenses.ro.PerfectCompus: [],
+            Tenses.ro.Viitor2: [],
+            Tenses.ro.Viitor2Popular: [],
+        },
+        Moods.ro.Conjunctiv: {Tenses.ro.Perfect: []},
+        Moods.ro.Condițional: {Tenses.ro.Perfect: []},
+        Moods.ro.Participiu: {Tenses.ro.Participiu: []},
+    }
+
+
+# DOOM 3 and DEX entries: https://dexonline.ro/
+DEFECTIVE_VERBS: dict[str, dict[Mood, dict[Tense, list[tuple[str, str]]]]] = {
+    verb: _third_person_tenses()
+    for verb in (
+        "apune",
+        "burnița",
+        "burniţa",
+        "consta",
+        "germina",
+        "grindina",
+        "ninge",
+        "oua",
+        "ploua",
+        "reieși",
+        "viscoli",
+    )
+}
+DEFECTIVE_VERBS.update(
+    {
+        verb: _no_participle_tenses()
+        for verb in ("divide", "inflige", "transcende", "transige")
+    }
+)
+DEFECTIVE_VERBS["divide"][Moods.ro.Indicativ][Tenses.ro.Imperfect] = []
+
+
 class InflectorRo(Inflector):
     def __init__(
         self, lang_specific_options: Optional[LangSpecificOptions] = None
@@ -22,6 +94,11 @@ class InflectorRo(Inflector):
 
     def get_lang(self) -> LangCodeISO639_1:
         return LangCodeISO639_1.ro
+
+    def get_defective_tenses(
+        self, infinitive: str, mood: Mood, is_reflexive: bool = False
+    ) -> dict[Tense, list[tuple[str, str]]]:
+        return DEFECTIVE_VERBS.get(infinitive, {}).get(mood, {})
 
     def add_subjunctive_relative_pronoun(self, s: str, tense: Tense | str | None) -> str:
         """

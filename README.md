@@ -73,6 +73,12 @@ individual pronoun or verb sense.
 An entry in the defective-verb rules does not by itself register a verb or
 guarantee that prediction can find a suitable conjugation template.
 
+Romanian defective verbs use the same empty-list and person/number conventions.
+Rules follow dictionary evidence for common usage, without restricting a verb
+solely because one of its meanings is impersonal. Romanian reflexive and
+clitic constructions are not currently supported as infinitive inputs, and
+existing templates can still contain unavailable forms marked `-`.
+
 ## Features
 * **Multilingual**
     * Conjugate verbs in six romance languages: French, Spanish, Portuguese, Italian, Romanian, Catalan

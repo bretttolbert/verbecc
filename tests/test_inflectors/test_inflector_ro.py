@@ -317,6 +317,74 @@ def test_inflector_ro_compound_keeps_forms_for_misclassified_present(ccg: Comple
 
 
 @pytest.mark.parametrize(
+    "infinitive",
+    [
+        "apune", "burnița", "burniţa", "consta", "germina", "grindina",
+        "ninge", "oua", "ploua", "reieși", "viscoli",
+    ],
+)
+@pytest.mark.parametrize("conjugate_pronouns", [True, False])
+def test_defective_third_person_simple_and_compound(
+    ccg: CompleteConjugator, infinitive: str, conjugate_pronouns: bool
+):
+    for tense in (Tenses.ro.Prezent, Tenses.ro.PerfectCompus):
+        result = ccg.conjugate_mood_tense(
+            infinitive, Moods.ro.Indicativ, tense, conjugate_pronouns
+        )
+        assert {(form.get_person(), form.get_number()) for form in result} == {
+            (Person.Third, Number.Singular),
+            (Person.Third, Number.Plural),
+        }
+    assert ccg.conjugate_mood_tense(
+        infinitive, Moods.ro.Imperativ, Tenses.ro.Imperativ, conjugate_pronouns
+    ).get_data() == []
+
+
+@pytest.mark.parametrize("infinitive", ["divide", "inflige", "transcende", "transige"])
+@pytest.mark.parametrize(
+    "mood,tense",
+    [
+        (Moods.ro.Indicativ, Tenses.ro.PerfectSimplu),
+        (Moods.ro.Indicativ, Tenses.ro.MaiMultCaPerfect),
+        (Moods.ro.Indicativ, Tenses.ro.PerfectCompus),
+        (Moods.ro.Indicativ, Tenses.ro.Viitor2),
+        (Moods.ro.Indicativ, Tenses.ro.Viitor2Popular),
+        (Moods.ro.Conjunctiv, Tenses.ro.Perfect),
+        (Moods.ro.Condițional, Tenses.ro.Perfect),
+        (Moods.ro.Participiu, Tenses.ro.Participiu),
+    ],
+)
+def test_defective_missing_participle_and_dependent_tenses(
+    ccg: CompleteConjugator, infinitive: str, mood: Mood, tense: Tense
+):
+    assert ccg.conjugate_mood_tense(infinitive, mood, tense).get_data() == []
+
+
+def test_defective_complete_conjugation_and_unrestricted_forms(ccg: CompleteConjugator):
+    result = ccg.conjugate("divide")
+    assert result[Moods.ro.Indicativ][Tenses.ro.Imperfect].get_data() == []
+    assert result[Moods.ro.Indicativ][Tenses.ro.PerfectCompus].get_data() == []
+    assert result[Moods.ro.Participiu][Tenses.ro.Participiu].get_data() == []
+    assert result[Moods.ro.Gerunziu][Tenses.ro.Gerunziu].get_data()
+    rain = ccg.conjugate("ploua")
+    assert rain[Moods.ro.Imperativ][Tenses.ro.Imperativ].get_data() == []
+    assert len(rain[Moods.ro.Indicativ][Tenses.ro.PerfectCompus]) == 4
+    assert ccg.conjugate_mood_tense(
+        "discerne", Moods.ro.Indicativ, Tenses.ro.PerfectCompus
+    ).get_data()
+    assert ccg.conjugate_mood_tense(
+        "tuna", Moods.ro.Indicativ, Tenses.ro.Prezent
+    )[0][0] == "eu tun"
+    assert ccg._get_inflector().get_defective_tenses("derapa", Moods.ro.Indicativ) == {}
+    assert [
+        form[0]
+        for form in ccg.conjugate_mood_tense(
+            "reieși", Moods.ro.Indicativ, Tenses.ro.Prezent
+        )
+    ] == ["el reiese", "ea reiese", "ei reies", "ele reies"]
+
+
+@pytest.mark.parametrize(
     "infinitive,expected_result",
     [
         ("merge", ["mergi", "mergeţi"]),
