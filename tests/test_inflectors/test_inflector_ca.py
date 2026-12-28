@@ -58,6 +58,78 @@ def test_find_verb_by_infinitive(ccg: CompleteConjugator):
     assert v.template == "cant:ar"
 
 
+@pytest.mark.parametrize("verb", ["caldre", "ploure"])
+def test_defective_third_person_tenses(ccg: CompleteConjugator, verb: str):
+    complete = ccg.conjugate(verb)
+    for mood, tense in (
+        (Moods.ca.Indicatiu, Tenses.ca.Present),
+        (Moods.ca.Indicatiu, Tenses.ca.Imperfet),
+        (Moods.ca.Indicatiu, Tenses.ca.PassatSimple),
+        (Moods.ca.Indicatiu, Tenses.ca.Futur),
+        (Moods.ca.Subjuntiu, Tenses.ca.Present),
+        (Moods.ca.Subjuntiu, Tenses.ca.Imperfet),
+        (Moods.ca.Condicional, Tenses.ca.Present),
+    ):
+        for forms in (complete[mood][tense], ccg.conjugate_mood_tense(verb, mood, tense)):
+            assert {(c.get_person(), c.get_number()) for c in forms} == {
+                (Person.Third, Number.Singular),
+                (Person.Third, Number.Plural),
+            }
+    assert list(complete[Moods.ca.Imperatiu][Tenses.ca.ImperatiuPresent]) == []
+    assert list(
+        ccg.conjugate_mood_tense(verb, Moods.ca.Imperatiu, Tenses.ca.ImperatiuPresent)
+    ) == []
+    assert len(complete[Moods.ca.Gerundi][Tenses.ca.Gerundi]) > 0
+    assert len(complete[Moods.ca.Participi][Tenses.ca.Participi]) > 0
+
+
+def test_caldre_valid_third_person_forms(ccg: CompleteConjugator):
+    for mood, tense, expected in (
+        (Moods.ca.Indicatiu, Tenses.ca.PassatSimple, "ells calgueren"),
+        (Moods.ca.Subjuntiu, Tenses.ca.Present, "ell calgui"),
+        (Moods.ca.Subjuntiu, Tenses.ca.Imperfet, "ell calgués"),
+        (Moods.ca.Condicional, Tenses.ca.Present, "ell caldria"),
+    ):
+        assert expected in [c[0] for c in ccg.conjugate_mood_tense("caldre", mood, tense)]
+
+
+def test_soler_defective_tenses(ccg: CompleteConjugator):
+    complete = ccg.conjugate("soler")
+    for mood, tense in (
+        (Moods.ca.Indicatiu, Tenses.ca.PassatSimple),
+        (Moods.ca.Indicatiu, Tenses.ca.Futur),
+        (Moods.ca.Subjuntiu, Tenses.ca.Present),
+        (Moods.ca.Subjuntiu, Tenses.ca.Imperfet),
+        (Moods.ca.Condicional, Tenses.ca.Present),
+        (Moods.ca.Imperatiu, Tenses.ca.ImperatiuPresent),
+        (Moods.ca.Gerundi, Tenses.ca.Gerundi),
+        (Moods.ca.Participi, Tenses.ca.Participi),
+    ):
+        assert list(complete[mood][tense]) == []
+        assert list(ccg.conjugate_mood_tense("soler", mood, tense)) == []
+    assert "jo solc" in [c[0] for c in complete[Moods.ca.Indicatiu][Tenses.ca.Present]]
+    assert "jo solia" in [c[0] for c in complete[Moods.ca.Indicatiu][Tenses.ca.Imperfet]]
+    assert len(complete[Moods.ca.Infinitiu][Tenses.ca.InfinitiuPresent]) > 0
+
+
+@pytest.mark.parametrize(
+    "verb,expected",
+    [
+        ("nevar", "jo nevo"),
+        ("ventar", "jo vento"),
+        ("glaçar", "jo glaço"),
+        ("pertànyer", "jo pertanyo"),
+        ("bastir", "jo basteixo"),
+        ("lladrar", "jo lladro"),
+    ],
+)
+def test_personal_uses_remain_available(
+    ccg: CompleteConjugator, verb: str, expected: str
+):
+    forms = ccg.conjugate_mood_tense(verb, Moods.ca.Indicatiu, Tenses.ca.Present)
+    assert expected in [c[0] for c in forms]
+
+
 @pytest.mark.parametrize(
     "infinitive,mood,tense,expected_result",
     [
@@ -1190,12 +1262,8 @@ def test_find_verb_by_infinitive(ccg: CompleteConjugator):
             Moods.ca.Indicatiu,
             Tenses.ca.Present,
             [
-                ["-"],
-                ["-"],
                 ["ell cal"],
                 ["ella cal"],
-                ["-"],
-                ["-"],
                 ["ells calen"],
                 ["elles calen"],
             ],

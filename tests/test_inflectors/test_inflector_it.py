@@ -11,6 +11,7 @@ from verbecc.core.defs.types.mood import Moods
 from verbecc.core.defs.types.number import Number
 from verbecc.core.defs.types.person import Person
 from verbecc.core.defs.types.tense import Tenses
+from verbecc.core.inflectors.lang.it.inflector_it import DEFECTIVE_VERBS
 
 
 @pytest.fixture(scope="module")
@@ -39,6 +40,185 @@ def test_all_verbs_have_templates(ccg: CompleteConjugator):
         if verb.template not in template_names:
             missing_templates.add(verb.template)
     assert len(missing_templates) == 0
+
+
+def test_reflexive_defective_rules_inherit_and_can_override(
+    ccg: CompleteConjugator, monkeypatch: pytest.MonkeyPatch
+):
+    monkeypatch.setitem(
+        DEFECTIVE_VERBS,
+        "alzare",
+        {Moods.it.Indicativo: {Tenses.it.Presente: [("3", "s")]}},
+    )
+    reflexive = ccg.conjugate_mood_tense(
+        "alzarsi", Moods.it.Indicativo, Tenses.it.Presente
+    )
+    assert {(c.get_person(), c.get_number()) for c in reflexive} == {
+        (Person.Third, Number.Singular)
+    }
+    monkeypatch.setitem(
+        DEFECTIVE_VERBS,
+        "alzarsi",
+        {Moods.it.Indicativo: {Tenses.it.Presente: []}},
+    )
+    assert list(
+        ccg.conjugate_mood_tense("alzarsi", Moods.it.Indicativo, Tenses.it.Presente)
+    ) == []
+    assert len(
+        ccg.conjugate_mood_tense("alzare", Moods.it.Indicativo, Tenses.it.Presente)
+    ) == 2
+
+
+@pytest.mark.parametrize(
+    "verb",
+    [
+        "competere",
+        "concernere",
+        "divergere",
+        "fervere",
+        "fulgere",
+        "incombere",
+        "ostare",
+        "tangere",
+        "urgere",
+        "vertere",
+        "vigere",
+    ],
+)
+def test_missing_past_participle_and_compound_tenses(
+    ccg: CompleteConjugator, verb: str
+):
+    complete = ccg.conjugate(verb)
+    for mood, tense in (
+        (Moods.it.Participio, Tenses.it.ParticipioPassato),
+        (Moods.it.Indicativo, Tenses.it.PassatoProssimo),
+        (Moods.it.Indicativo, Tenses.it.TrapassatoProssimo),
+        (Moods.it.Indicativo, Tenses.it.TrapassatoRemoto),
+        (Moods.it.Indicativo, Tenses.it.FuturoAnteriore),
+        (Moods.it.Congiuntivo, Tenses.it.Passato),
+        (Moods.it.Congiuntivo, Tenses.it.Trapassato),
+        (Moods.it.Condizionale, Tenses.it.Passato),
+    ):
+        assert list(complete[mood][tense]) == []
+        assert list(ccg.conjugate_mood_tense(verb, mood, tense)) == []
+
+
+@pytest.mark.parametrize("verb", ["concernere", "ostare", "tangere", "urgere"])
+def test_unused_remote_past_is_empty(ccg: CompleteConjugator, verb: str):
+    tense = ccg.conjugate(verb)[Moods.it.Indicativo][Tenses.it.PassatoRemoto]
+    assert list(tense) == []
+
+
+def test_solere_preserves_attested_forms(ccg: CompleteConjugator):
+    complete = ccg.conjugate("solere")
+    assert "io soglio" in [
+        c[0] for c in complete[Moods.it.Indicativo][Tenses.it.Presente]
+    ]
+    assert "io solei" in [
+        c[0] for c in complete[Moods.it.Indicativo][Tenses.it.PassatoRemoto]
+    ]
+    assert "solito" in [
+        c[0] for c in complete[Moods.it.Participio][Tenses.it.ParticipioPassato]
+    ]
+    for mood, tense in (
+        (Moods.it.Indicativo, Tenses.it.Futuro),
+        (Moods.it.Indicativo, Tenses.it.PassatoProssimo),
+        (Moods.it.Indicativo, Tenses.it.TrapassatoProssimo),
+        (Moods.it.Indicativo, Tenses.it.TrapassatoRemoto),
+        (Moods.it.Indicativo, Tenses.it.FuturoAnteriore),
+        (Moods.it.Congiuntivo, Tenses.it.Passato),
+        (Moods.it.Congiuntivo, Tenses.it.Trapassato),
+        (Moods.it.Condizionale, Tenses.it.Presente),
+        (Moods.it.Condizionale, Tenses.it.Passato),
+        (Moods.it.Imperativo, Tenses.it.Affermativo),
+        (Moods.it.Imperativo, Tenses.it.negativo),
+        (Moods.it.Imperativo, Tenses.it.Negativo),
+    ):
+        assert list(complete[mood][tense]) == []
+
+
+def test_consumere_remote_and_compound_forms(ccg: CompleteConjugator):
+    complete = ccg.conjugate("consumere")
+    remote = complete[Moods.it.Indicativo][Tenses.it.PassatoRemoto]
+    assert {(c.get_person(), c.get_number()) for c in remote} == {
+        (Person.First, Number.Singular),
+        (Person.Third, Number.Singular),
+        (Person.Third, Number.Plural),
+    }
+    assert [c[0] for c in remote] == [
+        "io consunsi",
+        "lui consunse",
+        "lei consunse",
+        "loro consunsero",
+    ]
+    for mood, tense in (
+        (Moods.it.Indicativo, Tenses.it.Presente),
+        (Moods.it.Indicativo, Tenses.it.Imperfetto),
+        (Moods.it.Indicativo, Tenses.it.Futuro),
+        (Moods.it.Congiuntivo, Tenses.it.Presente),
+        (Moods.it.Congiuntivo, Tenses.it.Imperfetto),
+        (Moods.it.Condizionale, Tenses.it.Presente),
+        (Moods.it.Imperativo, Tenses.it.Affermativo),
+        (Moods.it.Imperativo, Tenses.it.negativo),
+        (Moods.it.Imperativo, Tenses.it.Negativo),
+        (Moods.it.Participio, Tenses.it.ParticipioPresente),
+    ):
+        assert list(complete[mood][tense]) == []
+    assert "io ho consunto" in [
+        c[0] for c in complete[Moods.it.Indicativo][Tenses.it.PassatoProssimo]
+    ]
+
+
+@pytest.mark.parametrize("verb,plural", [("calere", False), ("aggradare", True)])
+def test_third_person_simple_and_compound(
+    ccg: CompleteConjugator, verb: str, plural: bool
+):
+    complete = ccg.conjugate(verb)
+    expected = {(Person.Third, Number.Singular)}
+    if plural:
+        expected.add((Person.Third, Number.Plural))
+    for mood, tense in (
+        (Moods.it.Indicativo, Tenses.it.Presente),
+        (Moods.it.Indicativo, Tenses.it.PassatoProssimo),
+        (Moods.it.Congiuntivo, Tenses.it.Presente),
+        (Moods.it.Condizionale, Tenses.it.Passato),
+    ):
+        assert {
+            (c.get_person(), c.get_number()) for c in complete[mood][tense]
+        } == expected
+    assert list(complete[Moods.it.Imperativo][Tenses.it.Affermativo]) == []
+    assert list(complete[Moods.it.Imperativo][Tenses.it.negativo]) == []
+    assert list(complete[Moods.it.Imperativo][Tenses.it.Negativo]) == []
+    participle = "caluto" if verb == "calere" else "aggradato"
+    assert f"lui è {participle}" in [
+        c[0] for c in complete[Moods.it.Indicativo][Tenses.it.PassatoProssimo]
+    ]
+
+
+def test_concernere_personal_and_plural_forms(ccg: CompleteConjugator):
+    complete = ccg.conjugate("concernere")
+    forms = [c[0] for c in complete[Moods.it.Indicativo][Tenses.it.Presente]]
+    assert "io concerno" in forms
+    assert "loro concernono" in forms
+    assert "concerni" in [
+        c[0] for c in complete[Moods.it.Imperativo][Tenses.it.Affermativo]
+    ]
+
+
+def test_preserves_attested_rare_and_personal_forms(ccg: CompleteConjugator):
+    examples = [
+        ("divergere", Moods.it.Indicativo, Tenses.it.PassatoRemoto, "io diversi"),
+        ("piovere", Moods.it.Indicativo, Tenses.it.Presente, "tu piovi"),
+        ("calere", Moods.it.Indicativo, Tenses.it.Futuro, "lui calerà"),
+        ("calere", Moods.it.Condizionale, Tenses.it.Presente, "lui carrebbe"),
+        ("aggradare", Moods.it.Indicativo, Tenses.it.PassatoRemoto, "loro aggradarono"),
+        ("rifulgere", Moods.it.Indicativo, Tenses.it.PassatoProssimo, "io ho rifulso"),
+        ("stridere", Moods.it.Indicativo, Tenses.it.PassatoProssimo, "io ho striduto"),
+    ]
+    for verb, mood, tense, expected in examples:
+        assert expected in [
+            c[0] for c in ccg.conjugate_mood_tense(verb, mood, tense)
+        ]
 
 
 @pytest.mark.parametrize(

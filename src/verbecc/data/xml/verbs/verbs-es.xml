@@ -145,7 +145,7 @@
 <v><i>abofarse</i>		<t>ab:ofarse</t></v>
 <v><i>abofetear</i>		<t>cort:ar</t></v>
 <v><i>abogar</i>		<t>pag:ar</t></v>
-<v><i>abolir</i>		<t>abol:ir</t></v>
+<v><i>abolir</i>		<t>viv:ir</t></v>
 <v><i>abollar</i>		<t>cort:ar</t></v>
 <v><i>abollonar</i>		<t>cort:ar</t></v>
 <v><i>abolsarse</i>		<t>ab:olsarse</t></v>
@@ -222,7 +222,7 @@
 <v><i>acachetar</i>		<t>cort:ar</t></v>
 <v><i>acachetear</i>		<t>cort:ar</t></v>
 <v><i>academizar</i>		<t>ca:zar</t></v>
-<v><i>acaecer</i>		<t>acae:cer</t></v>
+<v><i>acaecer</i>		<t>cono:cer</t></v>
 <v><i>acaguasarse</i>		<t>acagu:asarse</t></v>
 <v><i>acairelar</i>		<t>cort:ar</t></v>
 <v><i>acalabrotar</i>		<t>cort:ar</t></v>
@@ -379,7 +379,7 @@
 <v><i>acongojar</i>		<t>cort:ar</t></v>
 <v><i>aconsejar</i>		<t>cort:ar</t></v>
 <v><i>aconsonantar</i>		<t>cort:ar</t></v>
-<v><i>acontecer</i>		<t>acae:cer</t></v>
+<v><i>acontecer</i>		<t>cono:cer</t></v>
 <v><i>acopar</i>		<t>cort:ar</t></v>
 <v><i>acopiar</i>		<t>cort:ar</t></v>
 <v><i>acopiarse</i>		<t>abest:iarse</t></v>
@@ -609,7 +609,7 @@
 <v><i>agravar</i>		<t>cort:ar</t></v>
 <v><i>agraviar</i>		<t>cort:ar</t></v>
 <v><i>agrazar</i>		<t>ca:zar</t></v>
-<v><i>agredir</i>		<t>abol:ir</t></v>
+<v><i>agredir</i>		<t>viv:ir</t></v>
 <v><i>agregar</i>		<t>pag:ar</t></v>
 <v><i>agremiar</i>		<t>cort:ar</t></v>
 <v><i>agriar</i>		<t>cort:ar</t></v>
@@ -1437,7 +1437,7 @@
 <v><i>atasajar</i>		<t>cort:ar</t></v>
 <v><i>atascar</i>		<t>sa:car</t></v>
 <v><i>ataviar</i>		<t>gu:iar</t></v>
-<v><i>atañer</i>		<t>atañ:er</t></v>
+<v><i>atañer</i>		<t>tañ:er</t></v>
 <v><i>atediar</i>		<t>cort:ar</t></v>
 <v><i>atejonarse</i>		<t>abrib:onarse</t></v>
 <v><i>atemorizar</i>		<t>ca:zar</t></v>
@@ -1450,7 +1450,7 @@
 <v><i>atentar</i>		<t>cort:ar</t></v>
 <v><i>atenuar</i>		<t>act:uar</t></v>
 <v><i>ateperetarse</i>		<t>ateper:etarse</t></v>
-<v><i>aterir</i>		<t>abol:ir</t></v>
+<v><i>aterir</i>		<t>viv:ir</t></v>
 <v><i>aterrajar</i>		<t>cort:ar</t></v>
 <v><i>aterrar</i>		<t>af:errar</t></v>
 <v><i>aterrerar</i>		<t>cort:ar</t></v>
@@ -1643,7 +1643,7 @@
 <v><i>balastar</i>		<t>cort:ar</t></v>
 <v><i>balaustrar</i>		<t>cort:ar</t></v>
 <v><i>balbucear</i>		<t>cort:ar</t></v>
-<v><i>balbucir</i>		<t>balbuc:ir</t></v>
+<v><i>balbucir</i>		<t>lu:cir</t></v>
 <v><i>balconear</i>		<t>cort:ar</t></v>
 <v><i>baldar</i>		<t>cort:ar</t></v>
 <v><i>baldear</i>		<t>cort:ar</t></v>
@@ -2441,7 +2441,7 @@
 <v><i>concelebrar</i>		<t>cort:ar</t></v>
 <v><i>concentrar</i>		<t>cort:ar</t></v>
 <v><i>conceptuar</i>		<t>act:uar</t></v>
-<v><i>concernir</i>		<t>abol:ir</t></v>
+<v><i>concernir</i>		<t>disc:ernir</t></v>
 <v><i>concertar</i>		<t>ac:ertar</t></v>
 <v><i>conchabar</i>		<t>cort:ar</t></v>
 <v><i>concienciar</i>		<t>cort:ar</t></v>
@@ -4008,7 +4008,7 @@
 <v><i>diligenciar</i>		<t>cort:ar</t></v>
 <v><i>dilucidar</i>		<t>cort:ar</t></v>
 <v><i>diluir</i>		<t>influ:ir</t></v>
-<v><i>diluviar</i>		<t>apedre:ar</t></v>
+<v><i>diluviar</i>		<t>cort:ar</t></v>
 <v><i>dimanar</i>		<t>cort:ar</t></v>
 <v><i>diminuir</i>		<t>influ:ir</t></v>
 <v><i>dimitir</i>		<t>viv:ir</t></v>
@@ -5895,7 +5895,7 @@
 <v><i>gansear</i>		<t>cort:ar</t></v>
 <v><i>ganzuar</i>		<t>act:uar</t></v>
 <v><i>garabatear</i>		<t>cort:ar</t></v>
-<v><i>garantir</i>		<t>abol:ir</t></v>
+<v><i>garantir</i>		<t>viv:ir</t></v>
 <v><i>garantizar</i>		<t>ca:zar</t></v>
 <v><i>garapiñar</i>		<t>cort:ar</t></v>
 <v><i>garbear</i>		<t>cort:ar</t></v>
@@ -6671,7 +6671,7 @@
 <v><i>llorar</i>		<t>cort:ar</t></v>
 <v><i>lloriquear</i>		<t>cort:ar</t></v>
 <v><i>llover</i>		<t>m:over</t></v>
-<v><i>lloviznar</i>		<t>apedre:ar</t></v>
+<v><i>lloviznar</i>		<t>cort:ar</t></v>
 <v><i>loar</i>		<t>cort:ar</t></v>
 <v><i>lobear</i>		<t>cort:ar</t></v>
 <v><i>lobreguecer</i>		<t>cono:cer</t></v>
@@ -8242,7 +8242,7 @@
 <v><i>relacionar</i>		<t>cort:ar</t></v>
 <v><i>relajar</i>		<t>cort:ar</t></v>
 <v><i>relamer</i>		<t>deb:er</t></v>
-<v><i>relampaguear</i>		<t>apedre:ar</t></v>
+<v><i>relampaguear</i>		<t>cort:ar</t></v>
 <v><i>relanzar</i>		<t>ca:zar</t></v>
 <v><i>relatar</i>		<t>cort:ar</t></v>
 <v><i>relativizar</i>		<t>ca:zar</t></v>
@@ -9325,7 +9325,7 @@
 <v><i>transformar</i>		<t>cort:ar</t></v>
 <v><i>transfretar</i>		<t>cort:ar</t></v>
 <v><i>transfundir</i>		<t>viv:ir</t></v>
-<v><i>transgredir</i>		<t>abol:ir</t></v>
+<v><i>transgredir</i>		<t>viv:ir</t></v>
 <v><i>transigir</i>		<t>adstrin:gir</t></v>
 <v><i>transistorizar</i>		<t>ca:zar</t></v>
 <v><i>transitar</i>		<t>cort:ar</t></v>

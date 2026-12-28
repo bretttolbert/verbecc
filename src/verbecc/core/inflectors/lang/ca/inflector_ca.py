@@ -16,6 +16,41 @@ from verbecc.core.conjugator.conjugation_object import ConjugationObjects
 from verbecc.core.defs.types.pronoun import Pronoun, Pronouns
 
 
+def _third_person_tenses() -> dict[Mood, dict[Tense, list[tuple[str, str]]]]:
+    persons = [("3", "s"), ("3", "p")]
+    return {
+        Moods.ca.Indicatiu: {
+            tense: persons.copy()
+            for tense in (
+                Tenses.ca.Present,
+                Tenses.ca.Imperfet,
+                Tenses.ca.PassatSimple,
+                Tenses.ca.Futur,
+            )
+        },
+        Moods.ca.Subjuntiu: {
+            tense: persons.copy() for tense in (Tenses.ca.Present, Tenses.ca.Imperfet)
+        },
+        Moods.ca.Condicional: {Tenses.ca.Present: persons.copy()},
+        Moods.ca.Imperatiu: {Tenses.ca.ImperatiuPresent: []},
+    }
+
+
+# Softcatalà's paradigms for caldre and ploure; Viccionari's paradigm for soler.
+DEFECTIVE_VERBS: dict[str, dict[Mood, dict[Tense, list[tuple[str, str]]]]] = {
+    "caldre": _third_person_tenses(),
+    "ploure": _third_person_tenses(),
+    "soler": {
+        Moods.ca.Indicatiu: {Tenses.ca.PassatSimple: [], Tenses.ca.Futur: []},
+        Moods.ca.Subjuntiu: {Tenses.ca.Present: [], Tenses.ca.Imperfet: []},
+        Moods.ca.Condicional: {Tenses.ca.Present: []},
+        Moods.ca.Imperatiu: {Tenses.ca.ImperatiuPresent: []},
+        Moods.ca.Gerundi: {Tenses.ca.Gerundi: []},
+        Moods.ca.Participi: {Tenses.ca.Participi: []},
+    },
+}
+
+
 class InflectorCa(inflector.Inflector):
     def __init__(
         self, lang_specific_options: Optional[LangSpecificOptions] = None
@@ -24,6 +59,11 @@ class InflectorCa(inflector.Inflector):
 
     def get_lang(self) -> LangCodeISO639_1:
         return LangCodeISO639_1.ca
+
+    def get_defective_tenses(
+        self, infinitive: str, mood: Mood, is_reflexive: bool = False
+    ) -> dict[Tense, list[tuple[str, str]]]:
+        return DEFECTIVE_VERBS.get(infinitive, {}).get(mood, {})
 
     def add_adverb_if_applicable(self, s: str, mood: Mood, tense: Tense) -> str:
         return s

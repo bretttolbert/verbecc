@@ -17,6 +17,7 @@ from verbecc.core.defs.types.tense import Tenses
 from verbecc.core.defs.types.tense import Tense
 from verbecc.core.parsers.tense_template_parser import TenseTemplateParser
 from verbecc.core.defs.types.pronoun import Pronouns
+from verbecc.core.inflectors.lang.es.inflector_es import DEFECTIVE_VERBS
 
 
 @pytest.fixture(scope="module")
@@ -905,34 +906,136 @@ def test_abolir_imperativo_afirmativo(ccg: CompleteConjugator):
 
 def test_soler_imperativo_afirmativo(ccg: CompleteConjugator):
     tc = ccg.conjugate_mood_tense("soler", Moods.es.Imperativo, Tenses.es.Afirmativo)
-    assert [c[0] for c in tc] == [
-        "suele",
-        "solé",
-        "suela",
-        "suela",
-        "suela",
-        "solamos",
-        "soled",
-        "suelan",
-        "suelan",
-        "suelan",
-    ]
+    assert list(tc) == []
 
 
 def test_soler_imperativo_negativo(ccg: CompleteConjugator):
     tc = ccg.conjugate_mood_tense("soler", Moods.es.Imperativo, Tenses.es.Negativo)
-    assert [c[0] for c in tc] == [
-        "no suelas",
-        "no suelas",
-        "no suela",
-        "no suela",
-        "no suela",
-        "no solamos",
-        "no soláis",
-        "no suelan",
-        "no suelan",
-        "no suelan",
-    ]
+    assert list(tc) == []
+
+
+@pytest.mark.parametrize(
+    "verb,present",
+    [
+        ("acaecer", "acaece"),
+        ("acontecer", "acontece"),
+        ("atañer", "atañe"),
+        ("concernir", "concierne"),
+        ("llover", "llueve"),
+        ("relampaguear", "relampaguea"),
+        ("lloviznar", "llovizna"),
+        ("diluviar", "diluvia"),
+    ],
+)
+def test_defective_third_person_forms(ccg: CompleteConjugator, verb: str, present: str):
+    complete = ccg.conjugate(verb)
+    simple = complete[Moods.es.Indicativo][Tenses.es.Presente]
+    plural = verb not in ("lloviznar", "diluviar")
+    for mood in (Moods.es.Indicativo, Moods.es.Subjuntivo, Moods.es.Condicional):
+        for tense in complete[mood].get_data():
+            assert {
+                (c.get_person(), c.get_number()) for c in complete[mood][tense]
+            } == (
+                {(Person.Third, Number.Singular), (Person.Third, Number.Plural)}
+                if plural
+                else {(Person.Third, Number.Singular)}
+            )
+    assert f"él {present}" in [c[0] for c in simple]
+    assert list(complete[Moods.es.Imperativo][Tenses.es.Afirmativo]) == []
+    assert list(complete[Moods.es.Imperativo][Tenses.es.Negativo]) == []
+    assert len(complete[Moods.es.Infinitivo][Tenses.es.Infinitivo]) > 0
+    assert len(complete[Moods.es.Participo][Tenses.es.Participo]) > 0
+
+
+@pytest.mark.parametrize(
+    "mood,tense",
+    [
+        (Moods.es.Indicativo, Tenses.es.PretéritoPerfectoSimple),
+        (Moods.es.Indicativo, Tenses.es.Futuro),
+        (Moods.es.Subjuntivo, Tenses.es.Futuro),
+        (Moods.es.Condicional, Tenses.es.Presente),
+        (Moods.es.Imperativo, Tenses.es.Afirmativo),
+        (Moods.es.Imperativo, Tenses.es.Negativo),
+    ],
+)
+def test_soler_unused_tenses_are_present_and_empty(
+    ccg: CompleteConjugator, mood: Mood, tense: Tense
+):
+    assert list(ccg.conjugate("soler")[mood][tense]) == []
+    assert list(ccg.conjugate_mood_tense("soler", mood, tense)) == []
+
+
+def test_balbucir_partial_forms_and_voseo(ccg: CompleteConjugator):
+    complete = ccg.conjugate("balbucir")
+    present = [c[0] for c in complete[Moods.es.Indicativo][Tenses.es.Presente]]
+    assert "yo balbuzco" not in present
+    assert "tú balbuces" in present
+    assert "vos balbucís" in present
+    assert "ellos balbucen" in present
+    assert list(complete[Moods.es.Subjuntivo][Tenses.es.Presente]) == []
+    assert list(complete[Moods.es.Imperativo][Tenses.es.Negativo]) == []
+    assert [
+        c[0] for c in complete[Moods.es.Imperativo][Tenses.es.Afirmativo]
+    ] == ["balbuce", "balbucí", "balbucid"]
+
+
+def test_reflexive_rules_are_distinct(
+    ccg: CompleteConjugator, monkeypatch: pytest.MonkeyPatch
+):
+    monkeypatch.setitem(
+        DEFECTIVE_VERBS,
+        "cortarse",
+        {Moods.es.Indicativo: {Tenses.es.Presente: []}},
+    )
+    assert list(
+        ccg.conjugate_mood_tense("cortarse", Moods.es.Indicativo, Tenses.es.Presente)
+    ) == []
+    assert len(
+        ccg.conjugate_mood_tense("cortar", Moods.es.Indicativo, Tenses.es.Presente)
+    ) > 0
+    monkeypatch.delitem(DEFECTIVE_VERBS, "cortarse")
+    monkeypatch.setitem(
+        DEFECTIVE_VERBS,
+        "cortar",
+        {Moods.es.Indicativo: {Tenses.es.Presente: []}},
+    )
+    assert len(
+        ccg.conjugate_mood_tense("cortarse", Moods.es.Indicativo, Tenses.es.Presente)
+    ) > 0
+
+
+@pytest.mark.parametrize(
+    "verb,expected",
+    [
+        ("abolir", "yo abolí"),
+        ("agredir", "yo agredí"),
+        ("transgredir", "yo transgredí"),
+        ("garantir", "yo garantí"),
+        ("aterirse", "yo me aterí"),
+    ],
+)
+def test_personal_verbs_keep_attested_preterite(
+    ccg: CompleteConjugator, verb: str, expected: str
+):
+    tense = ccg.conjugate_mood_tense(
+        verb, Moods.es.Indicativo, Tenses.es.PretéritoPerfectoSimple
+    )
+    assert expected in [c[0] for c in tense]
+
+
+def test_third_person_restrictions_preserve_real_forms(ccg: CompleteConjugator):
+    def forms(verb: str, tense: Tense) -> list[str]:
+        return [
+            c[0] for c in ccg.conjugate_mood_tense(verb, Moods.es.Indicativo, tense)
+        ]
+
+    assert "ellos han acaecido" in forms("acaecer", Tenses.es.PretéritoPerfectoCompuesto)
+    assert "ellos conciernen" in forms("concernir", Tenses.es.Presente)
+    assert "ellos atañerán" in forms("atañer", Tenses.es.Futuro)
+    assert "ellos relampaguean" in forms("relampaguear", Tenses.es.Presente)
+    assert "yo he solido" in forms("soler", Tenses.es.PretéritoPerfectoCompuesto)
+    assert "yo ladro" in forms("ladrar", Tenses.es.Presente)
+    assert "yo amanezco" in forms("amanecer", Tenses.es.Presente)
 
 
 def test_inflector_es_get_conj_objs(ccg: CompleteConjugator):

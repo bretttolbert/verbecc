@@ -26,6 +26,7 @@
 - [Multi-Language Conjugation](#multi-language-conjugation)
 - [Multi-Language Conjugation using English mood and tense names via `localization` module](#multi-language-conjugation-using-english-mood-and-tense-names-via-localization-module)
 - [Credits / Collaborators](#credits--collaborators)
+- [Defective Verbs](#defective-verbs)
 
 ## Quick Start
 
@@ -62,22 +63,6 @@ Get complete verb conjugation from infinitive
 | [Português (Portuguese)](./doc/example_output/pt.md) | [`ser` (to be)](./doc/example_output/pt.md#example-portuguese--ser-to-be) | | |
 | [Italiano (Italian)](./doc/example_output/it.md) | [`essere` (to be)](./doc/example_output/it.md#italian-essere-to-be) | | |
 | [Română (Romanian)](./doc/example_output/ro.md) | [`fi` (to be)](./doc/example_output/ro.md#romanian-fi-to-be) | | |
-
-For defective French verbs e.g. `abstraire`, `accroire`, `gésir`, unused tenses are
-included with an empty conjugation list. Partially used tenses include only their
-listed person and number combinations. These restrictions reflect common modern
-usage and may omit historical forms; the list of defective verbs is incomplete.
-Reflexive forms can have different restrictions from the corresponding
-non-reflexive verb. Restrictions are specified by person and number, not by
-individual pronoun or verb sense.
-An entry in the defective-verb rules does not by itself register a verb or
-guarantee that prediction can find a suitable conjugation template.
-
-Romanian defective verbs use the same empty-list and person/number conventions.
-Rules follow dictionary evidence for common usage, without restricting a verb
-solely because one of its meanings is impersonal. Romanian reflexive and
-clitic constructions are not currently supported as infinitive inputs, and
-existing templates can still contain unavailable forms marked `-`.
 
 ## Features
 * **Multilingual**
@@ -290,3 +275,62 @@ Observe below that strings may be still used for mood and tense, rather than the
 - French verb conjugation template XML files derived from Pierre Sarrazin's C++ program [Verbiste](https://perso.b2b2c.ca/~sarrazip/dev/verbiste.html). 
 - Conjugation XML files (Verbiste format) for Spanish, Portuguese, Italian and Romanian and machine-learning conjugation template prediction for unknown verbs dervied from Sekou Diao's older project [mlconjug](https://github.com/SekouD/mlconjug) however they have a newer version out now: [mlconjug3](https://github.com/SekouDiaoNlp/mlconjug3/)
 - Catalan verbs list imported from [catverbs](https://github.com/bpeel/catverbs)
+
+## Defective Verbs
+
+For defective French verbs e.g. `abstraire`, `accroire`, `gésir`, unused tenses are
+included with an empty conjugation list. Partially used tenses include only their
+listed person and number combinations. These restrictions reflect common modern
+usage and may omit historical forms; the list of defective verbs is incomplete.
+Reflexive forms can have different restrictions from the corresponding
+non-reflexive verb. Restrictions are specified by person and number, not by
+individual pronoun or verb sense.
+An entry in the defective-verb rules does not by itself register a verb or
+guarantee that prediction can find a suitable conjugation template.
+
+Romanian defective verbs use the same empty-list and person/number conventions.
+Rules follow dictionary evidence for common usage, without restricting a verb
+solely because one of its meanings is impersonal. Romanian reflexive and
+clitic constructions are not currently supported as infinitive inputs, and
+existing templates can still contain unavailable forms marked `-`.
+
+Spanish uses the same conventions. Restrictions are based on dictionary
+paradigms and common usage; figurative third-person plurals such as
+`llueven` are retained. Verbs with personal meanings or attested rare forms
+are not restricted solely because one use is impersonal. Sources disagree on
+some forms of `soler`; its compounds follow WordReference. Spanish reflexive
+rules are independent of their non-reflexive counterparts. The historical
+verb `premir` is not currently registered.
+
+Portuguese uses the same conventions. Its rules follow the documented
+defective paradigms in [Conjugação](https://www.conjugacao.com.br/) and
+[Priberam](https://dicionario.priberam.org/); the sources disagree on some
+verbs and forms. Weather and animal-sound verbs are not restricted solely
+because a particular meaning is impersonal or favors animal subjects.
+The third-person restriction for `urgir` follows the dictionary paradigms and
+cannot distinguish its different meanings.
+Reflexive forms inherit the base verb's rules unless they have their own entry.
+Other existing templates may still mark unavailable forms with `-`.
+
+Italian uses the same conventions, drawing on
+[Treccani](https://www.treccani.it/enciclopedia/verbi-difettivi_%28La-grammatica-italiana%29/)
+and [WordReference](https://www.wordreference.com/conj/ITverbs.aspx). Sources
+disagree on some rare forms; for example, the past historic of `divergere` is
+retained. Verbs are not restricted solely because one sense is impersonal.
+Reflexive forms inherit the base verb's rules unless they have their own entry.
+The historical verbs `arrogere`, `circonfulgere`, `colere`, `ire`,
+`prurigere`, and `serpere` are not registered. Existing templates can contain
+missing or malformed forms. In particular, Italian's combined infinitive and
+gerund group cannot suppress individual unused nonfinite forms with the
+person/number rules.
+
+Catalan follows the same conventions. The rules for `caldre` and `ploure`
+follow [Softcatalà](https://www.softcatala.org/conjugador-de-verbs/); for
+`soler` they follow [Viccionari](https://ca.wiktionary.org/wiki/soler), which
+lists fewer forms than Softcatalà. Other weather and animal-sound verbs retain
+personal forms when listed by Softcatalà, including figurative uses.
+Catalan compound tenses are not currently implemented, and existing templates
+can contain malformed forms. The clitic constructions `haver-hi` and
+`esdevenir-se` are not currently supported as infinitive inputs. `calamarsar`,
+`plugimor`, `atànyer`, and `succedir` are not registered; the registered
+spellings include `calamarsejar`, `atènyer`, and `succeir`.

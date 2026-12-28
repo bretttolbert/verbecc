@@ -16359,7 +16359,7 @@
 		<futuro>
 			<p><i>-</i></p>
 			<p><i>-</i></p>
-			<p><i>-</i></p>
+			<p><i>lerà</i></p>
 			<p><i>-</i></p>
 			<p><i>-</i></p>
 			<p><i>-</i></p>
@@ -16432,10 +16432,10 @@
 			<p><i>-</i></p>
 		</participio-presente>
 		<participio-passato>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
+			<p><i>luto</i></p>
+			<p><i>luta</i></p>
+			<p><i>luti</i></p>
+			<p><i>lute</i></p>
 		</participio-passato>
 	</Participio>
 </template>
@@ -17983,20 +17983,20 @@
 <template name="concern:ere">
 	<Indicativo>
 		<presente>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
+			<p><i>o</i></p>
+			<p><i>i</i></p>
 			<p><i>e</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
+			<p><i>iamo</i></p>
+			<p><i>ete</i></p>
+			<p><i>ono</i></p>
 		</presente>
 		<imperfetto>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
+			<p><i>evo</i></p>
+			<p><i>evi</i></p>
 			<p><i>eva</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
+			<p><i>evamo</i></p>
+			<p><i>evate</i></p>
+			<p><i>evano</i></p>
 		</imperfetto>
 		<passato-remoto>
 			<p><i>-</i></p>
@@ -18007,66 +18007,66 @@
 			<p><i>-</i></p>
 		</passato-remoto>
 		<futuro>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
+			<p><i>erò</i></p>
+			<p><i>erai</i></p>
 			<p><i>erà</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
+			<p><i>eremo</i></p>
+			<p><i>erete</i></p>
+			<p><i>eranno</i></p>
 		</futuro>
 		</Indicativo>
 	<Congiuntivo>
 		<presente>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
 			<p><i>a</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
+			<p><i>a</i></p>
+			<p><i>a</i></p>
+			<p><i>iamo</i></p>
+			<p><i>iate</i></p>
+			<p><i>ano</i></p>
 		</presente>
 		<imperfetto>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
+			<p><i>essi</i></p>
+			<p><i>essi</i></p>
 			<p><i>esse</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
+			<p><i>essimo</i></p>
+			<p><i>este</i></p>
+			<p><i>essero</i></p>
 		</imperfetto>
 		</Congiuntivo>
 	<Condizionale>
 		<presente>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
+			<p><i>erei</i></p>
+			<p><i>eresti</i></p>
 			<p><i>erebbe</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
+			<p><i>eremmo</i></p>
+			<p><i>ereste</i></p>
+			<p><i>erebbero</i></p>
 		</presente>
 		</Condizionale>
 	<Imperativo>
 		<affermativo>
 			<p><i>-</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
+			<p><i>i</i></p>
+			<p><i>a</i></p>
+			<p><i>iamo</i></p>
+			<p><i>ete</i></p>
+			<p><i>ano</i></p>
 		</affermativo>
 		<negativo>
 			<p><i>-</i></p>
 			<p><i>ere</i></p>
-			<p><i>cia</i></p>
-			<p><i>ciamo</i></p>
+			<p><i>a</i></p>
+			<p><i>iamo</i></p>
 			<p><i>ete</i></p>
-			<p><i>ciano</i></p>
+			<p><i>ano</i></p>
 		</negativo>
 		<Negativo>
 			<p><i>-</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
+			<p><i>ere</i></p>
+			<p><i>a</i></p>
+			<p><i>iamo</i></p>
+			<p><i>ete</i></p>
+			<p><i>ano</i></p>
 		</Negativo>
 	</Imperativo>
 	<Infinito>
@@ -58122,10 +58122,10 @@
 			<p><i>-</i></p>
 		</participio-presente>
 		<participio-passato>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
-			<p><i>-</i></p>
+			<p><i>olito</i></p>
+			<p><i>olita</i></p>
+			<p><i>oliti</i></p>
+			<p><i>olite</i></p>
 		</participio-passato>
 	</Participio>
 </template>

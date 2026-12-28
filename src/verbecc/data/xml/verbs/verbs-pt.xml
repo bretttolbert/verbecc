@@ -1392,7 +1392,7 @@
 <v><i>amanequinar</i>		<t>compr:ar</t></v>
 <v><i>amanhar</i>		<t>compr:ar</t></v>
 <v><i>amanhar-se</i>		<t>ababel:ar-se</t></v>
-<v><i>amanhecer</i>		<t>alvore:cer</t></v>
+<v><i>amanhecer</i>		<t>aque:cer</t></v>
 <v><i>amaninhar</i>		<t>compr:ar</t></v>
 <v><i>amaninhar-se</i>		<t>ababel:ar-se</t></v>
 <v><i>amanonsiar</i>		<t>compr:ar</t></v>
@@ -1648,7 +1648,7 @@
 <v><i>anistiar</i>		<t>compr:ar</t></v>
 <v><i>aniversariar</i>		<t>compr:ar</t></v>
 <v><i>anogueirar</i>		<t>compr:ar</t></v>
-<v><i>anoitecer</i>		<t>alvore:cer</t></v>
+<v><i>anoitecer</i>		<t>aque:cer</t></v>
 <v><i>anojar</i>		<t>compr:ar</t></v>
 <v><i>anojar-se</i>		<t>ababel:ar-se</t></v>
 <v><i>anonadar</i>		<t>compr:ar</t></v>
@@ -2717,7 +2717,7 @@
 <v><i>baldoar</i>		<t>perdo:ar</t></v>
 <v><i>baldrocar</i>		<t>aban:car</t></v>
 <v><i>balear</i>		<t>compr:ar</t></v>
-<v><i>balir</i>		<t>bal:ir</t></v>
+<v><i>balir</i>		<t>garant:ir</t></v>
 <v><i>balistar</i>		<t>compr:ar</t></v>
 <v><i>balizar</i>		<t>compr:ar</t></v>
 <v><i>balnear</i>		<t>relampague:ar</t></v>
@@ -2754,7 +2754,7 @@
 <v><i>bangular</i>		<t>compr:ar</t></v>
 <v><i>banhar</i>		<t>compr:ar</t></v>
 <v><i>banhar-se</i>		<t>ababel:ar-se</t></v>
-<v><i>banir</i>		<t>retorqu:ir</t></v>
+<v><i>banir</i>		<t>garant:ir</t></v>
 <v><i>banquetear</i>		<t>relampague:ar</t></v>
 <v><i>banquetear-se</i>		<t>abande:ar-se</t></v>
 <v><i>banzar</i>		<t>compr:ar</t></v>
@@ -2966,7 +2966,7 @@
 <v><i>bramar</i>		<t>compr:ar</t></v>
 <v><i>bramir</i>		<t>bal:ir</t></v>
 <v><i>brandear</i>		<t>relampague:ar</t></v>
-<v><i>brandir</i>		<t>retorqu:ir</t></v>
+<v><i>brandir</i>		<t>garant:ir</t></v>
 <v><i>branquear</i>		<t>relampague:ar</t></v>
 <v><i>branquear-se</i>		<t>abande:ar-se</t></v>
 <v><i>branquejar</i>		<t>compr:ar</t></v>
@@ -3231,7 +3231,7 @@
 <v><i>carpear</i>		<t>relampague:ar</t></v>
 <v><i>carpetear</i>		<t>relampague:ar</t></v>
 <v><i>carpintejar</i>		<t>compr:ar</t></v>
-<v><i>carpir</i>		<t>retorqu:ir</t></v>
+<v><i>carpir</i>		<t>brun:ir</t></v>
 <v><i>carpir-se</i>		<t>aguerr:ir-se</t></v>
 <v><i>carranquear</i>		<t>relampague:ar</t></v>
 <v><i>carrapatar-se</i>		<t>ababel:ar-se</t></v>
@@ -3443,7 +3443,7 @@
 <v><i>chorrar</i>		<t>compr:ar</t></v>
 <v><i>choutar</i>		<t>compr:ar</t></v>
 <v><i>choutear</i>		<t>relampague:ar</t></v>
-<v><i>chover</i>		<t>chov:er</t></v>
+<v><i>chover</i>		<t>vend:er</t></v>
 <v><i>chuchar</i>		<t>compr:ar</t></v>
 <v><i>chuchurrear</i>		<t>relampague:ar</t></v>
 <v><i>chufar</i>		<t>compr:ar</t></v>
@@ -3458,7 +3458,7 @@
 <v><i>churrasquear</i>		<t>relampague:ar</t></v>
 <v><i>chusmar</i>		<t>compr:ar</t></v>
 <v><i>chutar</i>		<t>compr:ar</t></v>
-<v><i>chuviscar</i>		<t>nevis:car</t></v>
+<v><i>chuviscar</i>		<t>fi:car</t></v>
 <v><i>chuçar</i>		<t>come:çar</t></v>
 <v><i>cianosar</i>		<t>compr:ar</t></v>
 <v><i>ciar</i>		<t>ab:ar</t></v>
@@ -3578,7 +3578,7 @@
 <v><i>coarctar</i>		<t>compr:ar</t></v>
 <v><i>coarctar-se</i>		<t>ababel:ar-se</t></v>
 <v><i>coatar</i>		<t>compr:ar</t></v>
-<v><i>coaxar</i>		<t>bal:ar</t></v>
+<v><i>coaxar</i>		<t>compr:ar</t></v>
 <v><i>cobaltizar</i>		<t>compr:ar</t></v>
 <v><i>cobiçar</i>		<t>come:çar</t></v>
 <v><i>cobrar</i>		<t>compr:ar</t></v>
@@ -3647,7 +3647,7 @@
 <v><i>colonizar</i>		<t>compr:ar</t></v>
 <v><i>colorar</i>		<t>compr:ar</t></v>
 <v><i>colorear</i>		<t>relampague:ar</t></v>
-<v><i>colorir</i>		<t>retorqu:ir</t></v>
+<v><i>colorir</i>		<t>brun:ir</t></v>
 <v><i>colorir-se</i>		<t>aguerr:ir-se</t></v>
 <v><i>colorizar</i>		<t>compr:ar</t></v>
 <v><i>coltarizar</i>		<t>compr:ar</t></v>
@@ -4395,7 +4395,7 @@
 <v><i>democratizar</i>		<t>compr:ar</t></v>
 <v><i>democratizar-se</i>		<t>ababel:ar-se</t></v>
 <v><i>demolhar</i>		<t>compr:ar</t></v>
-<v><i>demolir</i>		<t>retorqu:ir</t></v>
+<v><i>demolir</i>		<t>brun:ir</t></v>
 <v><i>demonetizar</i>		<t>compr:ar</t></v>
 <v><i>demonstrar</i>		<t>compr:ar</t></v>
 <v><i>demonstrar-se</i>		<t>ababel:ar-se</t></v>
@@ -8987,7 +8987,7 @@
 <v><i>exasperar</i>		<t>compr:ar</t></v>
 <v><i>exasperar-se</i>		<t>ababel:ar-se</t></v>
 <v><i>exatificar</i>		<t>aban:car</t></v>
-<v><i>exaurir</i>		<t>brun:ir</t></v>
+<v><i>exaurir</i>		<t>garant:ir</t></v>
 <v><i>exaurir-se</i>		<t>comed:ir-se</t></v>
 <v><i>exaustar</i>		<t>compr:ar</t></v>
 <v><i>exaustar-se</i>		<t>ababel:ar-se</t></v>
@@ -9065,7 +9065,7 @@
 <v><i>explicar</i>		<t>aban:car</t></v>
 <v><i>explicar-se</i>		<t>aban:car-se</t></v>
 <v><i>explicitar</i>		<t>compr:ar</t></v>
-<v><i>explodir</i>		<t>brun:ir</t></v>
+<v><i>explodir</i>		<t>garant:ir</t></v>
 <v><i>explorar</i>		<t>compr:ar</t></v>
 <v><i>explotar</i>		<t>compr:ar</t></v>
 <v><i>expluir</i>		<t>distribu:ir</t></v>
@@ -9500,7 +9500,7 @@
 <v><i>fugir</i>		<t>f:ugir</t></v>
 <v><i>fugir-se</i>		<t>f:ugir-se</t></v>
 <v><i>fujicar</i>		<t>aban:car</t></v>
-<v><i>fulgir</i>		<t>brun:ir</t></v>
+<v><i>fulgir</i>		<t>redi:gir</t></v>
 <v><i>fulgurar</i>		<t>compr:ar</t></v>
 <v><i>fulminar</i>		<t>compr:ar</t></v>
 <v><i>fumar</i>		<t>ach:ar</t></v>
@@ -9603,7 +9603,7 @@
 <v><i>garimpar</i>		<t>compr:ar</t></v>
 <v><i>garnear</i>		<t>relampague:ar</t></v>
 <v><i>garnir</i>		<t>garant:ir</t></v>
-<v><i>garoar</i>		<t>perdo:ar</t></v>
+<v><i>garoar</i>		<t>compr:ar</t></v>
 <v><i>garotar</i>		<t>compr:ar</t></v>
 <v><i>garrar</i>		<t>compr:ar</t></v>
 <v><i>garrear</i>		<t>relampague:ar</t></v>
@@ -9640,7 +9640,7 @@
 <v><i>gavionar</i>		<t>compr:ar</t></v>
 <v><i>gazear</i>		<t>relampague:ar</t></v>
 <v><i>gazetear</i>		<t>relampague:ar</t></v>
-<v><i>gear</i>		<t>brot:ar</t></v>
+<v><i>gear</i>		<t>relampague:ar</t></v>
 <v><i>gebar</i>		<t>ach:ar</t></v>
 <v><i>gelar</i>		<t>ach:ar</t></v>
 <v><i>gelar-se</i>		<t>ach:ar-se</t></v>
@@ -9836,7 +9836,7 @@
 <v><i>harpejar</i>		<t>compr:ar</t></v>
 <v><i>hastear</i>		<t>relampague:ar</t></v>
 <v><i>hastear-se</i>		<t>abande:ar-se</t></v>
-<v><i>haurir</i>		<t>brun:ir</t></v>
+<v><i>haurir</i>		<t>garant:ir</t></v>
 <v><i>haver</i>		<t>h:aver</t></v>
 <v><i>haver-se</i>		<t>h:aver-se</t></v>
 <v><i>hebetar</i>		<t>compr:ar</t></v>
@@ -9955,7 +9955,7 @@
 <v><i>imbricar-se</i>		<t>aban:car-se</t></v>
 <v><i>imbuir</i>		<t>distribu:ir</t></v>
 <v><i>imediatar</i>		<t>compr:ar</t></v>
-<v><i>imergir</i>		<t>imer:gir</t></v>
+<v><i>imergir</i>		<t>redi:gir</t></v>
 <v><i>imergir-se</i>		<t>imer:gir-se</t></v>
 <v><i>imigrar</i>		<t>compr:ar</t></v>
 <v><i>imiscuir</i>		<t>distribu:ir</t></v>
@@ -10576,7 +10576,7 @@
 <v><i>later</i>		<t>vend:er</t></v>
 <v><i>latinar</i>		<t>compr:ar</t></v>
 <v><i>latinizar</i>		<t>compr:ar</t></v>
-<v><i>latir</i>		<t>bal:ir</t></v>
+<v><i>latir</i>		<t>garant:ir</t></v>
 <v><i>latir-se</i>		<t>lat:ir-se</t></v>
 <v><i>latrocinar</i>		<t>compr:ar</t></v>
 <v><i>laudanizar</i>		<t>compr:ar</t></v>
@@ -11360,7 +11360,7 @@
 <v><i>neologismar</i>		<t>compr:ar</t></v>
 <v><i>neutralizar</i>		<t>compr:ar</t></v>
 <v><i>neutralizar-se</i>		<t>ababel:ar-se</t></v>
-<v><i>nevar</i>		<t>nev:ar</t></v>
+<v><i>nevar</i>		<t>compr:ar</t></v>
 <v><i>nevar-se</i>		<t>nev:ar-se</t></v>
 <v><i>neviscar</i>		<t>nevis:car</t></v>
 <v><i>nevoar</i>		<t>perdo:ar</t></v>
@@ -13171,7 +13171,7 @@
 <v><i>relicitar</i>		<t>compr:ar</t></v>
 <v><i>religar</i>		<t>cheg:ar</t></v>
 <v><i>relimar</i>		<t>compr:ar</t></v>
-<v><i>relinchar</i>		<t>bal:ar</t></v>
+<v><i>relinchar</i>		<t>compr:ar</t></v>
 <v><i>relotear</i>		<t>relampague:ar</t></v>
 <v><i>relumbrar</i>		<t>compr:ar</t></v>
 <v><i>relutar</i>		<t>compr:ar</t></v>
@@ -14571,7 +14571,7 @@
 <v><i>tingir</i>		<t>fri:gir</t></v>
 <v><i>tingir-se</i>		<t>cin:gir-se</t></v>
 <v><i>tinguijar</i>		<t>compr:ar</t></v>
-<v><i>tinir</i>		<t>brun:ir</t></v>
+<v><i>tinir</i>		<t>garant:ir</t></v>
 <v><i>tintar</i>		<t>compr:ar</t></v>
 <v><i>tintinabular</i>		<t>compr:ar</t></v>
 <v><i>tintinar</i>		<t>compr:ar</t></v>
@@ -14914,7 +14914,7 @@
 <v><i>trotar</i>		<t>compr:ar</t></v>
 <v><i>trotear</i>		<t>relampague:ar</t></v>
 <v><i>trovar</i>		<t>compr:ar</t></v>
-<v><i>trovejar</i>		<t>nev:ar</t></v>
+<v><i>trovejar</i>		<t>compr:ar</t></v>
 <v><i>troviscar</i>		<t>aban:car</t></v>
 <v><i>troviscar-se</i>		<t>aban:car-se</t></v>
 <v><i>trovoar</i>		<t>perdo:ar</t></v>
@@ -14998,7 +14998,7 @@
 <v><i>upar</i>		<t>ab:ar</t></v>
 <v><i>urbanizar</i>		<t>compr:ar</t></v>
 <v><i>urdir</i>		<t>garant:ir</t></v>
-<v><i>urgir</i>		<t>retorqu:ir</t></v>
+<v><i>urgir</i>		<t>redi:gir</t></v>
 <v><i>urinar</i>		<t>compr:ar</t></v>
 <v><i>urinar-se</i>		<t>ababel:ar-se</t></v>
 <v><i>urrar</i>		<t>ach:ar</t></v>
@@ -15102,7 +15102,7 @@
 <v><i>venializar</i>		<t>compr:ar</t></v>
 <v><i>ventanear</i>		<t>relampague:ar</t></v>
 <v><i>ventanejar</i>		<t>compr:ar</t></v>
-<v><i>ventar</i>		<t>nev:ar</t></v>
+<v><i>ventar</i>		<t>compr:ar</t></v>
 <v><i>ventilar</i>		<t>compr:ar</t></v>
 <v><i>ventilar-se</i>		<t>ababel:ar-se</t></v>
 <v><i>ver</i>		<t>v:er</t></v>

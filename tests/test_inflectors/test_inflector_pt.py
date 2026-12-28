@@ -14,6 +14,7 @@ from verbecc.core.defs.types.number import Number
 from verbecc.core.defs.types.person import Person
 from verbecc.core.defs.types.tense import Tense
 from verbecc.core.defs.types.tense import Tenses
+from verbecc.core.inflectors.lang.pt.inflector_pt import DEFECTIVE_VERBS
 
 
 @pytest.fixture(scope="module")
@@ -42,6 +43,187 @@ def test_all_verbs_have_templates(ccg: CompleteConjugator):
         if verb.template not in template_names:
             missing_templates.add(verb.template)
     assert len(missing_templates) == 0
+
+
+@pytest.mark.parametrize("verb", ["falir", "precaver", "reaver", "remir"])
+def test_defective_present_and_imperative(ccg: CompleteConjugator, verb: str):
+    complete = ccg.conjugate(verb)
+    indicative = complete[Moods.pt.Indicativo][Tenses.pt.Presente]
+    assert {(c.get_person(), c.get_number()) for c in indicative} == {
+        (Person.First, Number.Plural),
+        (Person.Second, Number.Plural),
+    }
+    assert list(complete[Moods.pt.Subjuntivo][Tenses.pt.Presente]) == []
+    assert list(complete[Moods.pt.Imperativo][Tenses.pt.Negativo]) == []
+    affirmative = complete[Moods.pt.Imperativo][Tenses.pt.Afirmativo]
+    assert {(c.get_person(), c.get_number()) for c in affirmative} == {
+        (Person.Second, Number.Plural)
+    }
+    compound = complete[Moods.pt.Indicativo][Tenses.pt.PretéritoPerfeitoComposto]
+    assert (Person.First, Number.Singular) in {
+        (c.get_person(), c.get_number()) for c in compound
+    }
+    assert list(
+        ccg.conjugate_mood_tense(verb, Moods.pt.Subjuntivo, Tenses.pt.Presente)
+    ) == []
+
+
+@pytest.mark.parametrize(
+    "verb,second_person",
+    [
+        ("carpir", "tu carpes"),
+        ("colorir", "tu colores"),
+        ("demolir", "tu demoles"),
+        ("fulgir", "tu fulges"),
+        ("ganir", "tu ganes"),
+        ("latir", "tu lates"),
+        ("soer", "tu sóis"),
+        ("tinir", "tu tines"),
+    ],
+)
+def test_defective_present_without_first_singular(
+    ccg: CompleteConjugator, verb: str, second_person: str
+):
+    complete = ccg.conjugate(verb)
+    present = complete[Moods.pt.Indicativo][Tenses.pt.Presente]
+    assert second_person in [c[0] for c in present]
+    assert {(c.get_person(), c.get_number()) for c in present} == {
+        (Person.Second, Number.Singular),
+        (Person.Third, Number.Singular),
+        (Person.First, Number.Plural),
+        (Person.Second, Number.Plural),
+        (Person.Third, Number.Plural),
+    }
+    if verb not in ("fulgir", "ganir", "latir", "tinir"):
+        assert list(complete[Moods.pt.Subjuntivo][Tenses.pt.Presente]) == []
+    assert list(complete[Moods.pt.Imperativo][Tenses.pt.Negativo]) == []
+    assert {
+        (c.get_person(), c.get_number())
+        for c in complete[Moods.pt.Imperativo][Tenses.pt.Afirmativo]
+    } == {(Person.Second, Number.Singular), (Person.Second, Number.Plural)}
+
+
+@pytest.mark.parametrize(
+    "verb,third_singular",
+    [("fulgir", "fulja"), ("ganir", "gana"), ("latir", "lata"), ("tinir", "tina")],
+)
+def test_attested_third_person_subjunctive(
+    ccg: CompleteConjugator, verb: str, third_singular: str
+):
+    tense = ccg.conjugate_mood_tense(verb, Moods.pt.Subjuntivo, Tenses.pt.Presente)
+    assert {(c.get_person(), c.get_number()) for c in tense} == {
+        (Person.Third, Number.Singular),
+        (Person.Third, Number.Plural),
+    }
+    assert f"que ele {third_singular}" in [c[0] for c in tense]
+
+
+def test_precaver_reflexive_uses_same_defective_forms(ccg: CompleteConjugator):
+    tense = ccg.conjugate_mood_tense(
+        "precaver-se", Moods.pt.Indicativo, Tenses.pt.Presente
+    )
+    assert [c[0] for c in tense] == ["nós precavemos-nos", "vós precaveis-vos"]
+
+
+def test_reflexive_rules_can_override_base(
+    ccg: CompleteConjugator, monkeypatch: pytest.MonkeyPatch
+):
+    monkeypatch.setitem(
+        DEFECTIVE_VERBS,
+        "precaver-se",
+        {Moods.pt.Indicativo: {Tenses.pt.Presente: []}},
+    )
+    assert list(
+        ccg.conjugate_mood_tense("precaver-se", Moods.pt.Indicativo, Tenses.pt.Presente)
+    ) == []
+    assert len(
+        ccg.conjugate_mood_tense("precaver", Moods.pt.Indicativo, Tenses.pt.Presente)
+    ) == 2
+
+
+def test_chover_keeps_personal_simple_and_compound(ccg: CompleteConjugator):
+    complete = ccg.conjugate("chover")
+    for mood, tense in (
+        (Moods.pt.Indicativo, Tenses.pt.Presente),
+        (Moods.pt.Indicativo, Tenses.pt.PretéritoPerfeitoComposto),
+        (Moods.pt.Infinitivo, Tenses.pt.InfinitivoPessoalPresente),
+        (Moods.pt.Infinitivo, Tenses.pt.InfinitivoPessoalComposto),
+    ):
+        assert (Person.First, Number.Singular) in {
+            (c.get_person(), c.get_number()) for c in complete[mood][tense]
+        }
+    assert "eu chovo" in [
+        c[0] for c in complete[Moods.pt.Indicativo][Tenses.pt.Presente]
+    ]
+    assert "chove tu" in [
+        c[0] for c in complete[Moods.pt.Imperativo][Tenses.pt.Afirmativo]
+    ]
+    assert len(complete[Moods.pt.Infinitivo][Tenses.pt.Infinitivo]) > 0
+    assert len(complete[Moods.pt.Particípio][Tenses.pt.Particípio]) > 0
+
+
+def test_urgir_third_person_simple_and_compound(ccg: CompleteConjugator):
+    complete = ccg.conjugate("urgir")
+    for mood, tense in (
+        (Moods.pt.Indicativo, Tenses.pt.Presente),
+        (Moods.pt.Indicativo, Tenses.pt.PretéritoPerfeitoComposto),
+        (Moods.pt.Subjuntivo, Tenses.pt.Presente),
+        (Moods.pt.Infinitivo, Tenses.pt.InfinitivoPessoalPresente),
+        (Moods.pt.Infinitivo, Tenses.pt.InfinitivoPessoalComposto),
+    ):
+        assert {(c.get_person(), c.get_number()) for c in complete[mood][tense]} == {
+            (Person.Third, Number.Singular),
+            (Person.Third, Number.Plural),
+        }
+    assert "ele urge" in [
+        c[0] for c in complete[Moods.pt.Indicativo][Tenses.pt.Presente]
+    ]
+    assert "eles têm urgido" in [
+        c[0] for c in complete[Moods.pt.Indicativo][Tenses.pt.PretéritoPerfeitoComposto]
+    ]
+    assert list(complete[Moods.pt.Imperativo][Tenses.pt.Afirmativo]) == []
+    assert len(complete[Moods.pt.Infinitivo][Tenses.pt.Infinitivo]) > 0
+    assert len(complete[Moods.pt.Particípio][Tenses.pt.Particípio]) > 0
+
+
+@pytest.mark.parametrize(
+    "verb,expected",
+    [
+        ("amanhecer", "eu amanheço"),
+        ("anoitecer", "eu anoiteço"),
+        ("balir", "eu balo"),
+        ("banir", "eu bano"),
+        ("brandir", "eu brando"),
+        ("chuviscar", "eu chuvisco"),
+        ("coaxar", "eu coaxo"),
+        ("exaurir", "eu exauro"),
+        ("explodir", "eu explodo"),
+        ("garoar", "eu garoo"),
+        ("gear", "eu geio"),
+        ("haurir", "eu hauro"),
+        ("imergir", "eu imerjo"),
+        ("nevar", "eu nevo"),
+        ("relinchar", "eu relincho"),
+        ("trovejar", "eu trovejo"),
+        ("ventar", "eu vento"),
+    ],
+)
+def test_personal_uses_remain_available(
+    ccg: CompleteConjugator, verb: str, expected: str
+):
+    tense = ccg.conjugate_mood_tense(verb, Moods.pt.Indicativo, Tenses.pt.Presente)
+    assert expected in [c[0] for c in tense]
+
+
+def test_gear_irregular_forms(ccg: CompleteConjugator):
+    present = ccg.conjugate_mood_tense(
+        "gear", Moods.pt.Subjuntivo, Tenses.pt.Presente
+    )
+    preterite = ccg.conjugate_mood_tense(
+        "gear", Moods.pt.Indicativo, Tenses.pt.PretéritoPerfeito
+    )
+    assert "que eu geie" in [c[0] for c in present]
+    assert "nós geámos" in [c[0] for c in preterite]
 
 
 @pytest.mark.parametrize(

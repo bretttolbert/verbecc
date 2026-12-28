@@ -14,6 +14,115 @@ from verbecc.core.inflectors.inflector import Inflector
 from verbecc.core.defs.types.pronoun import Pronoun, Pronouns
 
 
+def _third_person_tenses() -> dict[Mood, dict[Tense, list[tuple[str, str]]]]:
+    persons = [("3", "s"), ("3", "p")]
+    return {
+        Moods.pt.Indicativo: {
+            tense: persons.copy()
+            for tense in (
+                Tenses.pt.Presente,
+                Tenses.pt.PretéritoImperfeito,
+                Tenses.pt.PretéritoPerfeito,
+                Tenses.pt.PretéritoMaisQuePerfeito,
+                Tenses.pt.FuturoDoPresente,
+                Tenses.pt.PretéritoPerfeitoComposto,
+                Tenses.pt.PretéritoMaisQuePerfeitoComposto,
+                Tenses.pt.PretéritoMaisQuePerfeitoAnterior,
+                Tenses.pt.FuturoDoPresenteComposto,
+            )
+        },
+        Moods.pt.Subjuntivo: {
+            tense: persons.copy()
+            for tense in (
+                Tenses.pt.Presente,
+                Tenses.pt.PretéritoImperfeito,
+                Tenses.pt.Futuro,
+                Tenses.pt.PretéritoPerfeito,
+                Tenses.pt.PretéritoMaisQuePerfeito,
+                Tenses.pt.FuturoComposto,
+            )
+        },
+        Moods.pt.Condicional: {
+            tense: persons.copy()
+            for tense in (
+                Tenses.pt.FuturoDoPretérito,
+                Tenses.pt.FuturoDoPretéritoComposto,
+            )
+        },
+        Moods.pt.Infinitivo: {
+            tense: persons.copy()
+            for tense in (
+                Tenses.pt.InfinitivoPessoalPresente,
+                Tenses.pt.InfinitivoPessoalComposto,
+            )
+        },
+        Moods.pt.Imperativo: {
+            Tenses.pt.Afirmativo: [],
+            Tenses.pt.Negativo: [],
+        },
+    }
+
+
+def _plural_present_tenses() -> dict[Mood, dict[Tense, list[tuple[str, str]]]]:
+    return {
+        Moods.pt.Indicativo: {Tenses.pt.Presente: [("1", "p"), ("2", "p")]},
+        Moods.pt.Subjuntivo: {Tenses.pt.Presente: []},
+        Moods.pt.Imperativo: {
+            Tenses.pt.Afirmativo: [("2", "p")],
+            Tenses.pt.Negativo: [],
+        },
+    }
+
+
+def _no_first_singular_present_tenses() -> (
+    dict[Mood, dict[Tense, list[tuple[str, str]]]]
+):
+    return {
+        Moods.pt.Indicativo: {
+            Tenses.pt.Presente: [
+                ("2", "s"),
+                ("3", "s"),
+                ("1", "p"),
+                ("2", "p"),
+                ("3", "p"),
+            ]
+        },
+        Moods.pt.Subjuntivo: {Tenses.pt.Presente: []},
+        Moods.pt.Imperativo: {
+            Tenses.pt.Afirmativo: [("2", "s"), ("2", "p")],
+            Tenses.pt.Negativo: [],
+        },
+    }
+
+
+# https://www.conjugacao.com.br/ and https://dicionario.priberam.org/
+DEFECTIVE_VERBS: dict[str, dict[Mood, dict[Tense, list[tuple[str, str]]]]] = {
+    verb: _plural_present_tenses()
+    for verb in ("falir", "precaver", "reaver", "remir")
+}
+DEFECTIVE_VERBS["urgir"] = _third_person_tenses()
+DEFECTIVE_VERBS.update(
+    {
+        verb: _no_first_singular_present_tenses()
+        for verb in (
+            "carpir",
+            "colorir",
+            "demolir",
+            "fulgir",
+            "ganir",
+            "latir",
+            "soer",
+            "tinir",
+        )
+    }
+)
+for verb in ("fulgir", "ganir", "latir", "tinir"):
+    DEFECTIVE_VERBS[verb][Moods.pt.Subjuntivo][Tenses.pt.Presente] = [
+        ("3", "s"),
+        ("3", "p"),
+    ]
+
+
 class InflectorPt(Inflector):
 
     # public:
@@ -25,6 +134,14 @@ class InflectorPt(Inflector):
 
     def get_lang(self) -> LangCodeISO639_1:
         return LangCodeISO639_1.pt
+
+    def get_defective_tenses(
+        self, infinitive: str, mood: Mood, is_reflexive: bool = False
+    ) -> dict[Tense, list[tuple[str, str]]]:
+        rules = DEFECTIVE_VERBS.get(infinitive, {})
+        if is_reflexive:
+            rules = DEFECTIVE_VERBS.get(infinitive + "-se", rules)
+        return rules.get(mood, {})
 
     def add_subjunctive_relative_pronoun(self, s: str, tense: Tense | str | None) -> str:
         if tense == Tenses.pt.Presente:
