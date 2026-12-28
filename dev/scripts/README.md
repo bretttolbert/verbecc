@@ -56,3 +56,28 @@ The Spanish and Portuguese helpers default to `dry_run=True`; use
 `dry_run=False` to apply the removals. **Even a dry run writes the output
 file**, so choose a separate output path. Development examples for these
 helpers are in [`tests/scripts/test_xml_modifier.py`](../../tests/scripts/test_xml_modifier.py).
+
+## Translate verb XML
+
+[`verb_xml_auto_translate.py`](verb_xml_auto_translate.py) fills missing
+English translations using the OpenAI API. Set `OPENAI_API_KEY` (or
+`LLM_API_KEY`), then run, for example:
+
+```bash
+uv run --locked --extra dev python dev/scripts/verb_xml_auto_translate.py --lang fr --count 5 --sleep 5 --dry-run
+```
+
+Omit `--lang` to process all supported languages, and omit `--count` for no
+limit. `--dry-run` still makes paid API requests but does not modify files.
+The script logs request progress and the original and proposed `<v>` XML for
+each translation, including during a dry run.
+The default model is `gpt-4o-mini`; select another with `--model` or
+`LLM_MODEL`. Use `--max-attempts`, `--retry-delay`, and `--max-retry-delay`
+to configure exponential retries for transient errors. The minimum `--sleep`
+interval applies between requests, including retries. Numeric `Retry-After`
+headers may extend the retry delay beyond its cap.
+
+Existing translations and unrelated XML formatting are preserved. Each
+successful translation is saved immediately, without a backup, so a stopped
+run can be resumed. The script stops on an API, response, or file error.
+Model-generated translations should be reviewed before committing.
