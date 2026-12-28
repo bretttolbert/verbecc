@@ -1607,5 +1607,14 @@ def test_conjugate_to_json_pleuvoir(ccg: CompleteConjugator):
     run_test_conjugate_to_json_(ccg, "pleuvoir", expected_value_conj_pleuvoir)
 
 
+@pytest.mark.parametrize("conjugate_pronouns", [True, False])
+def test_gesir_subjonctif_plus_que_parfait_is_empty_in_json(
+    ccg: CompleteConjugator, conjugate_pronouns: bool
+) -> None:
+    conjugation = ccg.conjugate("gésir", conjugate_pronouns)
+    result = json.loads(conjugation.to_json(beautify=False))
+    assert result["moods"]["subjonctif"]["plus-que-parfait"] == []
+
+
 def test_conjugate_to_json_Se_lever(ccg: CompleteConjugator):
     run_test_conjugate_to_json_(ccg, "Se lever", expected_value_conj_se_lever)

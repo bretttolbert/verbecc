@@ -7,10 +7,12 @@ from verbecc.core.conjugator.tense_conjugator import TenseConjugator
 from verbecc.core.defs.types.exceptions import InvalidMoodError
 from verbecc.core.defs.types.exceptions import InvalidTenseError
 from verbecc.core.defs.types.exceptions import TemplateNotFoundError
+from verbecc.core.defs.types.conjugation.complete_conjugation import CompleteConjugation
 from verbecc.core.defs.types.lang_code import LangCodeISO639_1 as Lang
 from verbecc.core.utils.config.verbecc_config_util import VerbeccConfigUtil
-from verbecc.core.defs.types.tense import Tenses
-from verbecc.core.defs.types.mood import Moods
+from verbecc.core.defs.types.tense import Tense, Tenses
+from verbecc.core.defs.types.mood import Mood, Moods
+from verbecc.core.inflectors.lang.fr.inflector_fr import DEFECTIVE_VERBS
 
 config = VerbeccConfigUtil().load_config()
 
@@ -60,6 +62,333 @@ test_verbs = [
 def test_conjugate_basic(ccg: CompleteConjugator, infinitive: str):
     cc = ccg.conjugate(infinitive)
     assert cc
+
+
+@pytest.fixture(scope="module")
+def gesir_conjugation(ccg: CompleteConjugator) -> CompleteConjugation:
+    return ccg.conjugate("gésir")
+
+
+@pytest.mark.parametrize(
+    "mood,tense",
+    [
+        (Moods.fr.Indicatif, Tenses.fr.FuturSimple),
+        (Moods.fr.Indicatif, Tenses.fr.PasséSimple),
+        (Moods.fr.Indicatif, Tenses.fr.PasséComposé),
+        (Moods.fr.Indicatif, Tenses.fr.PasséAntérieur),
+        (Moods.fr.Indicatif, Tenses.fr.PlusQueParfait),
+        (Moods.fr.Indicatif, Tenses.fr.FuturAntérieur),
+        (Moods.fr.Subjonctif, Tenses.fr.Présent),
+        (Moods.fr.Subjonctif, Tenses.fr.Imparfait),
+        (Moods.fr.Subjonctif, Tenses.fr.Passé),
+        (Moods.fr.Subjonctif, Tenses.fr.PlusQueParfait),
+        (Moods.fr.Conditionnel, Tenses.fr.Présent),
+        (Moods.fr.Conditionnel, Tenses.fr.Passé),
+        (Moods.fr.Imperatif, Tenses.fr.ImperatifPrésent),
+        (Moods.fr.Imperatif, Tenses.fr.ImperatifPassé),
+        (Moods.fr.Infinitif, Tenses.fr.Passé),
+        (Moods.fr.Participe, Tenses.fr.ParticipePassé),
+    ],
+)
+def test_gesir_unused_tenses_are_present_and_empty(
+    ccg: CompleteConjugator,
+    gesir_conjugation: CompleteConjugation,
+    mood: Mood,
+    tense: Tense,
+) -> None:
+    assert mood in gesir_conjugation
+    mood_conjugation = gesir_conjugation[mood]
+    assert tense in mood_conjugation
+    assert mood_conjugation[tense].get_data() == []
+    assert ccg.conjugate_mood_tense("gésir", mood, tense).get_data() == []
+
+
+@pytest.mark.parametrize("tense", [Tenses.fr.Présent, Tenses.fr.PasséComposé])
+@pytest.mark.parametrize("conjugate_pronouns", [True, False])
+def test_defective_tense_whitelist(
+    ccg: CompleteConjugator,
+    monkeypatch: pytest.MonkeyPatch,
+    tense: Tense,
+    conjugate_pronouns: bool,
+) -> None:
+    unrestricted = ccg.conjugate_mood_tense(
+        "manger", Moods.fr.Indicatif, tense, conjugate_pronouns
+    )
+    expected = [
+        conjugation.get_data()
+        for conjugation in unrestricted
+        if (conjugation.get_person(), conjugation.get_number()) in [("1", "s"), ("3", "p")]
+    ]
+    assert len(expected) == 3
+    monkeypatch.setitem(
+        DEFECTIVE_VERBS,
+        "manger",
+        {Moods.fr.Indicatif: {tense: [("1", "s"), ("3", "p")]}},
+    )
+    assert ccg.conjugate_mood_tense(
+        "manger", Moods.fr.Indicatif, tense, conjugate_pronouns
+    ).get_data() == expected
+    assert ccg.conjugate(
+        "manger", conjugate_pronouns
+    )[Moods.fr.Indicatif][tense].get_data() == expected
+
+
+def test_gesir_used_tenses_remain_available(ccg: CompleteConjugator) -> None:
+    conjugation = ccg.conjugate("gésir")
+    assert conjugation[Moods.fr.Indicatif][Tenses.fr.Présent].get_data()
+    assert conjugation[Moods.fr.Infinitif][Tenses.fr.InfinitifPrésent].get_data()
+    assert conjugation[Moods.fr.Participe][Tenses.fr.ParticipePresent].get_data()
+
+
+@pytest.mark.parametrize(
+    "mood,tense",
+    [
+        (Moods.fr.Indicatif, Tenses.fr.PasséSimple),
+        (Moods.fr.Indicatif, Tenses.fr.PasséAntérieur),
+        (Moods.fr.Subjonctif, Tenses.fr.Imparfait),
+        (Moods.fr.Subjonctif, Tenses.fr.PlusQueParfait),
+    ],
+)
+def test_abstraire_unused_tenses_are_present_and_empty(
+    ccg: CompleteConjugator, mood: Mood, tense: Tense
+) -> None:
+    conjugation = ccg.conjugate("abstraire")
+    assert tense in conjugation[mood]
+    assert conjugation[mood][tense].get_data() == []
+    assert ccg.conjugate_mood_tense("abstraire", mood, tense).get_data() == []
+
+
+def test_abstraire_used_tenses_remain_available(ccg: CompleteConjugator) -> None:
+    conjugation = ccg.conjugate("abstraire")
+    assert conjugation[Moods.fr.Indicatif][Tenses.fr.Présent].get_data()
+    assert conjugation[Moods.fr.Indicatif][Tenses.fr.PasséComposé].get_data()
+
+
+@pytest.fixture(scope="module")
+def accroire_conjugation(ccg: CompleteConjugator) -> CompleteConjugation:
+    return ccg.conjugate("accroire")
+
+
+@pytest.mark.parametrize(
+    "mood,tense",
+    [
+        (Moods.fr.Indicatif, Tenses.fr.Présent),
+        (Moods.fr.Indicatif, Tenses.fr.PasséComposé),
+        (Moods.fr.Indicatif, Tenses.fr.Imparfait),
+        (Moods.fr.Indicatif, Tenses.fr.PlusQueParfait),
+        (Moods.fr.Indicatif, Tenses.fr.PasséSimple),
+        (Moods.fr.Indicatif, Tenses.fr.PasséAntérieur),
+        (Moods.fr.Indicatif, Tenses.fr.FuturSimple),
+        (Moods.fr.Indicatif, Tenses.fr.FuturAntérieur),
+        (Moods.fr.Conditionnel, Tenses.fr.Présent),
+        (Moods.fr.Conditionnel, Tenses.fr.Passé),
+        (Moods.fr.Subjonctif, Tenses.fr.Présent),
+        (Moods.fr.Subjonctif, Tenses.fr.Passé),
+        (Moods.fr.Subjonctif, Tenses.fr.Imparfait),
+        (Moods.fr.Subjonctif, Tenses.fr.PlusQueParfait),
+        (Moods.fr.Imperatif, Tenses.fr.ImperatifPrésent),
+        (Moods.fr.Imperatif, Tenses.fr.ImperatifPassé),
+        (Moods.fr.Participe, Tenses.fr.ParticipePresent),
+        (Moods.fr.Participe, Tenses.fr.ParticipePassé),
+    ],
+)
+def test_accroire_unused_tenses_are_present_and_empty(
+    ccg: CompleteConjugator,
+    accroire_conjugation: CompleteConjugation,
+    mood: Mood,
+    tense: Tense,
+) -> None:
+    assert tense in accroire_conjugation[mood]
+    assert accroire_conjugation[mood][tense].get_data() == []
+    assert ccg.conjugate_mood_tense("accroire", mood, tense).get_data() == []
+
+
+def test_accroire_is_known_and_preserves_infinitive(
+    ccg: CompleteConjugator, accroire_conjugation: CompleteConjugation
+) -> None:
+    assert "accroire" in ccg.get_infinitives()
+    assert accroire_conjugation[Moods.fr.Infinitif][
+        Tenses.fr.InfinitifPrésent
+    ].get_data() == [{"c": ["accroire"]}]
+
+
+@pytest.mark.parametrize(
+    "infinitive,mood,tense",
+    [
+        ("déchoir", Moods.fr.Indicatif, Tenses.fr.Imparfait),
+        ("faillir", Moods.fr.Imperatif, Tenses.fr.ImperatifPassé),
+        ("frire", Moods.fr.Subjonctif, Tenses.fr.Présent),
+        ("clore", Moods.fr.Indicatif, Tenses.fr.PasséSimple),
+        ("déclore", Moods.fr.Subjonctif, Tenses.fr.Imparfait),
+        ("éclore", Moods.fr.Indicatif, Tenses.fr.Imparfait),
+        ("enclore", Moods.fr.Indicatif, Tenses.fr.Imparfait),
+        ("distraire", Moods.fr.Indicatif, Tenses.fr.PasséSimple),
+        ("extraire", Moods.fr.Subjonctif, Tenses.fr.Imparfait),
+        ("soustraire", Moods.fr.Indicatif, Tenses.fr.PasséSimple),
+        ("traire", Moods.fr.Subjonctif, Tenses.fr.Imparfait),
+        ("impartir", Moods.fr.Conditionnel, Tenses.fr.Présent),
+        ("messeoir", Moods.fr.Indicatif, Tenses.fr.PasséComposé),
+        ("paître", Moods.fr.Indicatif, Tenses.fr.PasséSimple),
+        ("sourdre", Moods.fr.Subjonctif, Tenses.fr.Présent),
+        ("forclore", Moods.fr.Indicatif, Tenses.fr.Présent),
+        ("malfaire", Moods.fr.Indicatif, Tenses.fr.Présent),
+        ("méfaire", Moods.fr.Participe, Tenses.fr.ParticipePassé),
+        ("quérir", Moods.fr.Infinitif, Tenses.fr.Passé),
+        ("chaloir", Moods.fr.Indicatif, Tenses.fr.Imparfait),
+        ("venter", Moods.fr.Imperatif, Tenses.fr.ImperatifPrésent),
+        ("bruire", Moods.fr.Indicatif, Tenses.fr.PasséSimple),
+        ("forfaire", Moods.fr.Indicatif, Tenses.fr.Présent),
+        ("poindre", Moods.fr.Subjonctif, Tenses.fr.Présent),
+        ("seoir", Moods.fr.Indicatif, Tenses.fr.PasséComposé),
+        ("reclore", Moods.fr.Indicatif, Tenses.fr.Imparfait),
+        ("revaloir", Moods.fr.Indicatif, Tenses.fr.Présent),
+        ("avenir", Moods.fr.Participe, Tenses.fr.ParticipePassé),
+        ("férir", Moods.fr.Imperatif, Tenses.fr.ImperatifPrésent),
+        ("occire", Moods.fr.Indicatif, Tenses.fr.Présent),
+        ("issir", Moods.fr.Subjonctif, Tenses.fr.Présent),
+        ("se condouloir", Moods.fr.Indicatif, Tenses.fr.Présent),
+    ],
+)
+def test_french_unused_tenses_are_empty(
+    ccg: CompleteConjugator, infinitive: str, mood: Mood, tense: Tense
+) -> None:
+    conjugation = ccg.conjugate(infinitive)
+    assert tense in conjugation[mood]
+    assert conjugation[mood][tense].get_data() == []
+    assert ccg.conjugate_mood_tense(infinitive, mood, tense).get_data() == []
+
+
+@pytest.mark.parametrize("infinitive", ["clore", "déclore", "éclore"])
+def test_clore_family_present_limits_persons(
+    ccg: CompleteConjugator, infinitive: str
+) -> None:
+    conjugations = ccg.conjugate_mood_tense(
+        infinitive, Moods.fr.Indicatif, Tenses.fr.Présent
+    )
+    assert {(c.get_person(), c.get_number()) for c in conjugations} == {
+        ("1", "s"),
+        ("2", "s"),
+        ("3", "s"),
+        ("3", "p"),
+    }
+
+
+@pytest.mark.parametrize(
+    "infinitive", ["bruire", "échoir", "messeoir", "poindre", "seoir", "sourdre"]
+)
+def test_french_defective_present_preserves_third_persons(
+    ccg: CompleteConjugator, infinitive: str
+) -> None:
+    conjugations = ccg.conjugate_mood_tense(
+        infinitive, Moods.fr.Indicatif, Tenses.fr.Présent
+    )
+    assert {(c.get_person(), c.get_number()) for c in conjugations} == {
+        ("3", "s"),
+        ("3", "p"),
+    }
+
+
+def test_chaloir_present_only_preserves_third_person_singular(
+    ccg: CompleteConjugator,
+) -> None:
+    conjugations = ccg.conjugate_mood_tense(
+        "chaloir", Moods.fr.Indicatif, Tenses.fr.Présent
+    )
+    assert {(c.get_person(), c.get_number()) for c in conjugations} == {("3", "s")}
+
+
+@pytest.mark.parametrize(
+    "infinitive,expected",
+    [
+        ("s'agir", {("3", "s")}),
+        ("s'ensuivre", {("3", "s"), ("3", "p")}),
+        ("s'entraider", {("3", "s"), ("1", "p"), ("2", "p"), ("3", "p")}),
+        ("s'entretuer", {("3", "s"), ("1", "p"), ("2", "p"), ("3", "p")}),
+    ],
+)
+@pytest.mark.parametrize("tense", [Tenses.fr.Présent, Tenses.fr.PasséComposé])
+def test_reflexive_defective_tenses_preserve_allowed_persons(
+    ccg: CompleteConjugator,
+    infinitive: str,
+    expected: set[tuple[str, str]],
+    tense: Tense,
+) -> None:
+    conjugations = ccg.conjugate_mood_tense(infinitive, Moods.fr.Indicatif, tense)
+    assert {(c.get_person(), c.get_number()) for c in conjugations} == expected
+    full_conjugation = ccg.conjugate(infinitive)[Moods.fr.Indicatif][tense]
+    assert full_conjugation.get_data() == conjugations.get_data()
+
+
+def test_reflexive_defect_does_not_limit_non_reflexive_verb(
+    ccg: CompleteConjugator,
+) -> None:
+    ordinary = ccg.conjugate_mood_tense("agir", Moods.fr.Indicatif, Tenses.fr.Présent)
+    assert ("1", "s") in {(c.get_person(), c.get_number()) for c in ordinary}
+    assert ccg.conjugate_mood_tense(
+        "s'agir", Moods.fr.Imperatif, Tenses.fr.ImperatifPrésent
+    ).get_data() == []
+    assert ccg.conjugate_mood_tense(
+        "agir", Moods.fr.Imperatif, Tenses.fr.ImperatifPrésent
+    ).get_data()
+
+
+@pytest.mark.parametrize("infinitive", ["s'entraider", "s'entretuer"])
+def test_reciprocal_imperative_retains_plural_forms(
+    ccg: CompleteConjugator, infinitive: str
+) -> None:
+    conjugations = ccg.conjugate_mood_tense(
+        infinitive, Moods.fr.Imperatif, Tenses.fr.ImperatifPrésent
+    )
+    assert {(c.get_person(), c.get_number()) for c in conjugations} == {
+        ("1", "p"),
+        ("2", "p"),
+    }
+
+
+def test_reflexive_rules_override_ordinary_rules(
+    ccg: CompleteConjugator, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setitem(
+        DEFECTIVE_VERBS, "agir", {Moods.fr.Indicatif: {Tenses.fr.Présent: []}}
+    )
+    assert ccg.conjugate_mood_tense(
+        "agir", Moods.fr.Indicatif, Tenses.fr.Présent
+    ).get_data() == []
+    assert ccg.conjugate_mood_tense(
+        "s'agir", Moods.fr.Indicatif, Tenses.fr.Présent
+    ).get_data()
+
+
+@pytest.mark.parametrize(
+    "infinitive",
+    ["assavoir", "condouloir", "ester", "malfaire", "méfaire", "quérir", "ravoir"],
+)
+def test_infinitive_only_verbs_preserve_present_infinitive(
+    ccg: CompleteConjugator, infinitive: str
+) -> None:
+    assert infinitive in ccg.get_infinitives()
+    assert ccg.conjugate(infinitive)[Moods.fr.Infinitif][
+        Tenses.fr.InfinitifPrésent
+    ].get_data() == [{"c": [infinitive]}]
+
+
+@pytest.mark.parametrize(
+    "infinitive,mood,tense,expected",
+    [
+        ("avenir", Moods.fr.Participe, Tenses.fr.ParticipePresent, "avenant"),
+        ("férir", Moods.fr.Participe, Tenses.fr.ParticipePassé, "féru"),
+        ("issir", Moods.fr.Participe, Tenses.fr.ParticipePassé, "issu"),
+        ("occire", Moods.fr.Participe, Tenses.fr.ParticipePassé, "occis"),
+        ("reclore", Moods.fr.Indicatif, Tenses.fr.Présent, "je reclos"),
+        ("revaloir", Moods.fr.Indicatif, Tenses.fr.FuturSimple, "je revaudrai"),
+    ],
+)
+def test_new_known_defective_verbs_preserve_available_forms(
+    ccg: CompleteConjugator, infinitive: str, mood: Mood, tense: Tense, expected: str
+) -> None:
+    assert infinitive in ccg.get_infinitives()
+    conjugations = ccg.conjugate_mood_tense(infinitive, mood, tense)
+    assert any(expected in c.get_conjugations() for c in conjugations)
 
 
 def test_conjugator_predict_conjugation_er_verb_indicative_present(ccg: CompleteConjugator):

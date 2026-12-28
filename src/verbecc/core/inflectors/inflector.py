@@ -114,6 +114,12 @@ class Inflector(ABC):
     def get_tenses_conjugated_without_pronouns(self) -> list[Tense]:
         return []
 
+    def get_defective_tenses(
+        self, infinitive: str, mood: Mood, is_reflexive: bool = False
+    ) -> dict[Tense, list[tuple[str, str]]]:
+        """Return restricted tenses and their allowed person/number pairs."""
+        return {}
+
     def get_auxiliary_verb(
         self, co: ConjugationObjects, mood: Mood, tense: Tense
     ) -> str:

@@ -25,7 +25,7 @@
 
 <!DOCTYPE verbs-fr [
 	<!ELEMENT verbs-fr (v+)>
-	<!ELEMENT v (i, t, aspirate-h?)>
+	<!ELEMENT v (i, t, aspirate-h?, en?)>
 	<!ELEMENT i (#PCDATA)>  <!-- infinitive -->
 	<!ELEMENT t (#PCDATA)>	<!-- template (radical:termination) -->
 	<!ELEMENT en (#PCDATA)>  <!-- EN translation -->
@@ -110,6 +110,7 @@
 <v><i>accréditer</i><t>aim:er</t><en>accredit</en></v>
 <v><i>accréter</i><t>décr:éter</t><en>accrete</en></v>
 <v><i>accrocher</i><t>aim:er</t><en>hang</en></v>
+<v><i>accroire</i><t>cr:oire</t><en>accroire</en></v>
 <v><i>accroître</i><t>accr:oître</t><en>increase</en></v>
 <v><i>accroupir</i><t>fin:ir</t><en>crouch</en></v>
 <v><i>accueillir</i><t>cueill:ir</t><en>welcome</en></v>
@@ -446,6 +447,7 @@
 <v><i>assaisonner</i><t>aim:er</t><en>season</en></v>
 <v><i>assarmenter</i><t>aim:er</t><en>assarmenter</en></v>
 <v><i>assassiner</i><t>aim:er</t><en>murder</en></v>
+<v><i>assavoir</i><t>s:avoir</t><en>namely</en></v>
 <v><i>assécher</i><t>s:écher</t><en>drain</en></v>
 <v><i>assembler</i><t>aim:er</t><en>assemble</en></v>
 <v><i>asséner</i><t>ali:éner</t><en>Klitschko</en></v>
@@ -531,6 +533,7 @@
 <v><i>aventurer</i><t>aim:er</t><en>adventure</en></v>
 <v><i>avérer</i><t>réf:érer</t><en>be</en></v>
 <v><i>avertir</i><t>fin:ir</t><en>warn</en></v>
+<v><i>avenir</i><t>t:enir</t><en>happen</en></v>
 <v><i>aveugler</i><t>aim:er</t><en>blind</en></v>
 <v><i>aveulir</i><t>fin:ir</t><en>aveulir</en></v>
 <v><i>avilir</i><t>fin:ir</t><en>degrade</en></v>
@@ -1328,6 +1331,7 @@
 <v><i>condenser</i><t>aim:er</t><en>condense</en></v>
 <v><i>condescendre</i><t>ten:dre</t><en>condescend</en></v>
 <v><i>conditionner</i><t>aim:er</t><en>condition</en></v>
+<v><i>condouloir</i><t>va:loir</t><en>offer condolences</en></v>
 <v><i>conduire</i><t>condui:re</t><en>lead</en></v>
 <v><i>confectionner</i><t>aim:er</t><en>prepare</en></v>
 <v><i>confédérer</i><t>réf:érer</t><en>confederate</en></v>
@@ -3228,6 +3232,7 @@
 <v><i>essuyer</i><t>netto:yer</t><en>wipe</en></v>
 <v><i>estamper</i><t>aim:er</t><en>stamp</en></v>
 <v><i>estampiller</i><t>aim:er</t><en>stamp</en></v>
+<v><i>ester</i><t>aim:er</t><en>take legal action</en></v>
 <v><i>estérifier</i><t>aim:er</t><en>esterify</en></v>
 <v><i>esthétiser</i><t>aim:er</t><en>aestheticize</en></v>
 <v><i>estimer</i><t>aim:er</t><en>estimate</en></v>
@@ -3434,6 +3439,7 @@
 <v><i>fendre</i><t>ten:dre</t><en>split</en></v>
 <v><i>fenestrer</i><t>aim:er</t><en>fenestrer</en></v>
 <v><i>fenêtrer</i><t>aim:er</t><en>windowing</en></v>
+<v><i>férir</i><t>cour:ir</t><en>strike</en></v>
 <v><i>ferler</i><t>aim:er</t><en>furl</en></v>
 <v><i>fermenter</i><t>aim:er</t><en>ferment</en></v>
 <v><i>fermer</i><t>aim:er</t><en>close</en></v>
@@ -4123,6 +4129,7 @@
 <v><i>islamiser</i><t>aim:er</t><en>Islamize</en></v>
 <v><i>isoler</i><t>aim:er</t><en>isolate</en></v>
 <v><i>isomériser</i><t>aim:er</t><en>isomerize</en></v>
+<v><i>issir</i><t>cour:ir</t><en>originate</en></v>
 <v><i>italianiser</i><t>aim:er</t><en>Italianize</en></v>
 <v><i>itérer</i><t>réf:érer</t><en>iterate</en></v>
 <v><i>ivrogner</i><t>aim:er</t><en>ivrogner</en></v>
@@ -4704,6 +4711,7 @@
 <v><i>obvier</i><t>aim:er</t><en>obviate</en></v>
 <v><i>occasionner</i><t>aim:er</t><en>cause</en></v>
 <v><i>occidentaliser</i><t>aim:er</t><en>westernize</en></v>
+<v><i>occire</i><t>circonc:ire</t><en>kill</en></v>
 <v><i>occlure</i><t>incl:ure</t><en>occlude</en></v>
 <v><i>occulter</i><t>aim:er</t><en>hide</en></v>
 <v><i>occuper</i><t>aim:er</t><en>occupy</en></v>
@@ -5430,6 +5438,7 @@
 <v><i>raviser</i><t>aim:er</t><en>reconsider</en></v>
 <v><i>ravitailler</i><t>aim:er</t><en>supply</en></v>
 <v><i>raviver</i><t>aim:er</t><en>revive</en></v>
+<v><i>ravoir</i><t>:avoir</t><en>get back</en></v>
 <v><i>rayer</i><t>pa:yer</t><en>remove</en></v>
 <v><i>rayonner</i><t>aim:er</t><en>radiate</en></v>
 <v><i>razzier</i><t>aim:er</t><en>raid</en></v>
@@ -5517,6 +5526,7 @@
 <v><i>réclamer</i><t>aim:er</t><en>claim</en></v>
 <v><i>reclasser</i><t>aim:er</t><en>reclassify</en></v>
 <v><i>récliner</i><t>aim:er</t><en>retract</en></v>
+<v><i>reclore</i><t>cl:ore</t><en>close again</en></v>
 <v><i>reclouer</i><t>aim:er</t><en>re-nailing</en></v>
 <v><i>recoiffer</i><t>aim:er</t><en>restyle</en></v>
 <v><i>récoler</i><t>aim:er</t><en>récoler</en></v>
@@ -5995,6 +6005,7 @@
 <v><i>réussir</i><t>fin:ir</t><en>succeed</en></v>
 <v><i>réutiliser</i><t>aim:er</t><en>reuse</en></v>
 <v><i>revacciner</i><t>aim:er</t><en>revaccinate</en></v>
+<v><i>revaloir</i><t>va:loir</t><en>repay</en></v>
 <v><i>revaloriser</i><t>aim:er</t><en>upgrade</en></v>
 <v><i>revancher</i><t>aim:er</t><en>requite</en></v>
 <v><i>rêvasser</i><t>aim:er</t><en>daydream</en></v>

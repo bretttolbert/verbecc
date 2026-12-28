@@ -27,18 +27,51 @@
 - [Multi-Language Conjugation using English mood and tense names via `localization` module](#multi-language-conjugation-using-english-mood-and-tense-names-via-localization-module)
 - [Credits / Collaborators](#credits--collaborators)
 
+## Quick Start
+
+### Install (Quick Start)
+Installation methods:
+- [(User) Install from PyPi](#user-install-from-pypi)
+- [(User) Install from GitHub repo](#user-install-from-github-repo)
+- [(Developer) Clone GitHub repo and install](#developer-clone-github-repo-and-install)
+
+### Conjugate (Quick Start)
+Open Python terminal
+```bash
+python
+```
+Get complete verb conjugation from infinitive
+```python
+>>> from verbecc import CompleteConjugator
+>>> cc = CompleteConjugator('fr')
+>>> cc.conjugate('manger')
+```
+[(output)](./doc/example_output/example_json/fr-manger.json)
+
 ## Live Demo
 - [Web GUI](https://verbe.cc)
 - [HTTP API : /verbecc/conjugate/fr/manger](https://verbe.cc/verbecc/conjugate/fr/manger)
 
 ### Example Output
 
-| Français / French | Català / Catalan | Español / Castellano / Spanish | Português / Portuguese | Italiano / Italian | Română / Romanian |
-| ------ | ------ | ------- | -------- | --------- | ------ |
-| [Français / French](./doc/example_output/fr.md) | [Català / Catalan](./doc/example_output/ca.md) | [Español / Castellano /Spanish](./doc/example_output/es.md) | [Português / Portuguese](./doc/example_output/pt.md) | [Italiano / Italian](./doc/example_output/it.md) | [Română / Romanian](./doc/example_output/ro.md) |
-| [French `être` (to be)](./doc/example_output/fr.md#french-être-to-be) | [Catalan `ser` (to be)](./doc/example_output/ca.md#example-catalan-ser-to-be) | [Spanish `ser` (to be)](./doc/example_output/es.md#example-spanish-ser-to-be) | [Portuguese `ser` (to be)](./doc/example_output/pt.md#example-portuguese--ser-to-be) | [Italian `essere` (to be)](./doc/example_output/it.md#italian-essere-to-be) | [Romanian `fi` (to be)](./doc/example_output/ro.md#romanian-fi-to-be) |
-| [French `se lever` (to lift oneself)](./doc/example_output/fr.md#french-se-lever-to-lift-oneself) |  |  |  |  |  |
-| [French `ubériser` (to "uberize") (unknown verb conjugated with ML template prediction))](./doc/example_output/fr.md#ml-prediction-french-uberiser-to-uberize) |  |  |  |  |  |
+| Language | Example | Example | Example |
+| ------ | ------ | ------ | ------ |
+| [Français (French)](./doc/example_output/fr.md) | [`être` (to be)](./doc/example_output/fr.md#french-être-to-be) | [`se lever` (to lift oneself)](./doc/example_output/fr.md#french-se-lever-to-lift-oneself) | [`ubériser` (to "uberize") (predicted conjugation)](./doc/example_output/fr.md#ml-prediction-french-uberiser-to-uberize) |
+| [Català (Catalan)](./doc/example_output/ca.md) | [`ser` (to be)](./doc/example_output/ca.md#example-catalan-ser-to-be) | | |
+| [Español/Castellano (Spanish)](./doc/example_output/es.md) | [`ser` (to be)](./doc/example_output/es.md#example-spanish-ser-to-be) | | |
+| [Português (Portuguese)](./doc/example_output/pt.md) | [`ser` (to be)](./doc/example_output/pt.md#example-portuguese--ser-to-be) | | |
+| [Italiano (Italian)](./doc/example_output/it.md) | [`essere` (to be)](./doc/example_output/it.md#italian-essere-to-be) | | |
+| [Română (Romanian)](./doc/example_output/ro.md) | [`fi` (to be)](./doc/example_output/ro.md#romanian-fi-to-be) | | |
+
+For defective French verbs e.g. `abstraire`, `accroire`, `gésir`, unused tenses are
+included with an empty conjugation list. Partially used tenses include only their
+listed person and number combinations. These restrictions reflect common modern
+usage and may omit historical forms; the list of defective verbs is incomplete.
+Reflexive forms can have different restrictions from the corresponding
+non-reflexive verb. Restrictions are specified by person and number, not by
+individual pronoun or verb sense.
+An entry in the defective-verb rules does not by itself register a verb or
+guarantee that prediction can find a suitable conjugation template.
 
 ## Features
 * **Multilingual**
@@ -50,7 +83,7 @@
     * Includes both simple and compound conjugations (i.e. with helping/auxiliary verbs)
     * Includes alternate conjugations (for regional variations, e.g. Catalan vs. Valencian)
     * Includes inflections for all genders where applicable
-    * Includes inlections for misc. pronouns such as the Spanish pronouns `usted` and `ustedes` and the French pronoun `on`.
+    * Includes inflections for misc. pronouns such as the Spanish pronouns `usted` and `ustedes` and the French pronoun `on`.
 * **Quality**
     * Fully type-annotated python library
         * Unit-tests require type-annotations on everything
@@ -116,6 +149,7 @@ uv pip install "git+https://github.com/bretttolbert/verbecc.git"
 ```bash
 git clone git@github.com/bretttolbert/verbecc.git && cd verbecc
 uv sync --locked --extra dev
+# Add --reinstall to rebuild
 ```
 
 This creates `.venv` in the project root and installs the project in editable

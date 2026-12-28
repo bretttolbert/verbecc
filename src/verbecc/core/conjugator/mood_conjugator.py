@@ -72,6 +72,16 @@ class MoodConjugator(AbstractConjugator):
                 conjugate_pronouns,
             ),
         )
+        for tense in self._inflector.get_defective_tenses(
+            co.infinitive, cast(Mood, mood), co.is_reflexive
+        ):
+            if tense not in ret:
+                ret[tense] = self._tense_conjugator._conjugate_mood_tense( # type: ignore
+                    co,
+                    mood,
+                    tense,
+                    conjugate_pronouns=conjugate_pronouns,
+                )
         return ret
 
     def _get_simple_conjugations_for_mood(

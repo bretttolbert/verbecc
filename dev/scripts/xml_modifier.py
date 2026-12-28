@@ -1,6 +1,8 @@
 """
 This script has been used to modify the mlconjug conjugation XML files
 
+For development only; excluded from the verbecc package and source distribution.
+
 It is called by the test stubs in tests/scripts/test_xml_modifier.py (if unmarked as @skip)
 
 It could be repurposed by anyone who needs to perform batch
@@ -22,12 +24,20 @@ from verbecc.core.defs.types.data.xml_types import XmlElement, XmlElementTree, X
 from verbecc.core.defs.types.mood import Mood, Moods
 from verbecc.core.defs.types.tense import Tense, Tenses
 from verbecc.core.utils.logging_utils import LoggingUtils
-from verbecc.core.utils.xml_utils import xml_element_remove, xml_element_repr, xml_element_to_string, xml_element_deannotate, xml_element_xpath, xml_parse
+from verbecc.core.utils.xml_utils import (
+    xml_element_remove,
+    xml_element_repr,
+    xml_element_to_string,
+    xml_element_deannotate,
+    xml_element_xpath,
+    xml_parse,
+)
 
 INPUT_PATH = "src/verbecc/data/xml/conjugations/conjugations-es.xml"
 OUTPUT_PATH = "src/verbecc/data/xml/conjugations/conjugations-es.mod.xml"
 
 logger = LoggingUtils.get_logger(__name__)
+
 
 def remove_tenses(root: XmlElement, tenses_to_remove: list[Tense]) -> None:
     removed_elem_cnt = 0

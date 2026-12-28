@@ -46,6 +46,650 @@ VERBS_CONJUGATED_WITH_ETRE = [
 
 VERBS_THAT_CANNOT_BE_REFLEXIVE_OTHER_THAN_IMPERSONAL_VERBS = ["être", "aller", "avoir"]
 
+# Listed tenses are unused except for the person/number pairs in their whitelist.
+# An empty whitelist indicates the verb is defective for all person/number combinations in that tense.
+# This list is incomplete, and is a work-in-progress.
+# Please report any inaccuracies or missing defective verbs to the maintainers
+# by opening an issue on the project's GitHub repository.
+# Even better, submit a pull request with the missing defective verbs.
+DEFECTIVE_VERBS: dict[str, dict[Mood, dict[Tense, list[tuple[str, str]]]]] = {
+    **{
+        infinitive: {
+            Moods.fr.Indicatif: {
+                tense: persons.copy()
+                for tense in (
+                    Tenses.fr.Présent,
+                    Tenses.fr.PasséComposé,
+                    Tenses.fr.Imparfait,
+                    Tenses.fr.PlusQueParfait,
+                    Tenses.fr.PasséSimple,
+                    Tenses.fr.PasséAntérieur,
+                    Tenses.fr.FuturSimple,
+                    Tenses.fr.FuturAntérieur,
+                )
+            },
+            Moods.fr.Subjonctif: {
+                tense: persons.copy()
+                for tense in (
+                    Tenses.fr.Présent,
+                    Tenses.fr.Passé,
+                    Tenses.fr.Imparfait,
+                    Tenses.fr.PlusQueParfait,
+                )
+            },
+            Moods.fr.Conditionnel: {
+                Tenses.fr.Présent: persons.copy(),
+                Tenses.fr.Passé: persons.copy(),
+            },
+            Moods.fr.Imperatif: {
+                Tenses.fr.ImperatifPrésent: (
+                    [("1", "p"), ("2", "p")] if reciprocal else []
+                ),
+                Tenses.fr.ImperatifPassé: [],
+            },
+        }
+        for infinitive, persons, reciprocal in (
+            ("s'agir", [("3", "s")], False),
+            ("s'ensuivre", [("3", "s"), ("3", "p")], False),
+            (
+                "s'entraider",
+                [("3", "s"), ("1", "p"), ("2", "p"), ("3", "p")],
+                True,
+            ),
+            (
+                "s'entretuer",
+                [("3", "s"), ("1", "p"), ("2", "p"), ("3", "p")],
+                True,
+            ),
+        )
+    },
+    **{
+        infinitive: {
+            Moods.fr.Indicatif: {
+                Tenses.fr.Présent: [],
+                Tenses.fr.PasséComposé: [],
+                Tenses.fr.Imparfait: [],
+                Tenses.fr.PlusQueParfait: [],
+                Tenses.fr.PasséSimple: [],
+                Tenses.fr.PasséAntérieur: [],
+                Tenses.fr.FuturSimple: [],
+                Tenses.fr.FuturAntérieur: [],
+            },
+            Moods.fr.Subjonctif: {
+                Tenses.fr.Présent: [],
+                Tenses.fr.Passé: [],
+                Tenses.fr.Imparfait: [],
+                Tenses.fr.PlusQueParfait: [],
+            },
+            Moods.fr.Conditionnel: {Tenses.fr.Présent: [], Tenses.fr.Passé: []},
+            Moods.fr.Imperatif: {
+                Tenses.fr.ImperatifPrésent: [],
+                Tenses.fr.ImperatifPassé: [],
+            },
+            Moods.fr.Infinitif: {Tenses.fr.Passé: []},
+            Moods.fr.Participe: {
+                Tenses.fr.ParticipePresent: [],
+                Tenses.fr.ParticipePassé: [],
+            },
+        }
+        for infinitive in (
+            "assavoir",
+            "condouloir",
+            "courre",
+            "ester",
+            "malfaire",
+            "méfaire",
+            "quérir",
+            "ravoir",
+            "se condouloir",
+        )
+    },
+    **{
+        infinitive: {
+            Moods.fr.Indicatif: {
+                Tenses.fr.Présent: [],
+                Tenses.fr.PasséComposé: [],
+                Tenses.fr.Imparfait: [],
+                Tenses.fr.PlusQueParfait: [],
+                Tenses.fr.PasséSimple: [],
+                Tenses.fr.PasséAntérieur: [],
+                Tenses.fr.FuturSimple: [],
+                Tenses.fr.FuturAntérieur: [],
+            },
+            Moods.fr.Subjonctif: {
+                Tenses.fr.Présent: [],
+                Tenses.fr.Passé: [],
+                Tenses.fr.Imparfait: [],
+                Tenses.fr.PlusQueParfait: [],
+            },
+            Moods.fr.Conditionnel: {Tenses.fr.Présent: [], Tenses.fr.Passé: []},
+            Moods.fr.Imperatif: {
+                Tenses.fr.ImperatifPrésent: [],
+                Tenses.fr.ImperatifPassé: [],
+            },
+            Moods.fr.Participe: {Tenses.fr.ParticipePresent: []},
+        }
+        for infinitive in ("férir", "forclore", "issir", "occire", "tistre")
+    },
+    "abstraire": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.PasséSimple: [],
+            Tenses.fr.PasséAntérieur: [],
+        },
+        Moods.fr.Subjonctif: {
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PlusQueParfait: [],
+        },
+    },
+    "accroire": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.Présent: [],
+            Tenses.fr.PasséComposé: [],
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PlusQueParfait: [],
+            Tenses.fr.PasséSimple: [],
+            Tenses.fr.PasséAntérieur: [],
+            Tenses.fr.FuturSimple: [],
+            Tenses.fr.FuturAntérieur: [],
+        },
+        Moods.fr.Conditionnel: {
+            Tenses.fr.Présent: [],
+            Tenses.fr.Passé: [],
+        },
+        Moods.fr.Subjonctif: {
+            Tenses.fr.Présent: [],
+            Tenses.fr.Passé: [],
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PlusQueParfait: [],
+        },
+        Moods.fr.Imperatif: {
+            Tenses.fr.ImperatifPrésent: [],
+            Tenses.fr.ImperatifPassé: [],
+        },
+        Moods.fr.Participe: {
+            Tenses.fr.ParticipePresent: [],
+            Tenses.fr.ParticipePassé: [],
+        },
+    },
+    "advenir": {
+        Moods.fr.Imperatif: {
+            Tenses.fr.ImperatifPrésent: [],
+            Tenses.fr.ImperatifPassé: [],
+        },
+    },
+    "avenir": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.Présent: [],
+            Tenses.fr.PasséComposé: [],
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PlusQueParfait: [],
+            Tenses.fr.PasséSimple: [],
+            Tenses.fr.PasséAntérieur: [],
+            Tenses.fr.FuturSimple: [],
+            Tenses.fr.FuturAntérieur: [],
+        },
+        Moods.fr.Subjonctif: {
+            Tenses.fr.Présent: [],
+            Tenses.fr.Passé: [],
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PlusQueParfait: [],
+        },
+        Moods.fr.Conditionnel: {Tenses.fr.Présent: [], Tenses.fr.Passé: []},
+        Moods.fr.Imperatif: {
+            Tenses.fr.ImperatifPrésent: [],
+            Tenses.fr.ImperatifPassé: [],
+        },
+        Moods.fr.Infinitif: {Tenses.fr.Passé: []},
+        Moods.fr.Participe: {Tenses.fr.ParticipePassé: []},
+    },
+    "braire": {
+        Moods.fr.Indicatif: {Tenses.fr.PasséSimple: []},
+        Moods.fr.Subjonctif: {Tenses.fr.Imparfait: []},
+    },
+    "bruire": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.Présent: [("3", "s"), ("3", "p")],
+            Tenses.fr.Imparfait: [("3", "s"), ("3", "p")],
+            Tenses.fr.PasséSimple: [],
+        },
+        Moods.fr.Subjonctif: {
+            Tenses.fr.Présent: [("3", "s"), ("3", "p")],
+            Tenses.fr.Imparfait: [],
+        },
+        Moods.fr.Imperatif: {
+            Tenses.fr.ImperatifPrésent: [],
+            Tenses.fr.ImperatifPassé: [],
+        },
+    },
+    "chaloir": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.Présent: [("3", "s")],
+            Tenses.fr.PasséComposé: [],
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PlusQueParfait: [],
+            Tenses.fr.PasséSimple: [],
+            Tenses.fr.PasséAntérieur: [],
+            Tenses.fr.FuturSimple: [],
+            Tenses.fr.FuturAntérieur: [],
+        },
+        Moods.fr.Subjonctif: {
+            Tenses.fr.Présent: [],
+            Tenses.fr.Passé: [],
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PlusQueParfait: [],
+        },
+        Moods.fr.Conditionnel: {Tenses.fr.Présent: [], Tenses.fr.Passé: []},
+        Moods.fr.Imperatif: {
+            Tenses.fr.ImperatifPrésent: [],
+            Tenses.fr.ImperatifPassé: [],
+        },
+        Moods.fr.Infinitif: {Tenses.fr.Passé: []},
+        Moods.fr.Participe: {
+            Tenses.fr.ParticipePresent: [],
+            Tenses.fr.ParticipePassé: [],
+        },
+    },
+    "choir": {
+        Moods.fr.Indicatif: {Tenses.fr.Imparfait: []},
+        Moods.fr.Subjonctif: {Tenses.fr.Présent: []},
+        Moods.fr.Imperatif: {Tenses.fr.ImperatifPrésent: []},
+        Moods.fr.Participe: {Tenses.fr.ParticipePresent: []},
+    },
+    "clore": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.Présent: [("1", "s"), ("2", "s"), ("3", "s"), ("3", "p")],
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PasséSimple: [],
+        },
+        Moods.fr.Subjonctif: {Tenses.fr.Imparfait: []},
+        Moods.fr.Imperatif: {Tenses.fr.ImperatifPrésent: [("2", "s")]},
+    },
+    "comparoir": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.Présent: [],
+            Tenses.fr.PasséComposé: [],
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PlusQueParfait: [],
+            Tenses.fr.PasséSimple: [],
+            Tenses.fr.PasséAntérieur: [],
+            Tenses.fr.FuturSimple: [],
+            Tenses.fr.FuturAntérieur: [],
+        },
+        Moods.fr.Subjonctif: {
+            Tenses.fr.Présent: [],
+            Tenses.fr.Passé: [],
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PlusQueParfait: [],
+        },
+        Moods.fr.Conditionnel: {Tenses.fr.Présent: [], Tenses.fr.Passé: []},
+        Moods.fr.Imperatif: {
+            Tenses.fr.ImperatifPrésent: [],
+            Tenses.fr.ImperatifPassé: [],
+        },
+    },
+    "déchoir": {
+        Moods.fr.Indicatif: {Tenses.fr.Imparfait: []},
+        Moods.fr.Imperatif: {Tenses.fr.ImperatifPrésent: []},
+        Moods.fr.Participe: {Tenses.fr.ParticipePresent: []},
+    },
+    "déclore": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.Présent: [("1", "s"), ("2", "s"), ("3", "s"), ("3", "p")],
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PasséSimple: [],
+        },
+        Moods.fr.Subjonctif: {Tenses.fr.Imparfait: []},
+        Moods.fr.Imperatif: {Tenses.fr.ImperatifPrésent: [("2", "s")]},
+    },
+    "distraire": {
+        Moods.fr.Indicatif: {Tenses.fr.PasséSimple: []},
+        Moods.fr.Subjonctif: {Tenses.fr.Imparfait: []},
+    },
+    "échoir": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.Présent: [("3", "s"), ("3", "p")],
+            Tenses.fr.PasséComposé: [("3", "s"), ("3", "p")],
+            Tenses.fr.Imparfait: [("3", "s"), ("3", "p")],
+            Tenses.fr.PlusQueParfait: [("3", "s"), ("3", "p")],
+            Tenses.fr.PasséSimple: [("3", "s"), ("3", "p")],
+            Tenses.fr.PasséAntérieur: [("3", "s"), ("3", "p")],
+            Tenses.fr.FuturSimple: [("3", "s"), ("3", "p")],
+            Tenses.fr.FuturAntérieur: [("3", "s"), ("3", "p")],
+        },
+        Moods.fr.Subjonctif: {
+            Tenses.fr.Présent: [("3", "s"), ("3", "p")],
+            Tenses.fr.Passé: [("3", "s"), ("3", "p")],
+            Tenses.fr.Imparfait: [("3", "s"), ("3", "p")],
+            Tenses.fr.PlusQueParfait: [("3", "s"), ("3", "p")],
+        },
+        Moods.fr.Conditionnel: {
+            Tenses.fr.Présent: [("3", "s"), ("3", "p")],
+            Tenses.fr.Passé: [("3", "s"), ("3", "p")],
+        },
+        Moods.fr.Imperatif: {
+            Tenses.fr.ImperatifPrésent: [],
+            Tenses.fr.ImperatifPassé: [],
+        },
+    },
+    "éclore": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.Présent: [("1", "s"), ("2", "s"), ("3", "s"), ("3", "p")],
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PasséSimple: [],
+        },
+        Moods.fr.Subjonctif: {Tenses.fr.Imparfait: []},
+        Moods.fr.Imperatif: {Tenses.fr.ImperatifPrésent: [("2", "s")]},
+    },
+    "embatre": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.PasséSimple: [],
+            Tenses.fr.PasséAntérieur: [],
+        },
+        Moods.fr.Subjonctif: {
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PlusQueParfait: [],
+        },
+    },
+    "enclore": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PasséSimple: [],
+        },
+        Moods.fr.Subjonctif: {Tenses.fr.Imparfait: []},
+    },
+    "extraire": {
+        Moods.fr.Indicatif: {Tenses.fr.PasséSimple: []},
+        Moods.fr.Subjonctif: {Tenses.fr.Imparfait: []},
+    },
+    "faillir": {
+        Moods.fr.Imperatif: {
+            Tenses.fr.ImperatifPrésent: [],
+            Tenses.fr.ImperatifPassé: [],
+        },
+    },
+    "falloir": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.Présent: [("3", "s")],
+            Tenses.fr.PasséComposé: [("3", "s")],
+            Tenses.fr.Imparfait: [("3", "s")],
+            Tenses.fr.PlusQueParfait: [("3", "s")],
+            Tenses.fr.PasséSimple: [("3", "s")],
+            Tenses.fr.PasséAntérieur: [("3", "s")],
+            Tenses.fr.FuturSimple: [("3", "s")],
+            Tenses.fr.FuturAntérieur: [("3", "s")],
+        },
+        Moods.fr.Subjonctif: {
+            Tenses.fr.Présent: [("3", "s")],
+            Tenses.fr.Passé: [("3", "s")],
+            Tenses.fr.Imparfait: [("3", "s")],
+            Tenses.fr.PlusQueParfait: [("3", "s")],
+        },
+        Moods.fr.Conditionnel: {
+            Tenses.fr.Présent: [("3", "s")],
+            Tenses.fr.Passé: [("3", "s")],
+        },
+        Moods.fr.Imperatif: {
+            Tenses.fr.ImperatifPrésent: [],
+            Tenses.fr.ImperatifPassé: [],
+        },
+    },
+    "forfaire": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.Présent: [],
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PasséSimple: [],
+            Tenses.fr.FuturSimple: [],
+        },
+        Moods.fr.Subjonctif: {
+            Tenses.fr.Présent: [],
+            Tenses.fr.Imparfait: [],
+        },
+        Moods.fr.Conditionnel: {Tenses.fr.Présent: []},
+        Moods.fr.Imperatif: {Tenses.fr.ImperatifPrésent: []},
+        Moods.fr.Participe: {Tenses.fr.ParticipePresent: []},
+    },
+    "frire": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.Présent: [("1", "s"), ("2", "s"), ("3", "s")],
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PasséSimple: [],
+        },
+        Moods.fr.Subjonctif: {
+            Tenses.fr.Présent: [],
+            Tenses.fr.Imparfait: [],
+        },
+        Moods.fr.Imperatif: {
+            Tenses.fr.ImperatifPrésent: [("2", "s")],
+        },
+        Moods.fr.Participe: {
+            Tenses.fr.ParticipePresent: [],
+        },
+    },
+    "gésir": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.FuturSimple: [],
+            Tenses.fr.PasséSimple: [],
+            Tenses.fr.PasséComposé: [],
+            Tenses.fr.PasséAntérieur: [],
+            Tenses.fr.PlusQueParfait: [],
+            Tenses.fr.FuturAntérieur: [],
+        },
+        Moods.fr.Subjonctif: {
+            Tenses.fr.Présent: [],
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.Passé: [],
+            Tenses.fr.PlusQueParfait: [],
+        },
+        Moods.fr.Conditionnel: {
+            Tenses.fr.Présent: [],
+            Tenses.fr.Passé: [],
+        },
+        Moods.fr.Imperatif: {
+            Tenses.fr.ImperatifPrésent: [],
+            Tenses.fr.ImperatifPassé: [],
+        },
+        Moods.fr.Infinitif: {
+            Tenses.fr.Passé: [],
+        },
+        Moods.fr.Participe: {
+            Tenses.fr.ParticipePassé: [],
+        },
+    },
+    "impartir": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PasséSimple: [],
+            Tenses.fr.FuturSimple: [],
+        },
+        Moods.fr.Subjonctif: {
+            Tenses.fr.Présent: [],
+            Tenses.fr.Imparfait: [],
+        },
+        Moods.fr.Conditionnel: {Tenses.fr.Présent: []},
+        Moods.fr.Imperatif: {Tenses.fr.ImperatifPrésent: []},
+    },
+    "incomber": {
+        Moods.fr.Imperatif: {
+            Tenses.fr.ImperatifPrésent: [],
+            Tenses.fr.ImperatifPassé: [],
+        },
+    },
+    "messeoir": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.Présent: [("3", "s"), ("3", "p")],
+            Tenses.fr.PasséComposé: [],
+            Tenses.fr.Imparfait: [("3", "s"), ("3", "p")],
+            Tenses.fr.PlusQueParfait: [],
+            Tenses.fr.PasséSimple: [],
+            Tenses.fr.PasséAntérieur: [],
+            Tenses.fr.FuturSimple: [("3", "s"), ("3", "p")],
+            Tenses.fr.FuturAntérieur: [],
+        },
+        Moods.fr.Subjonctif: {
+            Tenses.fr.Présent: [("3", "s"), ("3", "p")],
+            Tenses.fr.Passé: [],
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PlusQueParfait: [],
+        },
+        Moods.fr.Conditionnel: {
+            Tenses.fr.Présent: [("3", "s"), ("3", "p")],
+            Tenses.fr.Passé: [],
+        },
+        Moods.fr.Imperatif: {
+            Tenses.fr.ImperatifPrésent: [],
+            Tenses.fr.ImperatifPassé: [],
+        },
+    },
+    "neiger": {
+        Moods.fr.Imperatif: {
+            Tenses.fr.ImperatifPrésent: [],
+            Tenses.fr.ImperatifPassé: [],
+        },
+    },
+    "pleuvoir": {
+        Moods.fr.Imperatif: {
+            Tenses.fr.ImperatifPrésent: [],
+            Tenses.fr.ImperatifPassé: [],
+        },
+    },
+    "paître": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.PasséComposé: [],
+            Tenses.fr.PlusQueParfait: [],
+            Tenses.fr.PasséSimple: [],
+            Tenses.fr.PasséAntérieur: [],
+            Tenses.fr.FuturAntérieur: [],
+        },
+        Moods.fr.Subjonctif: {
+            Tenses.fr.Passé: [],
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PlusQueParfait: [],
+        },
+        Moods.fr.Conditionnel: {Tenses.fr.Passé: []},
+        Moods.fr.Imperatif: {Tenses.fr.ImperatifPassé: []},
+    },
+    "poindre": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.Présent: [("3", "s"), ("3", "p")],
+            Tenses.fr.PasséComposé: [("3", "s"), ("3", "p")],
+            Tenses.fr.Imparfait: [("3", "s"), ("3", "p")],
+            Tenses.fr.PlusQueParfait: [("3", "s"), ("3", "p")],
+            Tenses.fr.PasséSimple: [],
+            Tenses.fr.PasséAntérieur: [],
+            Tenses.fr.FuturSimple: [("3", "s"), ("3", "p")],
+            Tenses.fr.FuturAntérieur: [("3", "s"), ("3", "p")],
+        },
+        Moods.fr.Subjonctif: {
+            Tenses.fr.Présent: [],
+            Tenses.fr.Passé: [],
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PlusQueParfait: [],
+        },
+        Moods.fr.Conditionnel: {Tenses.fr.Présent: [], Tenses.fr.Passé: []},
+        Moods.fr.Imperatif: {
+            Tenses.fr.ImperatifPrésent: [],
+            Tenses.fr.ImperatifPassé: [],
+        },
+    },
+    "reclore": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.Présent: [("1", "s"), ("2", "s"), ("3", "s"), ("3", "p")],
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PasséSimple: [],
+        },
+        Moods.fr.Subjonctif: {Tenses.fr.Imparfait: []},
+        Moods.fr.Imperatif: {Tenses.fr.ImperatifPrésent: [("2", "s")]},
+    },
+    "revaloir": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.Présent: [],
+            Tenses.fr.PasséComposé: [],
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PlusQueParfait: [],
+            Tenses.fr.PasséSimple: [],
+            Tenses.fr.PasséAntérieur: [],
+        },
+        Moods.fr.Subjonctif: {
+            Tenses.fr.Présent: [],
+            Tenses.fr.Passé: [],
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PlusQueParfait: [],
+        },
+        Moods.fr.Imperatif: {
+            Tenses.fr.ImperatifPrésent: [],
+            Tenses.fr.ImperatifPassé: [],
+        },
+    },
+    "seoir": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.Présent: [("3", "s"), ("3", "p")],
+            Tenses.fr.PasséComposé: [],
+            Tenses.fr.Imparfait: [("3", "s"), ("3", "p")],
+            Tenses.fr.PlusQueParfait: [],
+            Tenses.fr.PasséSimple: [],
+            Tenses.fr.PasséAntérieur: [],
+            Tenses.fr.FuturSimple: [("3", "s"), ("3", "p")],
+            Tenses.fr.FuturAntérieur: [],
+        },
+        Moods.fr.Subjonctif: {
+            Tenses.fr.Présent: [("3", "s"), ("3", "p")],
+            Tenses.fr.Passé: [],
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PlusQueParfait: [],
+        },
+        Moods.fr.Conditionnel: {
+            Tenses.fr.Présent: [("3", "s"), ("3", "p")],
+            Tenses.fr.Passé: [],
+        },
+        Moods.fr.Imperatif: {
+            Tenses.fr.ImperatifPrésent: [],
+            Tenses.fr.ImperatifPassé: [],
+        },
+    },
+    "sourdre": {
+        Moods.fr.Indicatif: {
+            Tenses.fr.Présent: [("3", "s"), ("3", "p")],
+            Tenses.fr.PasséComposé: [],
+            Tenses.fr.Imparfait: [("3", "s"), ("3", "p")],
+            Tenses.fr.PlusQueParfait: [],
+            Tenses.fr.PasséSimple: [],
+            Tenses.fr.PasséAntérieur: [],
+            Tenses.fr.FuturSimple: [],
+            Tenses.fr.FuturAntérieur: [],
+        },
+        Moods.fr.Subjonctif: {
+            Tenses.fr.Présent: [],
+            Tenses.fr.Passé: [],
+            Tenses.fr.Imparfait: [],
+            Tenses.fr.PlusQueParfait: [],
+        },
+        Moods.fr.Conditionnel: {Tenses.fr.Présent: [], Tenses.fr.Passé: []},
+        Moods.fr.Imperatif: {
+            Tenses.fr.ImperatifPrésent: [],
+            Tenses.fr.ImperatifPassé: [],
+        },
+        Moods.fr.Infinitif: {Tenses.fr.Passé: []},
+        Moods.fr.Participe: {
+            Tenses.fr.ParticipePresent: [],
+            Tenses.fr.ParticipePassé: [],
+        },
+    },
+    "soustraire": {
+        Moods.fr.Indicatif: {Tenses.fr.PasséSimple: []},
+        Moods.fr.Subjonctif: {Tenses.fr.Imparfait: []},
+    },
+    "traire": {
+        Moods.fr.Indicatif: {Tenses.fr.PasséSimple: []},
+        Moods.fr.Subjonctif: {Tenses.fr.Imparfait: []},
+    },
+    "venter": {
+        Moods.fr.Imperatif: {
+            Tenses.fr.ImperatifPrésent: [],
+            Tenses.fr.ImperatifPassé: [],
+        },
+    },
+}
+
 
 class InflectorFr(Inflector):
 
@@ -58,6 +702,15 @@ class InflectorFr(Inflector):
 
     def get_lang(self) -> LangCodeISO639_1:
         return LangCodeISO639_1.fr
+
+    def get_defective_tenses(
+        self, infinitive: str, mood: Mood, is_reflexive: bool = False
+    ) -> dict[Tense, list[tuple[str, str]]]:
+        if is_reflexive:
+            reflexive = DEFECTIVE_VERBS.get(self.add_reflexive_pronoun(infinitive))
+            if reflexive is not None:
+                return reflexive.get(mood, {})
+        return DEFECTIVE_VERBS.get(infinitive, {}).get(mood, {})
 
     def get_verbs_that_start_with(self, query: str, max_results: int) -> list[str]:
         query = query.lower()
@@ -99,7 +752,9 @@ class InflectorFr(Inflector):
         else:
             return "se " + s
 
-    def add_subjunctive_relative_pronoun(self, s: str, tense: Tense | str | None) -> str:
+    def add_subjunctive_relative_pronoun(
+        self, s: str, tense: Tense | str | None
+    ) -> str:
         if string_utils.starts_with_vowel(s, h_is_vowel=True):
             return "qu'" + s
         else:
