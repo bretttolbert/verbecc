@@ -43,7 +43,7 @@ def test_process_file_preserves_xml_and_fills_empty_elements(
     monkeypatch.setattr(script.logger, "propagate", True)
     caplog.set_level(logging.INFO, logger=script.logger.name)
 
-    assert script.process_file(path, "fr", translator, None, False) == 4
+    assert script.process_file(path, "fr", translator, None, False) == script.ProcessResult(4, 0)
     expected = original.replace(b" <aspirate-h /> </v>", b" <aspirate-h /> <xr><en>go &amp; see</en></xr></v>")
     expected = expected.replace(b"<xr/>", b"<xr><en>go &amp; see</en></xr>")
     expected = expected.replace(b"<en />", b"<en >go &amp; see</en>")
@@ -62,7 +62,7 @@ def test_dry_run_and_count_leave_file_untouched(tmp_path: Path) -> None:
     original = b"<verbs-es><v><i>uno</i><t>x</t></v><v><i>dos</i><t>x</t></v></verbs-es>"
     path.write_bytes(original)
     translator = FakeTranslator()
-    assert script.process_file(path, "es", translator, 1, True) == 1
+    assert script.process_file(path, "es", translator, 1, True) == script.ProcessResult(1, 0)
     assert path.read_bytes() == original
     assert translator.calls == [(script.LANGUAGES["es"], "uno")]
 
@@ -115,19 +115,61 @@ raise SystemExit(script.main())
     assert path.read_bytes() == original
 
 
-def test_successes_persist_when_next_request_fails(tmp_path: Path) -> None:
+@pytest.mark.parametrize("dry_run", [False, True])
+def test_continues_after_translation_failure(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture, monkeypatch: pytest.MonkeyPatch, dry_run: bool
+) -> None:
+    path = tmp_path / "verbs-es.xml"
+    original = (
+        b"<verbs-es><v><i>uno</i><t>x</t></v><v><i>dos</i><t>x</t></v>"
+        b"<v><i>tres</i><t>x</t></v></verbs-es>"
+    )
+    path.write_bytes(original)
+
+    calls: list[str] = []
+
+    def open_url(request: Request, timeout: int) -> io.BytesIO:
+        payload = request.data
+        assert isinstance(payload, bytes)
+        infinitive = ["uno", "dos", "tres"][len(calls)]
+        assert f'\\"verb\\": \\"{infinitive}\\"'.encode() in payload
+        calls.append(infinitive)
+        content = json.dumps({"translation": None if infinitive == "dos" else "go & see"})
+        return io.BytesIO(json.dumps({"choices": [{"message": {"content": content}}]}).encode())
+
+    translator = script.Translator("test-key", "test-model", 0, 1, 0, 0)
+    monkeypatch.setattr(script, "urlopen", open_url)
+    monkeypatch.setattr(script.logger, "propagate", True)
+    caplog.set_level(logging.INFO, logger=script.logger.name)
+    result = script.process_file(path, "es", translator, None, dry_run)
+    assert result.attempted == 3
+    assert result.failed == 1
+    assert calls == ["uno", "dos", "tres"]
+    assert "[es] Skipping dos: No translation returned for dos" in caplog.text
+    assert "completed 2 translation(s), skipped 1" in caplog.text
+    if dry_run:
+        assert path.read_bytes() == original
+    else:
+        assert [verb.infinitive for verb in script.find_pending(path.read_bytes(), "es")] == ["dos"]
+
+
+def test_continues_after_save_error(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     path = tmp_path / "verbs-es.xml"
     path.write_bytes(b"<verbs-es><v><i>uno</i><t>x</t></v><v><i>dos</i><t>x</t></v></verbs-es>")
+    original_save = script.save_atomically
+    saves = 0
 
-    class FailingTranslator(FakeTranslator):
-        def translate(self, language: str, infinitive: str) -> str:
-            if infinitive == "dos":
-                raise ValueError("No translation")
-            return super().translate(language, infinitive)
+    def save_with_one_failure(path: Path, original: bytes, updated: bytes) -> None:
+        nonlocal saves
+        saves += 1
+        if saves == 1:
+            raise OSError("Temporary write failure")
+        original_save(path, original, updated)
 
-    with pytest.raises(ValueError, match="No translation"):
-        script.process_file(path, "es", FailingTranslator(), None, False)
-    assert [verb.infinitive for verb in script.find_pending(path.read_bytes(), "es")] == ["dos"]
+    monkeypatch.setattr(script, "save_atomically", save_with_one_failure)
+    result = script.process_file(path, "es", FakeTranslator(), None, False)
+    assert result == script.ProcessResult(2, 1)
+    assert [verb.infinitive for verb in script.find_pending(path.read_bytes(), "es")] == ["uno"]
 
 
 def test_retry_backoff_and_request_payload(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -154,6 +196,56 @@ def test_retry_backoff_and_request_payload(monkeypatch: pytest.MonkeyPatch) -> N
     assert isinstance(payload, bytes)
     assert json.loads(payload)["model"] == "test-model"
     assert requests[0].get_header("Authorization") == "Bearer test-key"
+
+
+@pytest.mark.parametrize(
+    ("model_translation", "expected"),
+    [
+        ("to fly; to hover", "fly; hover"),
+        (" To fly;to hover;  TO glide ", "fly;hover;  glide"),
+        ("to be able to fly; travel to town", "be able to fly; travel to town"),
+        ("today; together", "today; together"),
+    ],
+)
+def test_normalizes_model_translations(
+    monkeypatch: pytest.MonkeyPatch, model_translation: str, expected: str
+) -> None:
+    def open_url(request: Request, timeout: int) -> io.BytesIO:
+        content = json.dumps({"translation": model_translation})
+        return io.BytesIO(json.dumps({"choices": [{"message": {"content": content}}]}).encode())
+
+    monkeypatch.setattr(script, "urlopen", open_url)
+    translator = script.Translator("test-key", "test-model", 0, 1, 0, 0)
+    assert translator.translate("français", "voler") == expected
+
+
+def test_saves_and_previews_normalized_translation(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    path = tmp_path / "verbs-fr.xml"
+    path.write_text("<verbs-fr><v><i>voler</i><t>x</t></v></verbs-fr>", encoding="utf-8")
+
+    def open_url(request: Request, timeout: int) -> io.BytesIO:
+        content = json.dumps({"translation": "to fly; to hover"})
+        return io.BytesIO(json.dumps({"choices": [{"message": {"content": content}}]}).encode())
+
+    monkeypatch.setattr(script, "urlopen", open_url)
+    monkeypatch.setattr(script.logger, "propagate", True)
+    caplog.set_level(logging.INFO, logger=script.logger.name)
+    translator = script.Translator("test-key", "test-model", 0, 1, 0, 0)
+    assert script.process_file(path, "fr", translator, 1, False) == script.ProcessResult(1, 0)
+    assert "<en>fly; hover</en>" in path.read_text(encoding="utf-8")
+    assert "After:  <v><i>voler</i><t>x</t><xr><en>fly; hover</en></xr></v>" in caplog.text
+
+
+def test_rejects_translation_containing_only_infinitive_marker(monkeypatch: pytest.MonkeyPatch) -> None:
+    def open_url(request: Request, timeout: int) -> io.BytesIO:
+        return io.BytesIO(b'{"choices":[{"message":{"content":"{\\"translation\\":\\"to \\"}"}}]}')
+
+    monkeypatch.setattr(script, "urlopen", open_url)
+    translator = script.Translator("test-key", "test-model", 0, 1, 0, 0)
+    with pytest.raises(ValueError, match="No translation"):
+        translator.translate("français", "voler")
 
 
 def test_non_retryable_and_invalid_responses_fail(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -236,6 +328,51 @@ def test_cli_count_is_shared_between_languages(monkeypatch: pytest.MonkeyPatch, 
     assert script.main() == 0
     assert translator.calls == [("Catalan", "first"), ("Catalan", "second"), ("Spanish", "first")]
     assert len(script.find_pending((tmp_path / "verbs-es.xml").read_bytes(), "es")) == 1
+
+
+def test_cli_continues_across_languages_and_counts_failures(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    for language in ("ca", "es"):
+        (tmp_path / f"verbs-{language}.xml").write_text(
+            f"<verbs-{language}><v><i>first</i><t>x</t></v><v><i>second</i><t>x</t></v></verbs-{language}>"
+        )
+
+    class FailingTranslator(FakeTranslator):
+        def translate(self, language: str, infinitive: str) -> str:
+            if language == "Catalan" and infinitive == "first":
+                self.calls.append((language, infinitive))
+                raise URLError("temporary network failure")
+            return super().translate(language, infinitive)
+
+    translator = FailingTranslator()
+
+    def create_translator(*args: object) -> FailingTranslator:
+        return translator
+
+    monkeypatch.setattr(script, "LANGUAGES", {"ca": "Catalan", "es": "Spanish"})
+    monkeypatch.setattr(script, "VERBS_DIR", tmp_path)
+    monkeypatch.setattr(script, "Translator", create_translator)
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    monkeypatch.setattr(sys, "argv", ["translate", "--count", "3"])
+    assert script.main() == 1
+    assert translator.calls == [("Catalan", "first"), ("Catalan", "second"), ("Spanish", "first")]
+    assert [verb.infinitive for verb in script.find_pending((tmp_path / "verbs-ca.xml").read_bytes(), "ca")] == ["first"]
+    assert [verb.infinitive for verb in script.find_pending((tmp_path / "verbs-es.xml").read_bytes(), "es")] == ["second"]
+
+
+def test_cli_skips_unreadable_file_and_continues(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    (tmp_path / "verbs-es.xml").write_text("<verbs-es><v><i>first</i><t>x</t></v></verbs-es>")
+    translator = FakeTranslator()
+
+    def create_translator(*args: object) -> FakeTranslator:
+        return translator
+
+    monkeypatch.setattr(script, "LANGUAGES", {"ca": "Catalan", "es": "Spanish"})
+    monkeypatch.setattr(script, "VERBS_DIR", tmp_path)
+    monkeypatch.setattr(script, "Translator", create_translator)
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    monkeypatch.setattr(sys, "argv", ["translate"])
+    assert script.main() == 1
+    assert translator.calls == [("Spanish", "first")]
 
 
 def test_rejects_external_changes(tmp_path: Path) -> None:

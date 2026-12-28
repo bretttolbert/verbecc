@@ -68,9 +68,12 @@ uv run --locked --extra dev python dev/scripts/verb_xml_auto_translate.py --lang
 ```
 
 Omit `--lang` to process all supported languages, and omit `--count` for no
-limit. `--dry-run` still makes paid API requests but does not modify files.
+limit. Failed verbs count toward `--count`. `--dry-run` still makes paid API
+requests but does not modify files.
 The script logs request progress and the original and proposed `<v>` XML for
-each translation, including during a dry run.
+each translation, including during a dry run. It removes the infinitive marker
+`to` at the start of generated translations and after semicolons; existing
+translations are not changed.
 The default model is `gpt-4o-mini`; select another with `--model` or
 `LLM_MODEL`. Use `--max-attempts`, `--retry-delay`, and `--max-retry-delay`
 to configure exponential retries for transient errors. The minimum `--sleep`
@@ -79,5 +82,7 @@ headers may extend the retry delay beyond its cap.
 
 Existing translations and unrelated XML formatting are preserved. Each
 successful translation is saved immediately, without a backup, so a stopped
-run can be resumed. The script stops on an API, response, or file error.
-Model-generated translations should be reviewed before committing.
+run can be resumed. Errors are logged and the affected verb or unreadable file
+is skipped; remaining verbs and languages continue. The exit status is 1 if
+anything was skipped due to an error. Model-generated translations should be
+reviewed before committing.

@@ -5,6 +5,7 @@ import json
 import logging
 import math
 import os
+import re
 import tempfile
 import time
 from dataclasses import dataclass, field
@@ -60,6 +61,12 @@ class VerbState:
     en_start: int = 0
     en_end: int = 0
     start: int = 0
+
+
+@dataclass
+class ProcessResult:
+    attempted: int
+    failed: int
 
 
 def find_pending(data: bytes, language: str) -> list[PendingVerb]:
@@ -192,8 +199,9 @@ class Translator:
                         "role": "system",
                         "content": (
                             "Translate the given verb into English. Return only a JSON object with a "
-                            '"translation" field containing a concise English verb or phrase, without '
-                            '"to" unless needed. If uncertain, return null rather than guessing.'
+                            '"translation" field containing a concise English verb or phrase. Omit '
+                            '"to" at the beginning of each semicolon-separated meaning, but retain it '
+                            "where needed elsewhere. If uncertain, return null rather than guessing."
                         ),
                     },
                     {
@@ -252,7 +260,11 @@ class Translator:
                 translation: object = decoded.get("translation")
                 if not isinstance(translation, str) or not translation.strip():
                     raise ValueError(f"No translation returned for {infinitive}")
-                translation = translation.strip()
+                translation = re.sub(
+                    r"(^|;)(\s*)to(?:\s+|$)", r"\1\2", translation.strip(), flags=re.IGNORECASE
+                ).strip()
+                if not translation:
+                    raise ValueError(f"No translation returned for {infinitive}")
                 expat.ParserCreate().Parse(f"<en>{escape(translation)}</en>", True)
                 return translation
             except (HTTPError, URLError, TimeoutError) as error:
@@ -301,7 +313,7 @@ def save_atomically(path: Path, original: bytes, updated: bytes) -> None:
 
 def process_file(
     path: Path, language: str, translator: Translator, count: int | None, dry_run: bool
-) -> int:
+) -> ProcessResult:
     logger.info("Scanning %s for missing English translations", path)
     data = path.read_bytes()
     pending = find_pending(data, language)
@@ -315,39 +327,45 @@ def process_file(
         len(pending),
     )
     offset = 0
+    failed = 0
     for index, verb in enumerate(pending, 1):
         logger.info(
             "[%s %d/%d] Translating %s", language, index, len(pending), verb.infinitive
         )
-        translation = translator.translate(LANGUAGES[language], verb.infinitive)
-        start, end = verb.start + offset, verb.end + offset
-        element_start = verb.element_start + offset
-        element_end = verb.element_end + offset
-        replacement = verb.replacement(translation)
-        before = data[element_start:element_end]
-        after = data[element_start:start] + replacement + data[end:element_end]
-        logger.info(
-            "%s: %s -> %s%s\nBefore: %s\nAfter:  %s",
-            language,
-            verb.infinitive,
-            translation,
-            " (dry run)" if dry_run else "",
-            before.decode("utf-8"),
-            after.decode("utf-8"),
-        )
-        if not dry_run:
-            updated = data[:start] + replacement + data[end:]
-            save_atomically(path, data, updated)
-            data = updated
-            offset += len(replacement) - (end - start)
-            logger.info("Saved translation for %s to %s", verb.infinitive, path)
+        try:
+            translation = translator.translate(LANGUAGES[language], verb.infinitive)
+            start, end = verb.start + offset, verb.end + offset
+            element_start = verb.element_start + offset
+            element_end = verb.element_end + offset
+            replacement = verb.replacement(translation)
+            before = data[element_start:element_end]
+            after = data[element_start:start] + replacement + data[end:element_end]
+            logger.info(
+                "%s: %s -> %s%s\nBefore: %s\nAfter:  %s",
+                language,
+                verb.infinitive,
+                translation,
+                " (dry run)" if dry_run else "",
+                before.decode("utf-8"),
+                after.decode("utf-8"),
+            )
+            if not dry_run:
+                updated = data[:start] + replacement + data[end:]
+                save_atomically(path, data, updated)
+                data = updated
+                offset += len(replacement) - (end - start)
+                logger.info("Saved translation for %s to %s", verb.infinitive, path)
+        except (OSError, ValueError, KeyError, IndexError, TypeError, expat.ExpatError) as error:
+            failed += 1
+            logger.error("[%s] Skipping %s: %s", language, verb.infinitive, error)
     logger.info(
-        "%s: completed %d translation(s)%s",
+        "%s: completed %d translation(s), skipped %d%s",
         path,
-        len(pending),
+        len(pending) - failed,
+        failed,
         " (dry run)" if dry_run else "",
     )
-    return len(pending)
+    return ProcessResult(attempted=len(pending), failed=failed)
 
 
 def main() -> int:
@@ -433,29 +451,27 @@ def main() -> int:
         args.max_retry_delay,
     )
     remaining = args.count
+    failed_verbs = 0
+    failed_files = 0
     try:
         for language in [args.lang] if args.lang else LANGUAGES:
             if remaining == 0:
                 break
-            processed = process_file(
-                VERBS_DIR / f"verbs-{language}.xml",
-                language,
-                translator,
-                remaining,
-                args.dry_run,
-            )
+            try:
+                processed = process_file(
+                    VERBS_DIR / f"verbs-{language}.xml",
+                    language,
+                    translator,
+                    remaining,
+                    args.dry_run,
+                )
+            except (OSError, ValueError, KeyError, IndexError, TypeError, expat.ExpatError) as error:
+                failed_files += 1
+                logger.error("[%s] Skipping file: %s", language, error)
+                continue
+            failed_verbs += processed.failed
             if remaining is not None:
-                remaining -= processed
-    except (
-        OSError,
-        ValueError,
-        KeyError,
-        IndexError,
-        TypeError,
-        expat.ExpatError,
-    ) as error:
-        logger.error("Translation stopped: %s", error)
-        return 1
+                remaining -= processed.attempted
     except KeyboardInterrupt:
         logger.info(
             "Interrupted; %s",
@@ -470,6 +486,9 @@ def main() -> int:
         "Verb translation finished%s",
         " (dry run; no files changed)" if args.dry_run else "",
     )
+    if failed_verbs or failed_files:
+        logger.error("Skipped %d verb(s) and %d file(s) due to errors", failed_verbs, failed_files)
+        return 1
     return 0
 
 
