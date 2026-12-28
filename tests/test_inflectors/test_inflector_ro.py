@@ -51,6 +51,79 @@ def test_all_verbs_have_templates(ccg: CompleteConjugator):
 
 
 @pytest.mark.parametrize(
+    "infinitive,form",
+    [("rade", "razi"), ("pasa", "pasezi"), ("comanda", "comanzi"), ("râde", "râzi")],
+)
+@pytest.mark.parametrize(
+    "mood,tense,prefix",
+    [
+        (Moods.ro.Indicativ, Tenses.ro.Prezent, "tu "),
+        (Moods.ro.Conjunctiv, Tenses.ro.Prezent, "tu să "),
+        (Moods.ro.Indicativ, Tenses.ro.Viitor1Popular, "tu o să "),
+    ],
+)
+def test_diacritic_pairs_second_person(ccg, infinitive, form, mood, tense, prefix):
+    result = ccg.conjugate_mood_tense(infinitive, mood, tense)
+    assert result[1][0] == prefix + form
+
+
+@pytest.mark.parametrize(
+    "infinitive,present,participle",
+    [
+        (
+            "râde",
+            ["eu râd", "tu râzi", "el râde", "ea râde", "noi râdem", "voi râdeţi", "ei râd", "ele râd"],
+            "râs",
+        ),
+        ("păsa", ["-", "-", "el pasă", "ea pasă", "-", "-", "-", "-"], "păsat"),
+        (
+            "comânda",
+            ["eu comând", "tu comânzi", "el comândă", "ea comândă",
+             "noi comândăm", "voi comândaţi", "ei comândă", "ele comândă"],
+            "comândat",
+        ),
+        (
+            "dogorî",
+            ["eu dogoresc", "tu dogorești", "el dogorește", "ea dogorește",
+             "noi dogorim", "voi dogoriţi", "ei dogoresc", "ele dogoresc"],
+            "dogorit",
+        ),
+        (
+            "horî",
+            ["eu horesc", "tu horești", "el horește", "ea horește",
+             "noi horim", "voi horiţi", "ei horesc", "ele horesc"],
+            "horit",
+        ),
+    ],
+)
+def test_diacritic_infinitives(ccg, infinitive, present, participle):
+    assert ccg.conjugate(infinitive)
+    result = ccg.conjugate_mood_tense(infinitive, Moods.ro.Indicativ, Tenses.ro.Prezent)
+    assert [c[0] for c in result] == present
+    result = ccg.conjugate_mood_tense(infinitive, Moods.ro.Participiu, Tenses.ro.Participiu)
+    assert result[0][0] == participle
+
+
+@pytest.mark.parametrize(
+    "infinitive,mood,tense,index,expected",
+    [
+        ("râde", Moods.ro.Indicativ, Tenses.ro.Imperfect, 0, "eu râdeam"),
+        ("râde", Moods.ro.Indicativ, Tenses.ro.PerfectSimplu, 2, "el râse"),
+        ("râde", Moods.ro.Gerunziu, Tenses.ro.Gerunziu, 0, "râzând"),
+        ("păsa", Moods.ro.Conjunctiv, Tenses.ro.Prezent, 2, "el să pese"),
+        ("păsa", Moods.ro.Indicativ, Tenses.ro.Imperfect, 2, "el păsa"),
+        ("păsa", Moods.ro.Indicativ, Tenses.ro.PerfectSimplu, 2, "el păsă"),
+        ("comânda", Moods.ro.Conjunctiv, Tenses.ro.Prezent, 1, "tu să comânzi"),
+        ("dogorî", Moods.ro.Infinitiv, Tenses.ro.Afirmativ, 0, "dogorî"),
+        ("horî", Moods.ro.Infinitiv, Tenses.ro.Afirmativ, 0, "horî"),
+    ],
+)
+def test_diacritic_infinitives_other_tenses(ccg, infinitive, mood, tense, index, expected):
+    result = ccg.conjugate_mood_tense(infinitive, mood, tense)
+    assert result[index][0] == expected
+
+
+@pytest.mark.parametrize(
     "infinitive,mood,tense,expected_result",
     [
         (
