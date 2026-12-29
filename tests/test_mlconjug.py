@@ -2,7 +2,11 @@
 
 import pytest
 import numpy as np
+import logging
+import random
 from types import SimpleNamespace
+from typing import Callable, cast
+from sklearn.exceptions import ConvergenceWarning
 
 from verbecc.core.conjugator.complete_conjugator import CompleteConjugator
 from verbecc.core.defs.types.lang_code import LangCodeISO639_1 as Lang
@@ -13,6 +17,7 @@ from verbecc.core.defs.types.exceptions import ConjugatorError
 from verbecc.core.defs.types.mood import Moods
 from verbecc.core.defs.types.tense import Tenses
 from verbecc.core.mlconjug.data_set import DataSet
+from verbecc.core.mlconjug.model import Model
 from verbecc.core.mlconjug.predictor import TemplatePredictor
 from verbecc.core.mlconjug import predictor as predictor_module
 from verbecc.core.mlconjug.feature_extract import extract_verb_features
@@ -90,6 +95,68 @@ def test_mlconjug_template_predictor(
         template, prediction_score = predictor.predict("parler")
         assert template == "aim:er"
         assert prediction_score > 0.97
+
+
+def test_training_split_is_reproducible_without_mutating_input_or_global_random() -> None:
+    pairs = [(f"verb{i:02d}", "first" if i < 12 else "second") for i in range(24)]
+    original = pairs.copy()
+    initial_state = random.getstate()
+    try:
+        random.seed(731)
+        state = random.getstate()
+        first = DataSet(pairs)
+        assert pairs == original
+        assert random.getstate() == state
+        random.seed(913)
+        second = DataSet(pairs)
+    finally:
+        random.setstate(initial_state)
+    assert first.train_input == second.train_input
+    assert first.train_labels == second.train_labels
+    assert first.test_input == second.test_input
+    assert first.test_labels == second.test_labels
+
+
+def test_model_training_is_reproducible() -> None:
+    samples = ["parler", "manger", "chanter", "aimer", "finir", "grandir", "rougir", "choisir"]
+    labels = [0, 0, 0, 0, 1, 1, 1, 1]
+    first, second = Model(lang=Lang.fr), Model(lang=Lang.fr)
+    initial_state = np.random.get_state()
+    try:
+        np.random.seed(123)
+        first.train(samples, labels)
+        np.random.seed(987)
+        second.train(samples, labels)
+    finally:
+        np.random.set_state(initial_state)
+    assert first.predict(["sourir", "jouer"]) == second.predict(["sourir", "jouer"])
+    first_proba = cast(Callable[[list[str]], np.ndarray], getattr(first.pipeline, "predict_proba"))
+    second_proba = cast(Callable[[list[str]], np.ndarray], getattr(second.pipeline, "predict_proba"))
+    np.testing.assert_array_equal(first_proba(["sourir", "jouer"]), second_proba(["sourir", "jouer"]))
+
+
+@pytest.mark.parametrize(
+    ("stage", "parameter"),
+    [
+        ("feature selector", "feature_selector__estimator__max_iter"),
+        ("classifier", "classifier__max_iter"),
+    ],
+)
+def test_training_logs_iteration_limit_without_suppressing_convergence_warning(
+    caplog: pytest.LogCaptureFixture,
+    stage: str,
+    parameter: str,
+) -> None:
+    samples = ["parler", "manger", "chanter", "aimer", "finir", "grandir", "rougir", "choisir"]
+    labels = [0, 0, 0, 0, 1, 1, 1, 1]
+    model = Model(lang=Lang.fr)
+    set_params = cast(Callable[..., object], getattr(model.pipeline, "set_params"))
+    set_params(**{parameter: 1})
+    caplog.set_level(logging.INFO, logger="verbecc")
+    with pytest.warns(ConvergenceWarning):
+        model.train(samples, labels)
+    assert "fr" in caplog.text
+    assert f"{stage} reached its iteration limit" in caplog.text
 
 
 @pytest.fixture

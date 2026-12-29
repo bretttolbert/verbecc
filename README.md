@@ -91,6 +91,10 @@ For unknown verbs, prediction selects the highest-scoring template compatible
 with the language's inflection rules. If no template is compatible, it raises
 `VerbNotFoundError`. The reported prediction score is the model's original
 score for the selected template; compatibility does not guarantee correctness.
+New model training uses a fixed random seed for the dataset split and default
+estimators. Training logs iteration counts and flags stages reaching their
+limits; scikit-learn convergence warnings remain visible. Existing cached models
+are not retrained automatically, and reproducibility may vary across environments.
 
 ## Installation
 

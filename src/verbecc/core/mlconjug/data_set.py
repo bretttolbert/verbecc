@@ -1,7 +1,7 @@
 from collections import defaultdict
 import random
 
-from verbecc.core.mlconjug.mltypes import VerbTemplatePair
+from verbecc.core.mlconjug.mltypes import TRAINING_RANDOM_SEED, VerbTemplatePair
 
 
 class DataSet:
@@ -11,6 +11,7 @@ class DataSet:
     """
 
     def __init__(self, verb_template_pairs: list[VerbTemplatePair]) -> None:
+        self._random = random.Random(TRAINING_RANDOM_SEED)
         self.verbs = [pair[0] for pair in verb_template_pairs]
         self.templates = sorted(set([pair[1] for pair in verb_template_pairs]))
         self.conjugation_templates_dict = self._construct_conjugation_templates_dict(verb_template_pairs)
@@ -30,8 +31,9 @@ class DataSet:
             defaultdict mapping each template to one or more verbs e.g. {'aim:er': ['abaisser', ...]}
         """
         ret: defaultdict[str, list[str]] = defaultdict(list)
-        random.shuffle(verb_template_pairs)
-        for verb, template in verb_template_pairs:
+        shuffled_pairs = verb_template_pairs.copy()
+        self._random.shuffle(shuffled_pairs)
+        for verb, template in shuffled_pairs:
             ret[template].append(verb)
         return ret
 
@@ -66,8 +68,8 @@ class DataSet:
                     train_set.append((verb, template))
                 for verb in verbs[index:]:
                     test_set.append((verb, template))
-        random.shuffle(train_set)
-        random.shuffle(test_set)
+        self._random.shuffle(train_set)
+        self._random.shuffle(test_set)
         self.train_input: list[str] = [element[0] for element in train_set]
         self.train_labels: list[int] = [
             self.templates.index(element[1]) for element in train_set

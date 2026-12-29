@@ -1,4 +1,5 @@
 from functools import partial
+from numbers import Integral
 from typing import Any, cast
 import numpy as np
 
@@ -14,8 +15,10 @@ from verbecc.core.mlconjug.mltypes import (
     Vectorizer,
     FeatureSelector,
     CountVectorizer,
+    TRAINING_RANDOM_SEED,
 )
 from verbecc.core.mlconjug.feature_extract import extract_verb_features
+from verbecc.core.utils.logging_utils import LoggingUtils
 
 
 class Model:
@@ -45,7 +48,10 @@ class Model:
             )
         if not feature_selector:
             feature_selector = SelectFromModel(
-                LinearSVC(penalty="l1", max_iter=20000, dual=False, verbose=0)
+                LinearSVC(
+                    penalty="l1", max_iter=20000, dual=False, verbose=0,
+                    random_state=TRAINING_RANDOM_SEED,
+                )
             )
         if not classifier:
             classifier = SGDClassifier(
@@ -55,6 +61,7 @@ class Model:
                 max_iter=100000,
                 alpha=1e-5,
                 verbose=0,
+                random_state=TRAINING_RANDOM_SEED,
             )
 
         self.pipeline = Pipeline(
@@ -84,6 +91,26 @@ class Model:
 
         """
         self.pipeline = cast(Any, self.pipeline).fit(samples, labels)
+        logger = LoggingUtils.get_logger(__name__)
+        selector = self.pipeline.named_steps["feature_selector"]
+        classifier = self.pipeline.named_steps["classifier"]
+        for stage, estimator in (
+            ("feature selector", getattr(selector, "estimator_", selector)),
+            ("classifier", classifier),
+        ):
+            iterations = getattr(estimator, "n_iter_", None)
+            maximum = getattr(estimator, "max_iter", None)
+            if isinstance(iterations, Integral) and isinstance(maximum, Integral):
+                logger.info(
+                    "Model training (%s): %s iterations=%d/%d",
+                    self.lang, stage, iterations, maximum,
+                )
+                if iterations >= maximum:
+                    logger.warning(
+                        "Model training (%s): %s reached its iteration limit (%d); "
+                        "check for convergence warnings",
+                        self.lang, stage, maximum,
+                    )
         return
 
     def predict(self, verbs: list[str]) -> list[np.int64]:
