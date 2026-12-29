@@ -16,8 +16,8 @@ from verbecc.core.utils.template_utils import get_verb_stem
 
 # cspell:ignore proba
 
-# Increment when the model pipeline or dataset splitting logic changes.
-TRAINING_VERSION = 1
+# Increment when the model pipeline or training data selection changes.
+TRAINING_VERSION = 2
 
 
 class TemplatePredictor:
@@ -53,7 +53,10 @@ class TemplatePredictor:
         else:
             self._logger.info("Could not load existing model, training new model...")
             model = Model(lang=lang)
-            model.train(self.data_set.train_input, self.data_set.train_labels)
+            model.train(
+                self.data_set.train_input + self.data_set.test_input,
+                self.data_set.train_labels + self.data_set.test_labels,
+            )
             model.template_names = template_names
             model.training_fingerprint = fingerprint
             model.training_version = TRAINING_VERSION
@@ -81,14 +84,25 @@ class TemplatePredictor:
         template_names = self.model.template_names
         if template_names is None:
             raise RuntimeError("Model is missing its template label mapping")
-        for column in np.argsort(-scores, kind="stable"):
-            template = template_names[int(classes[column])]
-            try:
-                if stem_for_template is None:
-                    get_verb_stem(original, template, self.lang)
-                else:
-                    stem_for_template(original, template)
-            except ConjugatorError:
-                continue
-            return (template, float(scores[column]))
-        raise VerbNotFoundError(f"No compatible conjugation template found for {original}")
+        return select_template(scores, classes, template_names, original, self.lang, stem_for_template)
+
+
+def select_template(
+    scores: np.ndarray,
+    classes: np.ndarray,
+    template_names: tuple[str, ...],
+    infinitive: str,
+    lang: LangCodeISO639_1,
+    stem_for_template: Callable[[str, str], str] | None = None,
+) -> Tuple[str, float]:
+    for column in np.argsort(-scores, kind="stable"):
+        template = template_names[int(classes[column])]
+        try:
+            if stem_for_template is None:
+                get_verb_stem(infinitive, template, lang)
+            else:
+                stem_for_template(infinitive, template)
+        except ConjugatorError:
+            continue
+        return (template, float(scores[column]))
+    raise VerbNotFoundError(f"No compatible conjugation template found for {infinitive}")

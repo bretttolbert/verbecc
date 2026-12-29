@@ -5,6 +5,7 @@ import numpy as np
 import logging
 import random
 import pickle
+from collections import Counter
 from types import SimpleNamespace
 from typing import Callable, cast
 from pathlib import Path
@@ -200,6 +201,27 @@ def test_model_cache_reuses_persisted_template_labels(
     assert second.model.template_names == tuple(second.data_set.templates)
     second.data_set.templates.reverse()
     assert second.predict("jouer") == first_result
+
+
+def test_production_model_trains_on_all_examples(
+    temporary_model_cache: None,
+    small_training_pairs: list[tuple[str, str]],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    pairs = small_training_pairs + [(f"verb{i}er", "aim:er") for i in range(10)]
+    calls: list[list[tuple[str, str]]] = []
+    original_train = Model.train
+
+    def tracked_train(self: Model, samples: list[str], labels: list[int]) -> None:
+        templates = sorted({template for _, template in pairs})
+        calls.append([(sample, templates[label]) for sample, label in zip(samples, labels)])
+        original_train(self, samples, labels)
+
+    monkeypatch.setattr(Model, "train", tracked_train)
+    predictor = TemplatePredictor(pairs, Lang.fr)
+    assert predictor.data_set.test_input
+    assert len(calls) == 1
+    assert Counter(calls[0]) == Counter(pairs)
 
 
 @pytest.mark.parametrize(

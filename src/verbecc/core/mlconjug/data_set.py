@@ -10,12 +10,14 @@ class DataSet:
     | Defines helper methods for managing Machine Learning tasks like constructing a training and testing set.
     """
 
-    def __init__(self, verb_template_pairs: list[VerbTemplatePair]) -> None:
+    def __init__(
+        self, verb_template_pairs: list[VerbTemplatePair], threshold: int = 8
+    ) -> None:
         self._random = random.Random(TRAINING_RANDOM_SEED)
         self.verbs = [pair[0] for pair in verb_template_pairs]
         self.templates = sorted(set([pair[1] for pair in verb_template_pairs]))
         self.conjugation_templates_dict = self._construct_conjugation_templates_dict(verb_template_pairs)
-        self._split_test_train()
+        self._split_test_train(threshold=threshold)
         return
 
     def _construct_conjugation_templates_dict(

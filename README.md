@@ -93,13 +93,15 @@ with the language's inflection rules. If no template is compatible, it raises
 score for the selected template; compatibility does not guarantee correctness.
 Prediction preserves accents, matching the training data; known verbs are still
 looked up with or without accents.
-New model training uses a fixed random seed for the dataset split and default
+New production models train on all available verbs using fixed-seed default
 estimators. Training logs iteration counts and flags stages reaching their
 limits; scikit-learn convergence warnings remain visible. Cached models retain
 their template label mapping and are retrained when legacy metadata is missing,
 the training data changes, or the model format or scikit-learn version changes.
 The first use of an older cache therefore retrains and replaces it, which may
 take some time. Reproducibility may vary across environments.
+For held-out evaluation across languages, see the
+[evaluation script](./dev/scripts/README.md#evaluate-verb-models).
 
 ## Installation
 

@@ -13,6 +13,20 @@ uv sync --locked --extra dev
 See the [developer setup](../../README.md#developer-clone-github-repo-and-install)
 for details. Run the examples below from the repository root.
 
+## Evaluate verb models
+
+```bash
+uv run --locked --extra dev python dev/scripts/evaluate_verb_models.py
+```
+
+Use `--lang fr` to evaluate one language. The script trains separate,
+deterministic models on a stratified half of each template's verbs; it does not
+read or write model caches. It emits JSON counts for held-out accuracy,
+templates with 2–8 verbs ("rare"), incompatible top-ranked predictions and
+cases with no compatible prediction. Singleton templates stay in training and
+are reported separately because they cannot be held out while retaining their
+class. The evaluation does not measure singleton-template generalization.
+
 ## Romanian conjugation comparison
 
 [`test_conjugare_ro.py`](test_conjugare_ro.py) compares a Romanian infinitive
