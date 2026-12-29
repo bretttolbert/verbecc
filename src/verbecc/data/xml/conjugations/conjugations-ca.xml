@@ -3,7 +3,7 @@
 	conjugation-ca.xml - List of Catalan conjugation templates.
 	The templates follow the xml schema defined by Pierre Sarrazin in verbiste.
 
-	Coypright (C) 2024 Brett Tolbert <https://github.com/bretttolbert/verbecc>
+	Copyright (C) 2026 Brett Tolbert <https://github.com/bretttolbert/verbecc>
 	Copyright (C) 2003-2016 Pierre Sarrazin <http://sarrazip.com/>
 
 	This program is free software; you can redistribute it and/or
@@ -21,6 +21,7 @@
 	Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
 	02110-1301, USA.
 -->
+<!-- cspell:disable -->
 <!DOCTYPE conjugation-ca [
 <!ELEMENT conjugation-ca (template)+>
 <!ATTLIST conjugation-ca xmlns CDATA #FIXED "">
@@ -6371,3 +6372,4 @@ Only difference is this one has some alt participles-->
 </template>
 
 </conjugation-ca>
+<!-- cspell:enable -->
