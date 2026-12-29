@@ -28,27 +28,35 @@ cases with no compatible prediction. Singleton templates stay in training and
 are reported separately because they cannot be held out while retaining their
 class. The evaluation does not measure singleton-template generalization.
 
-## Romanian conjugation comparison
+## Conjugation comparison
 
 [`compare_verbecc_conjugation_with_externals.py`](external/compare_verbecc_conjugation_with_externals.py)
-compares a Romanian infinitive with its matching variant on conjugare.ro or
-dexonline. Separate extractors handle
+compares a verb with external conjugation sources. Separate extractors handle
 [conjugare.ro](external/external_conjugator_extractors/conjugare_ro.py) and
-[dexonline](external/external_conjugator_extractors/dexonline.py):
+[dexonline](external/external_conjugator_extractors/dexonline.py) for Romanian,
+and [Softcatalà](external/external_conjugator_extractors/softcatala.py) and
+[Catalan Wiktionary](external/external_conjugator_extractors/ca_wiktionary.py)
+for Catalan:
 
 ```bash
-uv run --locked --extra dev python dev/scripts/external/compare_verbecc_conjugation_with_externals.py dogori
-uv run --locked --extra dev python dev/scripts/external/compare_verbecc_conjugation_with_externals.py --source dexonline dogorî
+uv run --locked --extra dev python dev/scripts/external/compare_verbecc_conjugation_with_externals.py --lang ro dogori
+uv run --locked --extra dev python dev/scripts/external/compare_verbecc_conjugation_with_externals.py --lang ro --source dexonline dogorî
+uv run --locked --extra dev python dev/scripts/external/compare_verbecc_conjugation_with_externals.py --lang ca --source softcatala.org --source ca.wiktionary.org adir-se
 ```
 
-Repeat `--source` to compare both sources; without it, conjugare.ro is used.
+`--lang` is required and accepts `ca`, `es`, `fr`, `it`, `pt`, or `ro`.
+Repeat `--source` to compare multiple sources; without it, conjugare.ro is used.
+The script does not check whether a source supports the selected language.
 The dexonline extractor selects the paradigm whose infinitive matches the input,
 including paradigms nested under another entry. It omits forms marked
 unrecommended or elided, and only reports forms provided by the site.
+Softcatalà looks up reflexive infinitives without `-se` and reports the forms
+shown on the site, which may omit reflexive pronouns. Wiktionary includes
+listed regional and nonstandard variants.
 Add `-q` (or `--quiet`) to omit matches and slots missing from all selected sources.
 The summary and exit status still count all differences, including omitted slots.
 
-Provide the infinitive without `a`. The script requires network access. Its
+For Romanian, provide the infinitive without `a`. The script requires network access. Its
 table puts verbecc first and each selected source next, with one inflection per row;
 additional columns identify the mood, tense, person, and whether the row
 matches. The default verbecc form is shown first without a number; additional

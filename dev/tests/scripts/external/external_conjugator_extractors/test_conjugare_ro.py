@@ -88,7 +88,7 @@ def test_main_handles_defective_verb(
         return BytesIO(DEFECTIVE_PAGE)
 
     monkeypatch.setattr(conjugare_ro, "urlopen", fake_urlopen)
-    assert comparison.main(["ninge"]) == 1
+    assert comparison.main(["--lang", "ro", "ninge"]) == 1
     captured = capsys.readouterr()
     assert "Comparing ninge:" in captured.out
     assert "Compared " in captured.out
@@ -112,7 +112,7 @@ def test_quiet_comparison_only_shows_differences(
         return BytesIO(page)
 
     monkeypatch.setattr(conjugare_ro, "urlopen", fake_urlopen)
-    assert comparison.main(["-q", "dogori"]) == 1
+    assert comparison.main(["--lang", "ro", "-q", "dogori"]) == 1
     output = capsys.readouterr().out
     assert "MATCH" not in output
     assert "DIFFERENT" in output
@@ -251,5 +251,5 @@ def test_invalid_site_response_and_network_error(
         raise URLError("unavailable")
 
     monkeypatch.setattr(conjugare_ro, "urlopen", fail)
-    assert comparison.main(["dogori"]) == 2
+    assert comparison.main(["--lang", "ro", "dogori"]) == 2
     assert "unavailable" in capsys.readouterr().err

@@ -64,7 +64,7 @@ def test_comparison_can_use_dexonline(monkeypatch: pytest.MonkeyPatch, capsys: p
         return BytesIO(PAGE)
 
     monkeypatch.setattr(dexonline, "urlopen", fake_urlopen)
-    assert comparison.main(["--source", "dexonline", "dogorî"]) == 1
+    assert comparison.main(["--lang", "ro", "--source", "dexonline", "dogorî"]) == 1
     output = capsys.readouterr().out
     assert "https://dexonline.ro/definitie/dogor%C3%AE" in output
     assert "dexonline" in output
@@ -80,7 +80,7 @@ def test_comparison_can_use_both_sources(monkeypatch: pytest.MonkeyPatch, capsys
 
     monkeypatch.setattr(dexonline, "extract", fake_dexonline)
     monkeypatch.setattr(conjugare_ro, "extract", fake_conjugare_ro)
-    assert comparison.main(["--source", "conjugare.ro", "--source", "dexonline", "dogorî"]) == 1
+    assert comparison.main(["--lang", "ro", "--source", "conjugare.ro", "--source", "dexonline", "dogorî"]) == 1
     output = capsys.readouterr().out
     assert "conjugare.ro" in output
     assert "dexonline" in output
@@ -91,5 +91,5 @@ def test_dexonline_lookup_error_is_reported(monkeypatch: pytest.MonkeyPatch, cap
         raise URLError("unavailable")
 
     monkeypatch.setattr(dexonline, "urlopen", fail)
-    assert comparison.main(["--source", "dexonline", "dogorî"]) == 2
+    assert comparison.main(["--lang", "ro", "--source", "dexonline", "dogorî"]) == 2
     assert "unavailable" in capsys.readouterr().err

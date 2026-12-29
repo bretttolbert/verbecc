@@ -1,4 +1,4 @@
-"""Compare verbecc's Romanian conjugations with external sources."""
+"""Compare verbecc conjugations with external sources."""
 
 import argparse
 import sys
@@ -15,9 +15,9 @@ from verbecc.core.defs.types.conjugation.moods_conjugation_data import MoodsConj
 from verbecc.core.defs.types.lang_code import LangCodeISO639_1
 
 if __package__:
-    from .external_conjugator_extractors import conjugare_ro, dexonline
+    from .external_conjugator_extractors import ca_wiktionary, conjugare_ro, dexonline, softcatala
 else:
-    from external_conjugator_extractors import conjugare_ro, dexonline
+    from external_conjugator_extractors import ca_wiktionary, conjugare_ro, dexonline, softcatala
 
 Forms = conjugare_ro.Forms
 Slot = conjugare_ro.Slot
@@ -127,22 +127,32 @@ def compare(project: Mapping[Slot, Collection[str]], externals: dict[str, Forms]
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("infinitive", help="Romanian infinitive without 'a'")
+    parser.add_argument("infinitive", help="verb infinitive (without 'a' for Romanian)")
     parser.add_argument(
-        "--source", action="append", choices=("conjugare.ro", "dexonline"),
-        help="external source to compare; repeat for both (default: conjugare.ro)",
+        "--lang", required=True, choices=("ca", "es", "fr", "it", "pt", "ro"),
+        help="language code for the verbecc conjugation",
+    )
+    parser.add_argument(
+        "--source", action="append",
+        choices=("conjugare.ro", "dexonline", "softcatala.org", "ca.wiktionary.org"),
+        help="external source to compare; repeat for multiple sources (default: conjugare.ro)",
     )
     parser.add_argument("-q", "--quiet", action="store_true", help="show differences only where an external source has a form")
     args = parser.parse_args(argv)
     infinitive = args.infinitive.strip()
-    if not infinitive or len(infinitive.split()) != 1:
-        parser.error("provide a single infinitive without 'a'")
+    if not infinitive:
+        parser.error("provide a nonempty infinitive")
 
-    sources = {"conjugare.ro": conjugare_ro, "dexonline": dexonline}
+    sources = {
+        "conjugare.ro": conjugare_ro,
+        "dexonline": dexonline,
+        "softcatala.org": softcatala,
+        "ca.wiktionary.org": ca_wiktionary,
+    }
     selected = dict.fromkeys(args.source or ["conjugare.ro"])
     try:
         externals = {name: sources[name].extract(infinitive) for name in selected}
-        conjugation = CompleteConjugator(LangCodeISO639_1.ro).conjugate(infinitive)
+        conjugation = CompleteConjugator(LangCodeISO639_1(args.lang)).conjugate(infinitive)
         project = project_forms(conjugation.get_moods().get_data())
     except (URLError, TimeoutError, ValueError, etree.ParserError) as exc:
         print(f"Error: {exc}", file=sys.stderr)

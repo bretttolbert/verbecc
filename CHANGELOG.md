@@ -58,6 +58,8 @@
     - Separated conjugare.ro extraction from comparison and display individual
       inflections in a table with verbecc first and the external source second.
     - Added a dexonline paradigm extractor as an optional comparison source.
+    - Require a language for external comparisons and add Softcatalà and
+      Catalan Wiktionary extractors.
     - Added a quick start, French JSON example, and reorganized language examples
       and defective-verb documentation in the README.
     - Added regression tests for the conjugation fixes and complete current
