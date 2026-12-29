@@ -106,6 +106,10 @@ English translations using the OpenAI API. Set `OPENAI_API_KEY` (or
 uv run --locked --extra dev python dev/scripts/xml/verb_xml_auto_translate/verb_xml_auto_translate.py --lang fr --count 5 --sleep 5 --dry-run
 ```
 
+The [Translate verb XML agent](../../.github/agents/translate-verb-xml.agent.md)
+runs the translator for each supported language and commits each changed XML
+file separately.
+
 Omit `--lang` to process all supported languages, and omit `--count` for no
 limit. Failed verbs count toward `--count`. `--dry-run` still makes paid API
 requests but does not modify files.
