@@ -16,6 +16,10 @@
       forms for `merge`, `trece`, and `tăcea`.
     - Fixed compound auxiliary person/number filtering, including Romanian
       verbs with incomplete present-tense templates.
+    - Include Romanian conditional present and perfect in complete and
+      mood-level conjugations, including for defective verbs.
+    - Added standard and alternate `dogorî` forms, including its long infinitive
+      and compound tenses, and corrected its simple perfect endings.
     - Corrected Portuguese regular `-ar` first-person plural preterite endings.
     - Corrected Italian compound-tense auxiliary selection and past participles
       for several verbs.
@@ -52,6 +56,7 @@
       and excluded development scripts from the source distribution.
     - Separated conjugare.ro extraction from comparison and display individual
       inflections in a table with verbecc first and the external source second.
+    - Added a dexonline paradigm extractor as an optional comparison source.
     - Added a quick start, French JSON example, and reorganized language examples
       and defective-verb documentation in the README.
     - Added regression tests for the conjugation fixes and complete current

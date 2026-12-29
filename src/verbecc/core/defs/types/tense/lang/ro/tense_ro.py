@@ -8,6 +8,7 @@ class TenseRo(Tense):
     Imperativ = "imperativ"
     Imperfect = "imperfect"
     Infinitiv = "infinitiv"
+    Lung = "lung"
     MaiMultCaPerfect = "mai-mult-ca-perfect"
     Negativ = "negativ"
     Participiu = "participiu"

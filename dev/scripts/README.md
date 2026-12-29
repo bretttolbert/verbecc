@@ -31,19 +31,25 @@ class. The evaluation does not measure singleton-template generalization.
 ## Romanian conjugation comparison
 
 [`compare_verbecc_conjugation_with_externals.py`](external/compare_verbecc_conjugation_with_externals.py)
-compares a Romanian infinitive with its matching variant on conjugare.ro.
-The [extractor](external/external_conjugator_extractors/conjugare_ro.py) handles
-the site lookup and parsing separately:
+compares a Romanian infinitive with its matching variant on conjugare.ro or
+dexonline. Separate extractors handle
+[conjugare.ro](external/external_conjugator_extractors/conjugare_ro.py) and
+[dexonline](external/external_conjugator_extractors/dexonline.py):
 
 ```bash
 uv run --locked --extra dev python dev/scripts/external/compare_verbecc_conjugation_with_externals.py dogori
+uv run --locked --extra dev python dev/scripts/external/compare_verbecc_conjugation_with_externals.py --source dexonline dogorî
 ```
 
-Add `-q` (or `--quiet`) to omit matches and slots missing from conjugare.ro.
+Repeat `--source` to compare both sources; without it, conjugare.ro is used.
+The dexonline extractor selects the paradigm whose infinitive matches the input,
+including paradigms nested under another entry. It omits forms marked
+unrecommended or elided, and only reports forms provided by the site.
+Add `-q` (or `--quiet`) to omit matches and slots missing from all selected sources.
 The summary and exit status still count all differences, including omitted slots.
 
 Provide the infinitive without `a`. The script requires network access. Its
-table puts verbecc first and conjugare.ro second, with one inflection per row;
+table puts verbecc first and each selected source next, with one inflection per row;
 additional columns identify the mood, tense, person, and whether the row
 matches. Missing forms are shown explicitly. A `-` from conjugare.ro denotes
 an unavailable form, not a conjugation. Romanian cedilla and comma-below

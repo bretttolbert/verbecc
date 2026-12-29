@@ -42,7 +42,7 @@
 <!ATTLIST Indicativ xmlns CDATA #FIXED "">
 <!ELEMENT Conjunctiv (prezent)>
 <!ATTLIST Conjunctiv xmlns CDATA #FIXED "">
-<!ELEMENT Infinitiv (afirmativ)>
+<!ELEMENT Infinitiv (afirmativ , lung?)>
 <!ATTLIST Infinitiv xmlns CDATA #FIXED "">
 <!ELEMENT Imperativ (imperativ , negativ)>
 <!ATTLIST Imperativ xmlns CDATA #FIXED "">
@@ -56,6 +56,8 @@
 <!ATTLIST imperfect xmlns CDATA #FIXED "">
 <!ELEMENT afirmativ (p)>
 <!ATTLIST afirmativ xmlns CDATA #FIXED "">
+<!ELEMENT lung (p)>
+<!ATTLIST lung xmlns CDATA #FIXED "">
 <!ELEMENT perfect-simplu (p)+>
 <!ATTLIST perfect-simplu xmlns CDATA #FIXED "">
 <!ELEMENT mai-mult-ca-perfect (p)+>
@@ -18798,71 +18800,74 @@
 <template name="fer:î">
 	<Indicativ>
 		<prezent>
-			<p><i>esc</i></p>
-			<p><i>ești</i></p>
-			<p><i>ește</i></p>
-			<p><i>im</i></p>
-			<p><i>iţi</i></p>
-			<p><i>esc</i></p>
+			<p><i>esc</i><i>ăsc</i></p>
+			<p><i>ești</i><i>ăști</i></p>
+			<p><i>ește</i><i>ăște</i></p>
+			<p><i>im</i><i>âm</i></p>
+			<p><i>iţi</i><i>âţi</i></p>
+			<p><i>esc</i><i>ăsc</i></p>
 		</prezent>
 		<imperfect>
-			<p><i>eam</i></p>
-			<p><i>eai</i></p>
-			<p><i>ea</i></p>
-			<p><i>eam</i></p>
-			<p><i>eaţi</i></p>
-			<p><i>eau</i></p>
+			<p><i>eam</i><i>am</i></p>
+			<p><i>eai</i><i>ai</i></p>
+			<p><i>ea</i><i>a</i></p>
+			<p><i>eam</i><i>am</i></p>
+			<p><i>eaţi</i><i>aţi</i></p>
+			<p><i>eau</i><i>au</i></p>
 		</imperfect>
 		<perfect-simplu>
-			<p><i>ii</i></p>
-			<p><i>iși</i></p>
-			<p><i>i</i></p>
-			<p><i>irăm</i></p>
-			<p><i>irăţi</i></p>
-			<p><i>iră</i></p>
+			<p><i>âi</i></p>
+			<p><i>âși</i></p>
+			<p><i>î</i></p>
+			<p><i>ârăm</i></p>
+			<p><i>ârăţi</i></p>
+			<p><i>âră</i></p>
 		</perfect-simplu>
 		<mai-mult-ca-perfect>
-			<p><i>isem</i></p>
-			<p><i>iseși</i></p>
-			<p><i>ise</i></p>
-			<p><i>iserăm</i></p>
-			<p><i>iserăţi</i></p>
-			<p><i>iseră</i></p>
+			<p><i>isem</i><i>âsem</i></p>
+			<p><i>iseși</i><i>âseși</i></p>
+			<p><i>ise</i><i>âse</i></p>
+			<p><i>iserăm</i><i>âserăm</i></p>
+			<p><i>iserăţi</i><i>âserăţi</i></p>
+			<p><i>iseră</i><i>âseră</i></p>
 		</mai-mult-ca-perfect>
 	</Indicativ>
 	<Conjunctiv>
 		<prezent>
-			<p><i>esc</i></p>
-			<p><i>ești</i></p>
-			<p><i>ească</i></p>
-			<p><i>im</i></p>
-			<p><i>iţi</i></p>
-			<p><i>ească</i></p>
+			<p><i>esc</i><i>ăsc</i></p>
+			<p><i>ești</i><i>ăști</i></p>
+			<p><i>ească</i><i>ască</i></p>
+			<p><i>im</i><i>âm</i></p>
+			<p><i>iţi</i><i>âţi</i></p>
+			<p><i>ească</i><i>ască</i></p>
 		</prezent>
 	</Conjunctiv>
 	<Infinitiv>
 		<afirmativ>
 			<p><i>î</i></p>
 		</afirmativ>
+		<lung>
+			<p><i>âre</i></p>
+		</lung>
 	</Infinitiv>
 	<Imperativ>
 		<imperativ>
-			<p><i>ește</i></p>
-			<p><i>iţi</i></p>
+			<p><i>ește</i><i>ăște</i></p>
+			<p><i>iţi</i><i>âţi</i></p>
 		</imperativ>
 		<negativ>
 			<p><i>î</i></p>
-			<p><i>iţi</i></p>
+			<p><i>iţi</i><i>âţi</i></p>
 		</negativ>
 	</Imperativ>
 	<Gerunziu>
 		<gerunziu>
-			<p><i>ind</i></p>
+			<p><i>ind</i><i>ând</i></p>
 		</gerunziu>
 	</Gerunziu>
 	<Participiu>
 		<participiu>
-			<p><i>it</i></p>
+			<p><i>it</i><i>ât</i></p>
 		</participiu>
 	</Participiu>
 </template>

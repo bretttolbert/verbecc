@@ -14,9 +14,9 @@ from verbecc.core.defs.types.conjugation.moods_conjugation_data import MoodsConj
 from verbecc.core.defs.types.lang_code import LangCodeISO639_1
 
 if __package__:
-    from .external_conjugator_extractors import conjugare_ro
+    from .external_conjugator_extractors import conjugare_ro, dexonline
 else:
-    from external_conjugator_extractors import conjugare_ro
+    from external_conjugator_extractors import conjugare_ro, dexonline
 
 Forms = conjugare_ro.Forms
 Slot = conjugare_ro.Slot
@@ -107,21 +107,27 @@ def compare(project: Forms, externals: dict[str, Forms], quiet: bool = False) ->
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("infinitive", help="Romanian infinitive without 'a'")
-    parser.add_argument("-q", "--quiet", action="store_true", help="show differences only where conjugare.ro has a form")
+    parser.add_argument(
+        "--source", action="append", choices=("conjugare.ro", "dexonline"),
+        help="external source to compare; repeat for both (default: conjugare.ro)",
+    )
+    parser.add_argument("-q", "--quiet", action="store_true", help="show differences only where an external source has a form")
     args = parser.parse_args(argv)
     infinitive = args.infinitive.strip()
     if not infinitive or len(infinitive.split()) != 1:
         parser.error("provide a single infinitive without 'a'")
 
+    sources = {"conjugare.ro": conjugare_ro, "dexonline": dexonline}
+    selected = dict.fromkeys(args.source or ["conjugare.ro"])
     try:
-        site = conjugare_ro.extract(infinitive)
+        externals = {name: sources[name].extract(infinitive) for name in selected}
         conjugation = CompleteConjugator(LangCodeISO639_1.ro).conjugate(infinitive)
         project = project_forms(conjugation.get_moods().get_data())
     except (URLError, TimeoutError, ValueError, etree.ParserError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
-    print(f"Comparing {infinitive}: {conjugare_ro.get_url(infinitive)}")
-    return compare(project, {"conjugare.ro": site}, quiet=args.quiet)
+    print(f"Comparing {infinitive}: {', '.join(sources[name].get_url(infinitive) for name in selected)}")
+    return compare(project, externals, quiet=args.quiet)
 
 
 if __name__ == "__main__":

@@ -224,6 +224,7 @@ class InflectorRo(Inflector):
         return [
             Tenses.ro.Participiu,
             Tenses.ro.Afirmativ,
+            Tenses.ro.Lung,
             Tenses.ro.Imperativ,
             Tenses.ro.Negativ,
             Tenses.ro.Gerunziu,
@@ -315,8 +316,8 @@ class InflectorRo(Inflector):
         if mood == Moods.ro.Condițional and tense in (Tenses.ro.Prezent, "perfect"):
             sub_aux_conj = ["aş", "ai", "ar", "ar", "am", "aţi", "ar", "ar"]
             for i, c in enumerate(aux_conj):
-                pronoun, _ = c.split(" ")
-                aux_conj[i] = f"{pronoun} {sub_aux_conj[i]}"
+                prefix, separator, _ = c.rpartition(" ")
+                aux_conj[i] = f"{prefix}{separator}{sub_aux_conj[i]}"
         return aux_conj
 
     def add_compound_aux_verb_suffix_if_applicable(

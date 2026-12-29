@@ -109,6 +109,115 @@ def test_diacritic_infinitives(
 
 
 @pytest.mark.parametrize(
+    "mood,tense,expected",
+    [
+        (Moods.ro.Indicativ, Tenses.ro.Prezent, [
+            ("eu dogoresc", "eu dogorăsc"), ("tu dogorești", "tu dogorăști"),
+            ("el dogorește", "el dogorăște"), ("ea dogorește", "ea dogorăște"),
+            ("noi dogorim", "noi dogorâm"), ("voi dogoriţi", "voi dogorâţi"),
+            ("ei dogoresc", "ei dogorăsc"), ("ele dogoresc", "ele dogorăsc"),
+        ]),
+        (Moods.ro.Indicativ, Tenses.ro.Imperfect, [
+            ("eu dogoream", "eu dogoram"), ("tu dogoreai", "tu dogorai"),
+            ("el dogorea", "el dogora"), ("ea dogorea", "ea dogora"),
+            ("noi dogoream", "noi dogoram"), ("voi dogoreaţi", "voi dogoraţi"),
+            ("ei dogoreau", "ei dogorau"), ("ele dogoreau", "ele dogorau"),
+        ]),
+        (Moods.ro.Indicativ, Tenses.ro.PerfectSimplu, [
+            ("eu dogorâi",), ("tu dogorâși",), ("el dogorî",), ("ea dogorî",),
+            ("noi dogorârăm",), ("voi dogorârăţi",), ("ei dogorâră",), ("ele dogorâră",),
+        ]),
+        (Moods.ro.Indicativ, Tenses.ro.MaiMultCaPerfect, [
+            ("eu dogorisem", "eu dogorâsem"), ("tu dogoriseși", "tu dogorâseși"),
+            ("el dogorise", "el dogorâse"), ("ea dogorise", "ea dogorâse"),
+            ("noi dogoriserăm", "noi dogorâserăm"), ("voi dogoriserăţi", "voi dogorâserăţi"),
+            ("ei dogoriseră", "ei dogorâseră"), ("ele dogoriseră", "ele dogorâseră"),
+        ]),
+        (Moods.ro.Conjunctiv, Tenses.ro.Prezent, [
+            ("eu să dogoresc", "eu să dogorăsc"), ("tu să dogorești", "tu să dogorăști"),
+            ("el să dogorească", "el să dogorască"), ("ea să dogorească", "ea să dogorască"),
+            ("noi să dogorim", "noi să dogorâm"), ("voi să dogoriţi", "voi să dogorâţi"),
+            ("ei să dogorească", "ei să dogorască"), ("ele să dogorească", "ele să dogorască"),
+        ]),
+        (Moods.ro.Imperativ, Tenses.ro.Imperativ, [
+            ("dogorește", "dogorăște"), ("dogoriţi", "dogorâţi"),
+        ]),
+        (Moods.ro.Imperativ, Tenses.ro.Negativ, [
+            ("nu dogorî",), ("nu dogoriţi", "nu dogorâţi"),
+        ]),
+        (Moods.ro.Gerunziu, Tenses.ro.Gerunziu, [("dogorind", "dogorând")]),
+        (Moods.ro.Infinitiv, Tenses.ro.Lung, [("dogorâre",)]),
+        (Moods.ro.Participiu, Tenses.ro.Participiu, [("dogorit", "dogorât")]),
+    ],
+)
+def test_dogori_template_variants(
+    ccg: CompleteConjugator, mood: Mood, tense: Tense, expected: list[tuple[str, ...]]
+):
+    assert [tuple(form) for form in ccg.conjugate_mood_tense("dogorî", mood, tense)] == expected
+
+
+@pytest.mark.parametrize(
+    "mood,tense,first_person",
+    [
+        (Moods.ro.Indicativ, Tenses.ro.PerfectCompus, "eu am"),
+        (Moods.ro.Indicativ, Tenses.ro.Viitor2, "eu voi fi"),
+        (Moods.ro.Indicativ, Tenses.ro.Viitor2Popular, "eu am să fi"),
+        (Moods.ro.Conjunctiv, Tenses.ro.Perfect, "eu să fi"),
+        (Moods.ro.Condițional, Tenses.ro.Perfect, "eu aş fi"),
+    ],
+)
+def test_dogori_participle_variants_in_compound_tenses(
+    ccg: CompleteConjugator, mood: Mood, tense: Tense, first_person: str
+):
+    forms = ccg.conjugate("dogorî")[mood][tense]
+    assert list(forms[0]) == [f"{first_person} dogorit", f"{first_person} dogorât"]
+    for form in forms:
+        assert len(form) == 2
+        assert form[0].endswith(" dogorit")
+        assert form[1] == form[0].removesuffix("dogorit") + "dogorât"
+
+
+def test_dogori_popular_future_variants(ccg: CompleteConjugator):
+    forms = ccg.conjugate("dogorî")[Moods.ro.Indicativ][Tenses.ro.Viitor1Popular]
+    assert list(forms[0]) == ["eu o să dogoresc", "eu o să dogorăsc"]
+    assert list(forms[3]) == ["ea o să dogorească", "ea o să dogorască"]
+
+
+@pytest.mark.parametrize(
+    "tense,expected",
+    [
+        (
+            Tenses.ro.Prezent,
+            [
+                "eu aş dogorî", "tu ai dogorî", "el ar dogorî", "ea ar dogorî",
+                "noi am dogorî", "voi aţi dogorî", "ei ar dogorî", "ele ar dogorî",
+            ],
+        ),
+        (
+            Tenses.ro.Perfect,
+            [
+                "eu aş fi dogorit", "tu ai fi dogorit", "el ar fi dogorit", "ea ar fi dogorit",
+                "noi am fi dogorit", "voi aţi fi dogorit", "ei ar fi dogorit", "ele ar fi dogorit",
+            ],
+        ),
+    ],
+)
+def test_conditional_compound_only_mood(
+    ccg: CompleteConjugator, tense: Tense, expected: list[str]
+):
+    complete = ccg.conjugate("dogorî")
+    mood = ccg.conjugate_mood("dogorî", Moods.ro.Condițional)
+    assert set(mood) == {Tenses.ro.Prezent, Tenses.ro.Perfect}
+    assert [form[0] for form in mood[tense]] == expected
+    assert [form[0] for form in complete[Moods.ro.Condițional][tense]] == expected
+    assert [form[0] for form in ccg.conjugate_mood(
+        "dogorî", Moods.ro.Condițional, conjugate_pronouns=False
+    )[tense]] == [form.split(" ", 1)[1] for form in expected]
+    assert Tenses.ro.Viitor1Popular in complete[Moods.ro.Indicativ]
+    assert Tenses.ro.Viitor2Popular in complete[Moods.ro.Indicativ]
+
+
+@pytest.mark.parametrize(
     "infinitive,mood,tense,index,expected",
     [
         ("râde", Moods.ro.Indicativ, Tenses.ro.Imperfect, 0, "eu râdeam"),
@@ -445,6 +554,8 @@ def test_defective_complete_conjugation_and_unrestricted_forms(ccg: CompleteConj
     assert result[Moods.ro.Indicativ][Tenses.ro.PerfectCompus].get_data() == []
     assert result[Moods.ro.Participiu][Tenses.ro.Participiu].get_data() == []
     assert result[Moods.ro.Gerunziu][Tenses.ro.Gerunziu].get_data()
+    assert result[Moods.ro.Condițional][Tenses.ro.Perfect].get_data() == []
+    assert result[Moods.ro.Condițional][Tenses.ro.Prezent][0][0] == "eu aş divide"
     rain = ccg.conjugate("ploua")
     assert rain[Moods.ro.Imperativ][Tenses.ro.Imperativ].get_data() == []
     assert len(rain[Moods.ro.Indicativ][Tenses.ro.PerfectCompus]) == 4
@@ -509,6 +620,14 @@ def test_complete_conjugation_ninge(ccg: CompleteConjugator):
         Moods.ro.Imperativ: {Tenses.ro.Imperativ: [], Tenses.ro.Negativ: []},
         Moods.ro.Gerunziu: {Tenses.ro.Gerunziu: [["ningând"]]},
         Moods.ro.Participiu: {Tenses.ro.Participiu: [["nins"]]},
+        Moods.ro.Condițional: {
+            Tenses.ro.Prezent: [
+                ["el ar ninge"], ["ea ar ninge"], ["ei ar ninge"], ["ele ar ninge"],
+            ],
+            Tenses.ro.Perfect: [
+                ["el ar fi nins"], ["ea ar fi nins"], ["ei ar fi nins"], ["ele ar fi nins"],
+            ],
+        },
     }
 
 

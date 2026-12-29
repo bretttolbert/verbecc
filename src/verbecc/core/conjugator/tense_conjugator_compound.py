@@ -221,27 +221,46 @@ class TenseConjugatorCompound(AbstractConjugator):
             # Doesn't use aux_conj, or rather sets aux_conj = p_conj
             # (see above)
 
-            if self._inflector.compound_has_no_primary_verb(
-                mood, tense
-            ) or self._inflector.compound_has_no_aux_verb(mood, tense):
-                for i, c in enumerate(aux_conj_scalar):
-                    aux_pc: Conjugation = aux_conj[i]
+            if self._inflector.compound_has_no_primary_verb(mood, tense):
+                for aux_pc in aux_conj:
+                    conjugations = [
+                        self._inflector.add_compound_aux_verb_suffix_if_applicable(
+                            self._inflector.insert_compound_aux_verb_prefix_if_applicable(
+                                value, mood, tense
+                            ),
+                            mood,
+                            tense,
+                        )
+                        for value in aux_pc
+                    ]
                     ret.append(
                         Conjugation(
                             aux_pc.get_person(),
                             aux_pc.get_number(),
                             aux_pc.get_gender(),
                             aux_pc.get_pronoun(),
-                            [c],
+                            conjugations,
+                        )
+                    )
+            elif self._inflector.compound_has_no_aux_verb(mood, tense):
+                for i, c in enumerate(aux_conj_scalar):
+                    aux_pc: Conjugation = aux_conj[i]
+                    prefix = c.rsplit(" ", 1)[0]
+                    ret.append(
+                        Conjugation(
+                            aux_pc.get_person(),
+                            aux_pc.get_number(),
+                            aux_pc.get_gender(),
+                            aux_pc.get_pronoun(),
+                            [f"{prefix} {participle}" for participle in p_conj[0]],
                         )
                     )
             else:
                 for i, hv in enumerate(aux_conj_scalar):
                     aux_pc: Conjugation = aux_conj[i]
-                    pc_value = grammar_defines.NO_VALUE
+                    pc_values = [grammar_defines.NO_VALUE]
                     if len(p_conj):
-                        pc = p_conj[0]
-                        pc_value = str(pc[0])
+                        pc_values = list(p_conj[0])
                     else:
                         self._logger.warning(
                             "(aux verb not inflected) primary (participle) conjugation is empty: co=%s p_mood=%s p_tense=%s",
@@ -256,7 +275,7 @@ class TenseConjugatorCompound(AbstractConjugator):
                             aux_pc.get_number(),
                             aux_pc.get_gender(),
                             aux_pc.get_pronoun(),
-                            [hv + " " + pc_value],
+                            [hv + " " + pc_value for pc_value in pc_values],
                         )
                     )
         else:
