@@ -50,6 +50,23 @@ The script does not check whether a source supports the selected language.
 For a reusable Romanian two-source correction workflow, select the
 [Romanian conjugation fixer](../../.github/agents/romanian-conjugation.agent.md)
 agent and provide an infinitive.
+The [Romanian conjugation agentic workflow](../../.github/workflows/romanian-conjugation.md)
+runs daily at 07:23 UTC, selecting one entry from the Romanian verb list based
+on the UTC date. It can also be started manually in Actions with an optional
+`infinitive` input; leave it blank to use that day's selection. Enter the verb
+without `a`, preserving its diacritics. Scheduled runs skip processing while
+a previous `[romanian]` pull request remains open; manual runs can still
+target a verb. Selection advances with the calendar, so skipped days are not
+retried automatically.
+
+The workflow compares both sources and opens a draft pull request only for
+consensus-backed fixes. Source failures and source disagreements are not
+evidence of an error. It needs the Actions secret `COPILOT_GITHUB_TOKEN` with
+account-level Copilot Requests read permission, and repository permission for
+Actions to create pull requests. The sites must be reachable from the agent.
+The workflow can incur Copilot charges; its pull requests do not trigger CI by
+default, so run checks before merging.
+
 The dexonline extractor selects the paradigm whose infinitive matches the input,
 including paradigms nested under another entry. It omits forms marked
 unrecommended or elided, and only reports forms provided by the site.
