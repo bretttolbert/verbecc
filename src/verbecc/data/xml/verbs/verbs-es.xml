@@ -100,7 +100,7 @@
 	<v>
 		<i>abalar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>shake; sway</en></xr></v>
 	<v>
 		<i>abalaustrar</i>
 		<t>cort:ar</t>
@@ -111,7 +111,7 @@
 	<v>
 		<i>abaldesar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>make a mess</en></xr></v>
 	<v>
 		<i>abaldonar</i>
 		<t>cort:ar</t>
@@ -161,7 +161,7 @@
 	<v>
 		<i>abaluartar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>fortify with bastions</en></xr></v>
 	<v>
 		<i>abanar</i>
 		<t>cort:ar</t>
@@ -396,7 +396,7 @@
 	<v>
 		<i>abatatar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>stun; daze</en></xr></v>
 	<v>
 		<i>abatir</i>
 		<t>viv:ir</t>
@@ -479,7 +479,7 @@
 	<v>
 		<i>abestiarse</i>
 		<t>abest:iarse</t>
-	</v>
+	<xr><en>become a beast</en></xr></v>
 	<v>
 		<i>abestionar</i>
 		<t>cort:ar</t>
@@ -903,7 +903,7 @@
 	<v>
 		<i>abribonarse</i>
 		<t>abrib:onarse</t>
-	</v>
+	<xr><en>open up</en></xr></v>
 	<v>
 		<i>abrigar</i>
 		<t>pag:ar</t>
@@ -1168,7 +1168,7 @@
 	<v>
 		<i>acabildar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>appoint</en></xr></v>
 	<v>
 		<i>acacharse</i>
 		<t>ac:acharse</t>
@@ -1211,7 +1211,7 @@
 	<v>
 		<i>acairelar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>make a fuss</en></xr></v>
 	<v>
 		<i>acalabrotar</i>
 		<t>cort:ar</t>
@@ -3177,7 +3177,7 @@
 	<v>
 		<i>afacer</i>
 		<t>satisf:acer</t>
-	</v>
+	<xr><en>face</en></xr></v>
 	<v>
 		<i>afamar</i>
 		<t>cort:ar</t>
@@ -3531,7 +3531,7 @@
 	<v>
 		<i>agamitar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>shake</en></xr></v>
 	<v>
 		<i>agamuzar</i>
 		<t>ca:zar</t>
@@ -3549,7 +3549,7 @@
 	<v>
 		<i>agarbarse</i>
 		<t>ag:arbarse</t>
-	</v>
+	<xr><en>get drunk</en></xr></v>
 	<v>
 		<i>agarrar</i>
 		<t>cort:ar</t>
@@ -3741,11 +3741,11 @@
 	<v>
 		<i>agramar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>gather</en></xr></v>
 	<v>
 		<i>agramilar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>gather</en></xr></v>
 	<v>
 		<i>agrandar</i>
 		<t>cort:ar</t>

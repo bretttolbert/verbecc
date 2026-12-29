@@ -75,7 +75,14 @@ each translation, including during a dry run. It removes the infinitive marker
 `to` at the start of generated translations and after semicolons; existing
 translations are not changed.
 The default model is `gpt-4o-mini`; select another with `--model` or
-`LLM_MODEL`. Use `--max-attempts`, `--retry-delay`, and `--max-retry-delay`
+`LLM_MODEL`. The script sends `temperature=0.2` for known supporting GPT-4.1,
+GPT-4o (excluding search), legacy GPT, and `gpt-5-chat-latest` models. Known
+GPT-5.1, GPT-5.2, GPT-5.4, GPT-5.6, GPT-6, and GPT-6.1 models receive it only
+with `--reasoning-effort none`, which also sends `reasoning_effort=none` to the
+Chat Completions API. With no reasoning option, the API default is retained;
+unknown model names omit temperature. Specify `--reasoning-effort` only when
+the chosen model supports that effort.
+Use `--max-attempts`, `--retry-delay`, and `--max-retry-delay`
 to configure exponential retries for transient errors. The minimum `--sleep`
 interval applies between requests, including retries. Numeric `Retry-After`
 headers may extend the retry delay beyond its cap.
@@ -83,6 +90,7 @@ headers may extend the retry delay beyond its cap.
 Existing translations and unrelated XML formatting are preserved. Each
 successful translation is saved immediately, without a backup, so a stopped
 run can be resumed. Errors are logged and the affected verb or unreadable file
-is skipped; remaining verbs and languages continue. The exit status is 1 if
-anything was skipped due to an error. Model-generated translations should be
-reviewed before committing.
+is skipped; remaining verbs and languages continue. HTTP 400 errors include
+the API's reason message when available. The exit status is 1 if anything was
+skipped due to an error. Model-generated translations should be reviewed before
+committing.

@@ -218,6 +218,131 @@ def test_retry_backoff_and_request_payload(monkeypatch: pytest.MonkeyPatch) -> N
 
 
 @pytest.mark.parametrize(
+    "model",
+    [
+        "gpt-4.1", "gpt-4.1-mini", "gpt-4.1-nano", "gpt-4o", "gpt-4o-mini",
+        "gpt-4-turbo", "gpt-4", "gpt-3.5-turbo", "gpt-5-chat-latest",
+    ],
+)
+@pytest.mark.parametrize("reasoning_effort", [None, "none", "high"])
+def test_unconditional_temperature_models(model: str, reasoning_effort: str | None) -> None:
+    assert script.supports_temperature(model, reasoning_effort)
+
+
+@pytest.mark.parametrize(
+    "model",
+    [
+        "gpt-6.1-terra", "gpt-6-sol", "gpt-6-luna", "gpt-5.6-sol", "gpt-5.6-terra",
+        "gpt-5.6-luna", "gpt-5.4", "gpt-5.4-mini", "gpt-5.4-nano", "gpt-5.1", "gpt-5.2",
+    ],
+)
+@pytest.mark.parametrize(
+    ("reasoning_effort", "expected"), [(None, False), ("none", True), ("medium", False)]
+)
+def test_reasoning_temperature_models(model: str, reasoning_effort: str | None, expected: bool) -> None:
+    assert script.supports_temperature(model, reasoning_effort) is expected
+
+
+@pytest.mark.parametrize("model", ["gpt-4o-search-preview", "gpt-5", "gpt-4o-mini-2024-07-18", "unknown"])
+def test_unknown_temperature_models(model: str) -> None:
+    assert not script.supports_temperature(model, None)
+    assert not script.supports_temperature(model, "none")
+
+
+@pytest.mark.parametrize(
+    ("model", "reasoning_effort", "expected_temperature"),
+    [
+        ("gpt-4o-mini", None, 0.2),
+        ("gpt-5.4", None, None),
+        ("gpt-5.4", "none", 0.2),
+        ("gpt-5.4", "high", None),
+        ("gpt-5", "none", None),
+    ],
+)
+def test_temperature_and_reasoning_request_payload(
+    monkeypatch: pytest.MonkeyPatch,
+    model: str,
+    reasoning_effort: str | None,
+    expected_temperature: float | None,
+) -> None:
+    def open_url(request: Request, timeout: int) -> io.BytesIO:
+        assert isinstance(request.data, bytes)
+        payload = json.loads(request.data)
+        assert payload["model"] == model
+        if expected_temperature is None:
+            assert "temperature" not in payload
+        else:
+            assert payload["temperature"] == expected_temperature
+        if reasoning_effort is None:
+            assert "reasoning_effort" not in payload
+        else:
+            assert payload["reasoning_effort"] == reasoning_effort
+        return io.BytesIO(b'{"choices":[{"message":{"content":"{\\"translation\\":\\"go\\"}"}}]}')
+
+    monkeypatch.setattr(script, "urlopen", open_url)
+    translator = script.Translator("test-key", model, 0, 1, 0, 0, reasoning_effort)
+    assert translator.translate("français", "aller") == "go"
+
+
+def test_cli_passes_reasoning_effort(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    path = tmp_path / "verbs-fr.xml"
+    path.write_text("<verbs-fr><v><i>aller</i></v></verbs-fr>")
+
+    def open_url(request: Request, timeout: int) -> io.BytesIO:
+        assert isinstance(request.data, bytes)
+        payload = json.loads(request.data)
+        assert payload["reasoning_effort"] == "none"
+        assert payload["temperature"] == 0.2
+        return io.BytesIO(b'{"choices":[{"message":{"content":"{\\"translation\\":\\"go\\"}"}}]}')
+
+    monkeypatch.setattr(script, "VERBS_DIR", tmp_path)
+    monkeypatch.setattr(script, "urlopen", open_url)
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    monkeypatch.setattr(
+        sys, "argv",
+        ["translate", "--lang", "fr", "--model", "gpt-5.4", "--reasoning-effort", "none", "--dry-run"],
+    )
+    assert script.main() == 0
+    assert "<xr>" not in path.read_text()
+
+
+@pytest.mark.parametrize(
+    ("body", "reason"),
+    [
+        (b'{"error":{"message":"Unsupported parameter: temperature"}}', "Unsupported parameter: temperature"),
+        (b"Invalid request body", "Invalid request body"),
+        (b"", "Bad Request"),
+    ],
+)
+def test_logs_bad_request_reason_and_continues(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    caplog: pytest.LogCaptureFixture,
+    body: bytes,
+    reason: str,
+) -> None:
+    path = tmp_path / "verbs-fr.xml"
+    path.write_text("<verbs-fr><v><i>aller</i></v><v><i>voler</i></v></verbs-fr>")
+    calls = 0
+
+    def open_url(request: Request, timeout: int) -> io.BytesIO:
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            raise HTTPError(request.full_url, 400, "Bad Request", Message(), io.BytesIO(body))
+        return io.BytesIO(b'{"choices":[{"message":{"content":"{\\"translation\\":\\"fly\\"}"}}]}')
+
+    monkeypatch.setattr(script, "urlopen", open_url)
+    monkeypatch.setattr(script.logger, "propagate", True)
+    caplog.set_level(logging.INFO, logger=script.logger.name)
+    translator = script.Translator("test-key", "test-model", 0, 3, 0, 0)
+    assert script.process_file(path, "fr", translator, None, False) == script.ProcessResult(2, 1)
+    assert reason in caplog.text
+    assert calls == 2
+    assert [verb.infinitive for verb in script.find_pending(path.read_bytes(), "fr")] == ["aller"]
+
+
+@pytest.mark.parametrize(
     ("model_translation", "expected"),
     [
         ("to fly; to hover", "fly; hover"),

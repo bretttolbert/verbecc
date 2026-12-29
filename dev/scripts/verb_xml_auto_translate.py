@@ -30,6 +30,40 @@ logger = logging.getLogger(__name__)
 VERBS_DIR = Path(__file__).resolve().parents[2] / "src/verbecc/data/xml/verbs"
 API_URL = "https://api.openai.com/v1/chat/completions"
 LANGUAGES = {str(code): name for code, name in SUPPORTED_LANGUAGES.items()}
+TEMPERATURE_MODELS = frozenset(
+    {
+        "gpt-4.1",
+        "gpt-4.1-mini",
+        "gpt-4.1-nano",
+        "gpt-4o",
+        "gpt-4o-mini",
+        "gpt-4-turbo",
+        "gpt-4",
+        "gpt-3.5-turbo",
+        "gpt-5-chat-latest",
+    }
+)
+TEMPERATURE_WITHOUT_REASONING_MODELS = frozenset(
+    {
+        "gpt-6.1-terra",
+        "gpt-6-sol",
+        "gpt-6-luna",
+        "gpt-5.6-sol",
+        "gpt-5.6-terra",
+        "gpt-5.6-luna",
+        "gpt-5.4",
+        "gpt-5.4-mini",
+        "gpt-5.4-nano",
+        "gpt-5.1",
+        "gpt-5.2",
+    }
+)
+
+
+def supports_temperature(model: str, reasoning_effort: str | None) -> bool:
+    return model in TEMPERATURE_MODELS or (
+        model in TEMPERATURE_WITHOUT_REASONING_MODELS and reasoning_effort == "none"
+    )
 
 
 def is_object(value: object) -> TypeGuard[dict[object, object]]:
@@ -150,6 +184,7 @@ class Translator:
         max_attempts: int,
         retry_delay: float,
         max_retry_delay: float,
+        reasoning_effort: str | None = None,
     ) -> None:
         self.api_key = api_key
         self.model = model
@@ -157,13 +192,23 @@ class Translator:
         self.max_attempts = max_attempts
         self.retry_delay = retry_delay
         self.max_retry_delay = max_retry_delay
+        self.reasoning_effort = reasoning_effort
         self.last_request: float | None = None
 
     def translate(self, language: str, infinitive: str) -> str:
         payload = json.dumps(
             {
                 "model": self.model,
-                "temperature": 0.2,
+                **(
+                    {"temperature": 0.2}
+                    if supports_temperature(self.model, self.reasoning_effort)
+                    else {}
+                ),
+                **(
+                    {"reasoning_effort": self.reasoning_effort}
+                    if self.reasoning_effort is not None
+                    else {}
+                ),
                 "response_format": {"type": "json_object"},
                 "messages": [
                     {
@@ -218,7 +263,9 @@ class Translator:
                     raise ValueError("Invalid OpenAI response: missing choices")
                 choice: object = choices[0]
                 if not is_object(choice):
-                    raise ValueError("Invalid OpenAI response: expected a choice object")
+                    raise ValueError(
+                        "Invalid OpenAI response: expected a choice object"
+                    )
                 message: object = choice.get("message")
                 if not is_object(message):
                     raise ValueError("Invalid OpenAI response: missing message")
@@ -232,13 +279,38 @@ class Translator:
                 if not isinstance(translation, str) or not translation.strip():
                     raise ValueError(f"No translation returned for {infinitive}")
                 translation = re.sub(
-                    r"(^|;)(\s*)to(?:\s+|$)", r"\1\2", translation.strip(), flags=re.IGNORECASE
+                    r"(^|;)(\s*)to(?:\s+|$)",
+                    r"\1\2",
+                    translation.strip(),
+                    flags=re.IGNORECASE,
                 ).strip()
                 if not translation:
                     raise ValueError(f"No translation returned for {infinitive}")
                 expat.ParserCreate().Parse(f"<en>{escape(translation)}</en>", True)
                 return translation
             except (HTTPError, URLError, TimeoutError) as error:
+                if isinstance(error, HTTPError) and error.code == 400:
+                    try:
+                        body = error.read().decode("utf-8", errors="replace").strip()
+                    except OSError as read_error:
+                        logger.warning(
+                            "Could not read HTTP 400 response: %s", read_error
+                        )
+                    else:
+                        if body:
+                            try:
+                                details: object = json.loads(body)
+                            except json.JSONDecodeError:
+                                details = None
+                            if is_object(details):
+                                api_error: object = details.get("error")
+                                if is_object(api_error):
+                                    message = api_error.get("message")
+                                    if isinstance(message, str) and message.strip():
+                                        body = message.strip()
+                            logger.error(
+                                "HTTP 400 response for %s: %s", infinitive, body
+                            )
                 retryable = (
                     not isinstance(error, HTTPError)
                     or error.code in (408, 409, 429)
@@ -326,7 +398,14 @@ def process_file(
                 data = updated
                 offset += len(replacement) - (end - start)
                 logger.info("Saved translation for %s to %s", verb.infinitive, path)
-        except (OSError, ValueError, KeyError, IndexError, TypeError, expat.ExpatError) as error:
+        except (
+            OSError,
+            ValueError,
+            KeyError,
+            IndexError,
+            TypeError,
+            expat.ExpatError,
+        ) as error:
             failed += 1
             logger.error("[%s] Skipping %s: %s", language, verb.infinitive, error)
     logger.info(
@@ -364,8 +443,13 @@ def main() -> int:
     )
     parser.add_argument(
         "--model",
-        default=os.environ.get("LLM_MODEL", "gpt-4o-mini"),
+        default=os.environ.get("LLM_MODEL", "gpt-6-luna"),
         help="OpenAI model.",
+    )
+    parser.add_argument(
+        "--reasoning-effort",
+        choices=("none", "minimal", "low", "medium", "high", "xhigh"),
+        help="Reasoning effort for models that support it (default: API default).",
     )
     parser.add_argument(
         "--max-attempts",
@@ -420,6 +504,7 @@ def main() -> int:
         args.max_attempts,
         args.retry_delay,
         args.max_retry_delay,
+        args.reasoning_effort,
     )
     remaining = args.count
     failed_verbs = 0
@@ -436,7 +521,14 @@ def main() -> int:
                     remaining,
                     args.dry_run,
                 )
-            except (OSError, ValueError, KeyError, IndexError, TypeError, expat.ExpatError) as error:
+            except (
+                OSError,
+                ValueError,
+                KeyError,
+                IndexError,
+                TypeError,
+                expat.ExpatError,
+            ) as error:
                 failed_files += 1
                 logger.error("[%s] Skipping file: %s", language, error)
                 continue
@@ -458,7 +550,11 @@ def main() -> int:
         " (dry run; no files changed)" if args.dry_run else "",
     )
     if failed_verbs or failed_files:
-        logger.error("Skipped %d verb(s) and %d file(s) due to errors", failed_verbs, failed_files)
+        logger.error(
+            "Skipped %d verb(s) and %d file(s) due to errors",
+            failed_verbs,
+            failed_files,
+        )
         return 1
     return 0
 
