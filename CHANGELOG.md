@@ -23,6 +23,12 @@
     - Defective-verb coverage is incomplete, and existing templates may still
       contain `-` or malformed forms. See [Defective Verbs](./README.md#defective-verbs)
       for language-specific limitations and unsupported inputs.
+  - Auto-translation
+    - Added `verb_xml_auto_translate.py` to fill missing English translations using OpenAI.
+    - Added language selection, dry runs, request pacing, retries, error logging, and model-aware settings. Existing translations and XML formatting are preserved.
+    - Ran translation across supported languages, adding entries in `<xr><en>` blocks.
+    - Formatted verb XML files
+    - Disabled cspell in main body of all XML files
   - Development and documentation
     - Added a Romanian conjugation comparison script with quiet output and
       handling of unavailable forms; moved the XML modifier into `dev/scripts`

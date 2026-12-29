@@ -9,7 +9,6 @@ from verbecc.core.defs.types.data.person_ending import PersonEnding
 from verbecc.core.defs.types.data.tense_template import TenseTemplate
 from verbecc.core.defs.types.data.verb import Verb
 from verbecc.core.defs.types.data.verbs import Verbs
-from verbecc.core.defs.types.exceptions import ConjugatorError
 from verbecc.core.defs.types.gender import Gender
 from verbecc.core.defs.types.lang_code import LangCodeISO639_1
 from verbecc.core.defs.types.mood import Mood, Moods
@@ -20,6 +19,7 @@ from verbecc.core.defs.types.tense import Tense, Tenses
 from verbecc.core.defs.types.pronoun import Pronoun
 from verbecc.core.parsers.conjugations_parser import ConjugationsParser
 from verbecc.core.parsers.verbs_parser import VerbsParser
+from verbecc.core.utils.template_utils import get_verb_stem
 
 
 class Inflector(ABC):
@@ -52,7 +52,9 @@ class Inflector(ABC):
         return [t.name for t in self._conjugations]
 
     def find_verb_by_infinitive(self, infinitive: str) -> Verb:
-        return self._verbs.find_verb_by_infinitive(infinitive)
+        return self._verbs.find_verb_by_infinitive(
+            infinitive, self.get_verb_stem_from_template_name
+        )
 
     def find_template(self, name: str) -> ConjugationTemplate:
         return self._conjugations.find_template(name)
@@ -65,16 +67,9 @@ class Inflector(ABC):
     ) -> str:
         """Get the verb stem given an infinitive and a colon-delimited template name.
         E.g. infinitive='parler' template_name='aim:er' -> 'parl'
-        Note: Catalan overrides this base class implementation to allow looser matching
-        (only requires the last n-1 chars of template ending to match infinitive ending)
+        Catalan allows looser matching of template endings.
         """
-        _, template_ending = template_name.split(":")
-        if not infinitive.endswith(template_ending):
-            raise ConjugatorError(
-                "Template {} ending doesn't "
-                "match infinitive {}".format(template_name, infinitive)
-            )
-        return infinitive[: len(infinitive) - len(template_ending)]
+        return get_verb_stem(infinitive, template_name, self.get_lang())
 
     def verb_can_be_reflexive(self, infinitive: str) -> bool:
         return not self.private_is_impersonal_verb(infinitive)

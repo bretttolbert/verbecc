@@ -1,5 +1,5 @@
 from bisect import bisect_left
-from typing import Iterator
+from typing import Callable, Iterator
 
 from verbecc.core.utils.logging_utils import LoggingUtils
 from verbecc.core.defs.types.data.verb import Verb
@@ -41,7 +41,11 @@ class Verbs:
     def __iter__(self) -> Iterator[Verb]:
         return iter(self._verbs)
 
-    def find_verb_by_infinitive(self, infinitive: str) -> Verb:
+    def find_verb_by_infinitive(
+        self,
+        infinitive: str,
+        stem_for_template: Callable[[str, str], str] | None = None,
+    ) -> Verb:
         """First try to find with accents, e.g. if infinitive is 'Abañar',
         search for 'abañar' and not 'abanar'.
         If not found then try searching with accents stripped.
@@ -61,7 +65,9 @@ class Verbs:
         ):
             return self._verbs_no_accents[i]
         if config.ENABLE_ML_PREDICTION and self.template_predictor is not None:
-            template, pred_score = self.template_predictor.predict(query)
+            template, pred_score = self.template_predictor.predict(
+                query, infinitive.lower(), stem_for_template
+            )
             ret = Verb(infinitive.lower(), template, translation_en="")
             ret.predicted = True
             ret.pred_score = pred_score

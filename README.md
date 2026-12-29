@@ -87,6 +87,11 @@ Get complete verb conjugation from infinitive
 * **Trusted**
     * Cited in [academic publications](#academic-publications-referencing-verbecc)
 
+For unknown verbs, prediction selects the highest-scoring template compatible
+with the language's inflection rules. If no template is compatible, it raises
+`VerbNotFoundError`. The reported prediction score is the model's original
+score for the selected template; compatibility does not guarantee correctness.
+
 ## Installation
 
 Verbecc development and CI have transitioned to
