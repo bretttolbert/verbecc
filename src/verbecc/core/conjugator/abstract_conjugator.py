@@ -40,7 +40,7 @@ class AbstractConjugator(ABC):
         is_reflexive, infinitive = self._inflector.split_reflexive(infinitive)
         if is_reflexive and not self._inflector.verb_can_be_reflexive(infinitive):
             raise VerbNotFoundError("Verb cannot be reflexive")
-        verb = self.find_verb_by_infinitive(infinitive)
+        verb = self._inflector.find_verb_for_conjugation(infinitive, is_reflexive)
         template = self.find_template(verb.template)
         verb_stem = self._inflector.get_verb_stem_from_template_name(
             verb.infinitive, template.name

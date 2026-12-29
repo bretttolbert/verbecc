@@ -3,6 +3,7 @@
 import argparse
 import sys
 from collections import defaultdict
+from collections.abc import Collection, Mapping
 from itertools import zip_longest
 from typing import cast
 from urllib.error import URLError
@@ -22,8 +23,8 @@ Forms = conjugare_ro.Forms
 Slot = conjugare_ro.Slot
 
 
-def project_forms(moods: MoodsConjugationData) -> Forms:
-    result: Forms = defaultdict(set)
+def project_forms(moods: MoodsConjugationData) -> dict[Slot, list[str]]:
+    result: dict[Slot, list[str]] = defaultdict(list)
     for mood, tenses in moods.items():
         for tense, entries in tenses.items():
             for entry in entries:
@@ -36,16 +37,22 @@ def project_forms(moods: MoodsConjugationData) -> Forms:
                     number = entry.get("n")
                     if number is not None:
                         person = {"s": "tu", "p": "voi"}.get(str(number), str(number))
+                slot = (str(mood), str(tense), person)
                 for form in forms:
-                    result[(str(mood), str(tense), person)].add(form)
+                    if form not in result[slot]:
+                        result[slot].append(form)
     return dict(result)
 
 
-def align_forms(columns: list[set[str]]) -> list[tuple[str | None, ...]]:
+def align_forms(columns: list[Collection[str]]) -> list[tuple[str | None, ...]]:
+    ordered_columns = [
+        sorted(forms) if isinstance(forms, (set, frozenset)) else list(forms)
+        for forms in columns
+    ]
     grouped: list[dict[str, list[str]]] = []
-    for forms in columns:
+    for forms in ordered_columns:
         groups: dict[str, list[str]] = defaultdict(list)
-        for form in sorted(forms):
+        for form in forms:
             groups[conjugare_ro.normalize(form)].append(form)
         grouped.append(groups)
 
@@ -58,40 +65,54 @@ def align_forms(columns: list[set[str]]) -> list[tuple[str | None, ...]]:
         for i in range(max(len(values) for values in matching)):
             rows.append([values[min(i, len(values) - 1)] if values else None for values in matching])
 
-    remaining = [sorted(form for values in groups.values() for form in values) for groups in grouped]
+    remaining = [[form for values in groups.values() for form in values] for groups in grouped]
     for column, forms in enumerate(remaining):
         for row in rows:
             if row[column] is None and forms:
                 row[column] = forms.pop(0)
-    return [*(tuple(row) for row in rows), *zip_longest(*remaining)]
+    aligned: list[tuple[str | None, ...]] = [
+        *(tuple(row) for row in rows), *zip_longest(*remaining)
+    ]
+    project_order = {form: index for index, form in enumerate(ordered_columns[0])}
+
+    def order(row: tuple[str | None, ...]) -> int:
+        form = row[0]
+        return project_order.get(form, len(project_order)) if form is not None else len(project_order)
+
+    return sorted(aligned, key=order)
 
 
-def compare(project: Forms, externals: dict[str, Forms], quiet: bool = False) -> int:
+def compare(project: Mapping[Slot, Collection[str]], externals: dict[str, Forms], quiet: bool = False) -> int:
     if not externals:
         raise ValueError("At least one external source is required")
     slots: set[Slot] = set(project)
     for forms in externals.values():
         slots.update(forms)
-    headers = ["verbecc", *externals, "mood / tense / person", "result"]
+    headers = ["verbecc", *externals, "mood / tense / person [variant no.]", "result"]
     table: list[list[str]] = []
     differences = 0
     for slot in sorted(slots):
-        columns = [project.get(slot, set()), *(forms.get(slot, set()) for forms in externals.values())]
+        columns: list[Collection[str]] = [
+            project.get(slot, ()), *(forms.get(slot, set()) for forms in externals.values())
+        ]
         normalized = [{conjugare_ro.normalize(value) for value in values} for values in columns]
         match = all(values == normalized[0] for values in normalized[1:])
         if not match:
             differences += 1
         if quiet and (match or not any(columns[1:])):
             continue
-        for row in align_forms(columns):
+        for variant, row in enumerate(align_forms(columns)):
             row_match = all(value is not None for value in row) and len(
                 {conjugare_ro.normalize(value) for value in row if value is not None}
             ) == 1
             if quiet and row_match:
                 continue
+            slot_label = " / ".join(part for part in slot if part)
+            if variant:
+                slot_label += f" [{variant}]"
             table.append([
                 *(value if value is not None else "(missing)" for value in row),
-                " / ".join(part for part in slot if part),
+                slot_label,
                 "MATCH" if row_match else "DIFFERENT",
             ])
 

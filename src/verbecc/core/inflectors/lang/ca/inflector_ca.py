@@ -12,6 +12,8 @@ from verbecc.core.defs.types.lang_specific_options import (
 from verbecc.core.inflectors import inflector
 from verbecc.core.conjugator.conjugation_object import ConjugationObjects
 from verbecc.core.defs.types.pronoun import Pronoun, Pronouns
+from verbecc.core.defs.types.data.verb import Verb
+from verbecc.core.utils.string_utils import starts_with_vowel
 
 
 def _third_person_tenses() -> dict[Mood, dict[Tense, list[tuple[str, str]]]]:
@@ -57,6 +59,23 @@ class InflectorCa(inflector.Inflector):
 
     def get_lang(self) -> LangCodeISO639_1:
         return LangCodeISO639_1.ca
+
+    def split_reflexive(self, infinitive: str) -> Tuple[bool, str]:
+        # Preserve the template of an explicitly listed reflexive entry.
+        if infinitive.endswith("-se") and infinitive in self._verbs.infinitives:
+            return True, infinitive[:-3]
+        return False, infinitive
+
+    def find_verb_for_conjugation(self, infinitive: str, is_reflexive: bool) -> Verb:
+        if is_reflexive:
+            return self.find_verb_by_infinitive(infinitive + "-se")
+        return self.find_verb_by_infinitive(infinitive)
+
+    def get_verb_stem_from_template_name(
+        self, infinitive: str, template_name: str
+    ) -> str:
+        _, infinitive = self.split_reflexive(infinitive)
+        return super().get_verb_stem_from_template_name(infinitive, template_name)
 
     def get_defective_tenses(
         self, infinitive: str, mood: Mood, is_reflexive: bool = False
@@ -125,15 +144,69 @@ class InflectorCa(inflector.Inflector):
 
     def make_pronoun_reflexive(self, pronoun: Pronoun) -> str:
         if pronoun == Pronouns.ca.jo:
-            return pronoun + " me"
+            return pronoun + " em"
         elif pronoun == Pronouns.ca.tu:
-            return pronoun + " te"
+            return pronoun + " et"
         elif pronoun == Pronouns.ca.vosaltres:
-            return pronoun + " os"
+            return pronoun + " us"
         elif pronoun == Pronouns.ca.nosaltres:
-            return pronoun + " nos"
+            return pronoun + " ens"
         else:
-            return pronoun + " se"
+            return pronoun + " es"
+
+    def combine_pronoun_and_conj(
+        self,
+        pronoun: str,
+        conj: str,
+        mood: Optional[Mood] = None,
+        tense: Optional[Tense] = None,
+        reflexive: bool = False,
+        aspirate_h: bool = False,
+    ) -> str:
+        if reflexive and starts_with_vowel(conj, h_is_vowel=True):
+            for full, elided in ((" em", " m'"), (" et", " t'"), (" es", " s'")):
+                if pronoun.endswith(full):
+                    return pronoun[: -len(full)] + elided + conj
+        return super().combine_pronoun_and_conj(
+            pronoun, conj, mood, tense, reflexive, aspirate_h
+        )
+
+    def add_reflexive_pronoun_or_pronoun_suffix_if_applicable(
+        self,
+        s: str,
+        is_reflexive: bool,
+        mood: Mood,
+        tense: Tense,
+        person: Person,
+        number: Number,
+        gender: Gender,
+        pronoun: Optional[Pronoun],
+    ) -> str:
+        if not is_reflexive:
+            return s
+        if mood == Moods.ca.Imperatiu:
+            if person == Person.Second and number == Number.Singular:
+                return s + "-te"
+            if person == Person.First and number == Number.Plural:
+                return s + "-nos"
+            if person == Person.Second and number == Number.Plural:
+                return s + "-vos"
+            if number == Number.Singular and s.endswith(("a", "e", "i", "o", "u")):
+                return s + "'s"
+            return s + "-se"
+        if pronoun is None:
+            return s
+        reflexive_pronoun = self.make_pronoun_reflexive(pronoun)
+        return self.combine_pronoun_and_conj(
+            reflexive_pronoun, s, mood, tense, reflexive=True
+        )[len(pronoun) + 1 :]
+
+    def add_nonpersonal_reflexive_if_applicable(
+        self, s: str, is_reflexive: bool, mood: Mood, tense: Tense
+    ) -> str:
+        if is_reflexive and mood in (Moods.ca.Infinitiu, Moods.ca.Gerundi):
+            return s + "-se"
+        return s
 
     def get_tenses_conjugated_without_pronouns(self) -> list[Tense]:
         return [

@@ -114,7 +114,8 @@ pythonpath = [
   "."
 ]
 testpaths = [
-    "tests"
+    "tests",
+    "dev/tests",
 ]
 norecursedirs = [
     ".git",
@@ -125,7 +126,6 @@ norecursedirs = [
     "docs",
     "__pycache__",
     "verbecc/data",
-    "data",
     "doc"
 ]
 addopts = [

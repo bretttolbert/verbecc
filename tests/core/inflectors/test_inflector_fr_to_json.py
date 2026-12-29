@@ -1,14 +1,8 @@
 import pytest
 import json
-import sys
-from pathlib import Path
 from typing import Any
 
-try:
-    from tests.common import assert_json_str_equal
-except ModuleNotFoundError:
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from common import assert_json_str_equal
+from tests.common import assert_json_str_equal
 
 from verbecc.core.conjugator.complete_conjugator import CompleteConjugator
 from verbecc.core.conjugator.mood_conjugator import MoodConjugator

@@ -1,4 +1,5 @@
 from io import BytesIO
+from typing import NoReturn
 from urllib.error import URLError
 
 import pytest
@@ -59,7 +60,10 @@ def test_missing_or_changed_paradigm_is_reported():
 
 
 def test_comparison_can_use_dexonline(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]):
-    monkeypatch.setattr(dexonline, "urlopen", lambda *args, **kwargs: BytesIO(PAGE))
+    def fake_urlopen(*_args: object, **_kwargs: object) -> BytesIO:
+        return BytesIO(PAGE)
+
+    monkeypatch.setattr(dexonline, "urlopen", fake_urlopen)
     assert comparison.main(["--source", "dexonline", "dogorî"]) == 1
     output = capsys.readouterr().out
     assert "https://dexonline.ro/definitie/dogor%C3%AE" in output
@@ -68,8 +72,14 @@ def test_comparison_can_use_dexonline(monkeypatch: pytest.MonkeyPatch, capsys: p
 
 
 def test_comparison_can_use_both_sources(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]):
-    monkeypatch.setattr(dexonline, "extract", lambda word: dexonline.parse_site(PAGE, word))
-    monkeypatch.setattr(conjugare_ro, "extract", lambda word: {("infinitiv", "afirmativ", ""): {word}})
+    def fake_dexonline(word: str) -> comparison.Forms:
+        return dexonline.parse_site(PAGE, word)
+
+    def fake_conjugare_ro(word: str) -> comparison.Forms:
+        return {("infinitiv", "afirmativ", ""): {word}}
+
+    monkeypatch.setattr(dexonline, "extract", fake_dexonline)
+    monkeypatch.setattr(conjugare_ro, "extract", fake_conjugare_ro)
     assert comparison.main(["--source", "conjugare.ro", "--source", "dexonline", "dogorî"]) == 1
     output = capsys.readouterr().out
     assert "conjugare.ro" in output
@@ -77,7 +87,7 @@ def test_comparison_can_use_both_sources(monkeypatch: pytest.MonkeyPatch, capsys
 
 
 def test_dexonline_lookup_error_is_reported(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]):
-    def fail(*args: object, **kwargs: object) -> None:
+    def fail(*_args: object, **_kwargs: object) -> NoReturn:
         raise URLError("unavailable")
 
     monkeypatch.setattr(dexonline, "urlopen", fail)

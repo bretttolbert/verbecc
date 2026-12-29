@@ -51,8 +51,11 @@ The summary and exit status still count all differences, including omitted slots
 Provide the infinitive without `a`. The script requires network access. Its
 table puts verbecc first and each selected source next, with one inflection per row;
 additional columns identify the mood, tense, person, and whether the row
-matches. Missing forms are shown explicitly. A `-` from conjugare.ro denotes
-an unavailable form, not a conjugation. Romanian cedilla and comma-below
+matches. The default verbecc form is shown first without a number; additional
+rows for that inflection are marked `[1]`, `[2]`, and so on. Numbers remain
+unchanged when `--quiet` hides a row. If verbecc has no form, external forms
+are displayed in sorted order. Missing forms are shown explicitly. A `-` from
+conjugare.ro denotes an unavailable form, not a conjugation. Romanian cedilla and comma-below
 spellings are treated as equivalent. Exit status is 0 if all slots match, 1 if
 any differ, and 2 for lookup or parsing errors.
 
@@ -80,7 +83,7 @@ PY
 The Spanish and Portuguese helpers default to `dry_run=True`; use
 `dry_run=False` to apply the removals. **Even a dry run writes the output
 file**, so choose a separate output path. Development examples for these
-helpers are in [`tests/scripts/test_xml_modifier.py`](../../tests/scripts/test_xml_modifier.py).
+helpers are in [`dev/tests/scripts/xml/test_xml_modifier.py`](../tests/scripts/xml/test_xml_modifier.py).
 
 ## Translate verb XML
 

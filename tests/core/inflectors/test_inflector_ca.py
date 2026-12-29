@@ -8,6 +8,7 @@ from verbecc.core.conjugator.complete_conjugator import CompleteConjugator
 from verbecc.core.conjugator.mood_conjugator import MoodConjugator
 from verbecc.core.conjugator.tense_conjugator import TenseConjugator
 from verbecc.core.defs.types.conjugation import Conjugation, TenseConjugation
+from verbecc.core.defs.types.exceptions import ConjugatorError
 from verbecc.core.defs.types.gender import Gender
 from verbecc.core.defs.types.lang_code import LangCodeISO639_1 as Lang
 from verbecc.core.defs.types.mood import Moods
@@ -56,6 +57,82 @@ def test_find_verb_by_infinitive(ccg: CompleteConjugator):
     v = ccg.find_verb_by_infinitive("abandonar")
     assert v.infinitive == "abandonar"
     assert v.template == "cant:ar"
+
+
+def test_adir_se_uses_its_own_template_and_reflexive_forms(
+    ccg: CompleteConjugator,
+):
+    complete = ccg.conjugate("adir-se")
+    info = complete.get_verb_info()
+    assert (info.infinitive, info.template, info.stem, info.translation_en) == (
+        "adir-se",
+        "d:ir",
+        "ad",
+        "be angry",
+    )
+    expected_present = [
+        "jo m'adic",
+        "tu t'adius",
+        "ell s'adiu",
+        "ella s'adiu",
+        "nosaltres ens adiem",
+        "vosaltres us adieu",
+        "ells s'adiuen",
+        "elles s'adiuen",
+    ]
+    for forms in (
+        complete[Moods.ca.Indicatiu][Tenses.ca.Present],
+        ccg.conjugate_mood("adir-se", Moods.ca.Indicatiu)[Tenses.ca.Present],
+        ccg.conjugate_mood_tense("adir-se", Moods.ca.Indicatiu, Tenses.ca.Present),
+    ):
+        assert [c[0] for c in forms] == expected_present
+
+    assert complete[Moods.ca.Subjuntiu][Tenses.ca.Present][5][0] == "vosaltres us adigueu"
+    assert [c[0] for c in complete[Moods.ca.Infinitiu][Tenses.ca.InfinitiuPresent]] == [
+        "adir-se"
+    ]
+    assert [c[0] for c in complete[Moods.ca.Gerundi][Tenses.ca.Gerundi]] == [
+        "adient-se"
+    ]
+    assert [c[0] for c in complete[Moods.ca.Participi][Tenses.ca.Participi]] == [
+        "adit",
+        "adita",
+        "adits",
+        "adites",
+    ]
+    assert [c[0] for c in complete[Moods.ca.Imperatiu][Tenses.ca.ImperatiuPresent]] == [
+        "adigues-te",
+        "adigui's",
+        "adigui's",
+        "adiguem-nos",
+        "adigueu-vos",
+        "adiguin-se",
+        "adiguin-se",
+    ]
+    assert [
+        c[0]
+        for c in ccg.conjugate_mood_tense(
+            "adir-se", Moods.ca.Indicatiu, Tenses.ca.Present, conjugate_pronouns=False
+        )
+    ] == [
+        "m'adic",
+        "t'adius",
+        "s'adiu",
+        "s'adiu",
+        "ens adiem",
+        "us adieu",
+        "s'adiuen",
+        "s'adiuen",
+    ]
+
+    plain = ccg.conjugate("adir")
+    assert plain.get_verb_info().template == "serv:ir"
+    assert plain[Moods.ca.Indicatiu][Tenses.ca.Present][0][0] == "jo adeixo"
+
+
+def test_adir_se_still_validates_template_endings(ccg: CompleteConjugator):
+    with pytest.raises(ConjugatorError):
+        ccg._get_inflector().get_verb_stem_from_template_name("adir-se", "cant:ant")
 
 
 @pytest.mark.parametrize("verb", ["caldre", "ploure"])
@@ -3055,21 +3132,21 @@ def test_inflector_ca_conjugate_simple_mood_tense(tcg: TenseConjugator):
     "person,number,gender,is_reflexive,expected_result",
     [
         (Person.First, Number.Singular, Gender.m, False, Pronouns.ca.jo),
-        (Person.First, Number.Singular, Gender.m, True, "jo me"),
+        (Person.First, Number.Singular, Gender.m, True, "jo em"),
         (Person.Second, Number.Singular, Gender.m, False, Pronouns.ca.tu),
-        (Person.Second, Number.Singular, Gender.m, True, "tu te"),
+        (Person.Second, Number.Singular, Gender.m, True, "tu et"),
         (Person.Third, Number.Singular, Gender.m, False, Pronouns.ca.ell),
-        (Person.Third, Number.Singular, Gender.m, True, "ell se"),
+        (Person.Third, Number.Singular, Gender.m, True, "ell es"),
         (Person.Third, Number.Singular, Gender.f, False, Pronouns.ca.ella),
-        (Person.Third, Number.Singular, Gender.f, True, "ella se"),
+        (Person.Third, Number.Singular, Gender.f, True, "ella es"),
         (Person.First, Number.Plural, Gender.m, False, Pronouns.ca.nosaltres),
-        (Person.First, Number.Plural, Gender.m, True, "nosaltres nos"),
+        (Person.First, Number.Plural, Gender.m, True, "nosaltres ens"),
         (Person.Second, Number.Plural, Gender.m, False, Pronouns.ca.vosaltres),
-        (Person.Second, Number.Plural, Gender.m, True, "vosaltres os"),
+        (Person.Second, Number.Plural, Gender.m, True, "vosaltres us"),
         (Person.Third, Number.Plural, Gender.m, False, Pronouns.ca.ells),
-        (Person.Third, Number.Plural, Gender.m, True, "ells se"),
+        (Person.Third, Number.Plural, Gender.m, True, "ells es"),
         (Person.Third, Number.Plural, Gender.f, False, Pronouns.ca.elles),
-        (Person.Third, Number.Plural, Gender.f, True, "elles se"),
+        (Person.Third, Number.Plural, Gender.f, True, "elles es"),
     ],
 )
 def test_inflector_ca_get_pronouns(

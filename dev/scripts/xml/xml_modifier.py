@@ -3,7 +3,7 @@ This script has been used to modify the mlconjug conjugation XML files
 
 For development only; excluded from the verbecc package and source distribution.
 
-It is called by the test stubs in tests/scripts/test_xml_modifier.py (if unmarked as @skip)
+It is called by the test stubs in dev/tests/scripts/xml/test_xml_modifier.py (if unmarked as @skip)
 
 It could be repurposed by anyone who needs to perform batch
 modifications on XML files that are too large to edit by manually.

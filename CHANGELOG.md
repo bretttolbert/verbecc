@@ -23,7 +23,8 @@
     - Corrected Portuguese regular `-ar` first-person plural preterite endings.
     - Corrected Italian compound-tense auxiliary selection and past participles
       for several verbs.
-    - Corrected Catalan `caldre` template endings.
+    - Corrected Catalan `caldre` template endings and fixed `adir-se`
+      conjugation, preserving its distinct template and reflexive forms.
     - Defective-verb coverage is incomplete, and existing templates may still
       contain `-` or malformed forms. See [Defective Verbs](./README.md#defective-verbs)
       for language-specific limitations and unsupported inputs.

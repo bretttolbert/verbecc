@@ -56,6 +56,9 @@ class Inflector(ABC):
             infinitive, self.get_verb_stem_from_template_name
         )
 
+    def find_verb_for_conjugation(self, infinitive: str, is_reflexive: bool) -> Verb:
+        return self.find_verb_by_infinitive(infinitive)
+
     def find_template(self, name: str) -> ConjugationTemplate:
         return self._conjugations.find_template(name)
 
@@ -259,6 +262,11 @@ class Inflector(ABC):
         return verb_stem + ending
 
     def add_adverb_if_applicable(self, s: str, mood: Mood, tense: Tense) -> str:
+        return s
+
+    def add_nonpersonal_reflexive_if_applicable(
+        self, s: str, is_reflexive: bool, mood: Mood, tense: Tense
+    ) -> str:
         return s
 
     def add_reflexive_pronoun_or_pronoun_suffix_if_applicable(

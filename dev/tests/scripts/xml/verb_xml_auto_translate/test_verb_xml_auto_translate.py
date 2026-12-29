@@ -31,8 +31,10 @@ class FakeTranslator(script.Translator):
         ["-m", "dev.scripts.xml.verb_xml_auto_translate.verb_xml_auto_translate"],
     ],
 )
-def test_cli_runs_as_script_and_module(command: list[str]) -> None:
-    root = Path(__file__).resolve().parents[2]
+def test_cli_runs_as_script_and_module(
+    command: list[str], pytestconfig: pytest.Config
+) -> None:
+    root = pytestconfig.rootpath
     result = subprocess.run(
         [sys.executable, *command, "--count", "0"],
         cwd=root,
@@ -43,8 +45,10 @@ def test_cli_runs_as_script_and_module(command: list[str]) -> None:
     assert "Verb translation finished" in result.stderr
 
 
-def test_verb_data_directory_is_resolved_from_new_script_location() -> None:
-    root = Path(__file__).resolve().parents[2]
+def test_verb_data_directory_is_resolved_from_new_script_location(
+    pytestconfig: pytest.Config,
+) -> None:
+    root = pytestconfig.rootpath
     assert script.VERBS_DIR == root / "src/verbecc/data/xml/verbs"
     assert (script.VERBS_DIR / "verbs-fr.xml").is_file()
 

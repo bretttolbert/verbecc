@@ -150,16 +150,65 @@ def test_comparison_table_shows_each_alternative_and_matches_by_normalized_form(
     capsys: pytest.CaptureFixture[str],
 ):
     slot = ("indicativ", "prezent", "voi")
-    project: comparison.Forms = {slot: {"voi dogoriţi", "voi altă formă"}}
+    project: dict[comparison.Slot, list[str]] = {slot: ["voi dogoriţi", "voi altă formă"]}
     site: comparison.Forms = {slot: {"voi dogoriți", "voi diferit"}}
     assert comparison.compare(project, {"conjugare.ro": site}) == 1
     lines = capsys.readouterr().out.splitlines()
-    assert [cell.strip() for cell in lines[0].split("|")][:2] == ["verbecc", "conjugare.ro"]
+    assert [cell.strip() for cell in lines[0].split("|")] == [
+        "verbecc", "conjugare.ro", "mood / tense / person [variant no.]", "result",
+    ]
     rows = [[cell.strip() for cell in line.split("|")] for line in lines[2:] if "|" in line]
     assert rows == [
         ["voi dogoriţi", "voi dogoriți", "indicativ / prezent / voi", "MATCH"],
-        ["voi altă formă", "voi diferit", "indicativ / prezent / voi", "DIFFERENT"],
+        ["voi altă formă", "voi diferit", "indicativ / prezent / voi [1]", "DIFFERENT"],
     ]
+
+
+def test_comparison_numbers_variants_in_project_order_even_when_a_variant_matches(
+    capsys: pytest.CaptureFixture[str],
+):
+    slot = ("condițional", "perfect", "ea")
+    project: dict[comparison.Slot, list[str]] = {slot: ["ea ar fi dogorit", "ea ar fi dogorât", "ea ar fi alternativ"]}
+    site: comparison.Forms = {slot: {"ea ar fi dogorât"}}
+    assert comparison.compare(project, {"conjugare.ro": site}) == 1
+    lines = capsys.readouterr().out.splitlines()
+    rows = [[cell.strip() for cell in line.split("|")] for line in lines[2:] if "|" in line]
+    assert rows == [
+        ["ea ar fi dogorit", "(missing)", "condițional / perfect / ea", "DIFFERENT"],
+        ["ea ar fi dogorât", "ea ar fi dogorât", "condițional / perfect / ea [1]", "MATCH"],
+        ["ea ar fi alternativ", "(missing)", "condițional / perfect / ea [2]", "DIFFERENT"],
+    ]
+
+
+def test_quiet_comparison_preserves_hidden_default_variant_number(capsys: pytest.CaptureFixture[str]):
+    slot = ("indicativ", "prezent", "eu")
+    project: dict[comparison.Slot, list[str]] = {slot: ["eu dogoresc", "eu dogorăsc"]}
+    site: comparison.Forms = {slot: {"eu dogoresc"}}
+    assert comparison.compare(project, {"conjugare.ro": site}, quiet=True) == 1
+    lines = capsys.readouterr().out.splitlines()
+    rows = [[cell.strip() for cell in line.split("|")] for line in lines[2:] if "|" in line]
+    assert rows == [["eu dogorăsc", "(missing)", "indicativ / prezent / eu [1]", "DIFFERENT"]]
+
+
+def test_variant_numbering_restarts_per_slot_with_missing_project_forms(capsys: pytest.CaptureFixture[str]):
+    site: comparison.Forms = {
+        ("indicativ", "prezent", "eu"): {"eu alternativ", "eu implicit"},
+        ("indicativ", "prezent", "tu"): {"tu formă"},
+    }
+    assert comparison.compare({}, {"conjugare.ro": site}) == 1
+    lines = capsys.readouterr().out.splitlines()
+    rows = [[cell.strip() for cell in line.split("|")] for line in lines[2:] if "|" in line]
+    assert rows == [
+        ["(missing)", "eu alternativ", "indicativ / prezent / eu", "DIFFERENT"],
+        ["(missing)", "eu implicit", "indicativ / prezent / eu [1]", "DIFFERENT"],
+        ["(missing)", "tu formă", "indicativ / prezent / tu", "DIFFERENT"],
+    ]
+
+
+def test_project_forms_preserves_default_and_variant_order():
+    conjugation = comparison.CompleteConjugator(comparison.LangCodeISO639_1.ro).conjugate("dogorî")
+    forms = comparison.project_forms(conjugation.get_moods().get_data())
+    assert forms[("condițional", "perfect", "ea")] == ["ea ar fi dogorit", "ea ar fi dogorât"]
 
 
 def test_comparison_supports_multiple_external_columns(capsys: pytest.CaptureFixture[str]):
@@ -188,8 +237,8 @@ def test_comparison_preserves_equivalent_spelling_alternatives(capsys: pytest.Ca
 def test_project_forms_assigns_imperatives_by_number():
     conjugation = comparison.CompleteConjugator(comparison.LangCodeISO639_1.ro).conjugate("dogori")
     forms = comparison.project_forms(conjugation.get_moods().get_data())
-    assert forms[("imperativ", "imperativ", "tu")] == {"dogorește"}
-    assert forms[("imperativ", "negativ", "voi")] == {"nu dogoriţi"}
+    assert forms[("imperativ", "imperativ", "tu")] == ["dogorește"]
+    assert forms[("imperativ", "negativ", "voi")] == ["nu dogoriţi"]
 
 
 def test_invalid_site_response_and_network_error(
