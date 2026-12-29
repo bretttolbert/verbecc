@@ -83,7 +83,7 @@ def test_romanian_verb_translations() -> None:
     verbs = VerbsParser(Lang.ro).parse()
     assert verbs.find_verb_by_infinitive("merge").translation_en == "go; walk"
     assert verbs.find_verb_by_infinitive("culca").translation_en == "put to bed; lie down"
-    assert verbs.find_verb_by_infinitive("abatoriza").translation_en == ""
+    assert verbs.find_verb_by_infinitive("abatoriza").translation_en == "slaughter"
     assert all(
         not verb.translation_en.startswith("to ") and "; to " not in verb.translation_en
         for verb in verbs
