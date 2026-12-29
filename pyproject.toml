@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "verbecc"
-version = "2.1.0"
+version = "2.1.1"
 requires-python = ">=3.10"
 authors = [{ name = "Brett Tolbert", email = "bretttolbert@gmail.com" }]
 maintainers = [{ name = "Brett Tolbert", email = "bretttolbert@gmail.com" }]
@@ -114,7 +114,8 @@ pythonpath = [
   "."
 ]
 testpaths = [
-    "tests"
+    "tests",
+    "dev/tests",
 ]
 norecursedirs = [
     ".git",
@@ -125,7 +126,6 @@ norecursedirs = [
     "docs",
     "__pycache__",
     "verbecc/data",
-    "data",
     "doc"
 ]
 addopts = [

@@ -9,7 +9,6 @@ from verbecc.core.defs.types.data.person_ending import PersonEnding
 from verbecc.core.defs.types.data.tense_template import TenseTemplate
 from verbecc.core.defs.types.data.verb import Verb
 from verbecc.core.defs.types.data.verbs import Verbs
-from verbecc.core.defs.types.exceptions import ConjugatorError
 from verbecc.core.defs.types.gender import Gender
 from verbecc.core.defs.types.lang_code import LangCodeISO639_1
 from verbecc.core.defs.types.mood import Mood, Moods
@@ -20,6 +19,7 @@ from verbecc.core.defs.types.tense import Tense, Tenses
 from verbecc.core.defs.types.pronoun import Pronoun
 from verbecc.core.parsers.conjugations_parser import ConjugationsParser
 from verbecc.core.parsers.verbs_parser import VerbsParser
+from verbecc.core.utils.template_utils import get_verb_stem
 
 
 class Inflector(ABC):
@@ -52,7 +52,12 @@ class Inflector(ABC):
         return [t.name for t in self._conjugations]
 
     def find_verb_by_infinitive(self, infinitive: str) -> Verb:
-        return self._verbs.find_verb_by_infinitive(infinitive)
+        return self._verbs.find_verb_by_infinitive(
+            infinitive, self.get_verb_stem_from_template_name
+        )
+
+    def find_verb_for_conjugation(self, infinitive: str, is_reflexive: bool) -> Verb:
+        return self.find_verb_by_infinitive(infinitive)
 
     def find_template(self, name: str) -> ConjugationTemplate:
         return self._conjugations.find_template(name)
@@ -65,16 +70,9 @@ class Inflector(ABC):
     ) -> str:
         """Get the verb stem given an infinitive and a colon-delimited template name.
         E.g. infinitive='parler' template_name='aim:er' -> 'parl'
-        Note: Catalan overrides this base class implementation to allow looser matching
-        (only requires the last n-1 chars of template ending to match infinitive ending)
+        Catalan allows looser matching of template endings.
         """
-        _, template_ending = template_name.split(":")
-        if not infinitive.endswith(template_ending):
-            raise ConjugatorError(
-                "Template {} ending doesn't "
-                "match infinitive {}".format(template_name, infinitive)
-            )
-        return infinitive[: len(infinitive) - len(template_ending)]
+        return get_verb_stem(infinitive, template_name, self.get_lang())
 
     def verb_can_be_reflexive(self, infinitive: str) -> bool:
         return not self.private_is_impersonal_verb(infinitive)
@@ -105,7 +103,9 @@ class Inflector(ABC):
     def add_reflexive_pronoun(self, s: str) -> str:
         return s
 
-    def add_subjunctive_relative_pronoun(self, s: str, tense: Tense | str | None) -> str:
+    def add_subjunctive_relative_pronoun(
+        self, s: str, tense: Tense | str | None
+    ) -> str:
         return s
 
     def auxiliary_verb_uses_alternate_conjugation(self, tense: Tense) -> bool:
@@ -113,6 +113,12 @@ class Inflector(ABC):
 
     def get_tenses_conjugated_without_pronouns(self) -> list[Tense]:
         return []
+
+    def get_defective_tenses(
+        self, infinitive: str, mood: Mood, is_reflexive: bool = False
+    ) -> dict[Tense, list[tuple[str, str]]]:
+        """Return restricted tenses and their allowed person/number pairs."""
+        return {}
 
     def get_auxiliary_verb(
         self, co: ConjugationObjects, mood: Mood, tense: Tense
@@ -214,6 +220,7 @@ class Inflector(ABC):
         mood: Optional[Mood] = None,
         tense: Optional[Tense] = None,
         reflexive: bool = False,
+        aspirate_h: bool = False,
     ) -> str:
         return pronoun + " " + conj
 
@@ -224,7 +231,7 @@ class Inflector(ABC):
 
         Now for Catalan/enhanced templates we need to support stem-modifying verbs.
 
-        E.g. for infintive "pertànyer" in the indicative mood simple-past tense,
+        E.g. for infinitive "pertànyer" in the indicative mood simple-past tense,
         two new stem-modifying template feature will be used:
 
         First the template's modify-stem="strip-accents" attribute is used to
@@ -255,6 +262,11 @@ class Inflector(ABC):
         return verb_stem + ending
 
     def add_adverb_if_applicable(self, s: str, mood: Mood, tense: Tense) -> str:
+        return s
+
+    def add_nonpersonal_reflexive_if_applicable(
+        self, s: str, is_reflexive: bool, mood: Mood, tense: Tense
+    ) -> str:
         return s
 
     def add_reflexive_pronoun_or_pronoun_suffix_if_applicable(

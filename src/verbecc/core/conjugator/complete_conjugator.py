@@ -50,7 +50,13 @@ class CompleteConjugator(AbstractConjugator):
         """
         co = self._get_conj_objs(infinitive)
         moods = MoodsConjugation()
-        for mood, _ in co.template.mood_templates.items():
+        mood_keys = list(co.template.mood_templates)
+        mood_keys.extend(
+            mood
+            for mood in self._inflector.get_compound_conjugations_aux_verb_map()
+            if mood not in co.template.mood_templates
+        )
+        for mood in mood_keys:
             moods[mood] = self._mood_conjugator._conjugate_mood( # type: ignore
                 co,
                 mood,

@@ -14,6 +14,111 @@ from verbecc.core.inflectors.inflector import Inflector
 from verbecc.core.utils import string_utils
 from verbecc.core.defs.types.pronoun import Pronoun, Pronouns
 
+
+def _no_compound_tenses() -> dict[Mood, dict[Tense, list[tuple[str, str]]]]:
+    return {
+        Moods.it.Indicativo: {
+            Tenses.it.PassatoProssimo: [],
+            Tenses.it.TrapassatoProssimo: [],
+            Tenses.it.TrapassatoRemoto: [],
+            Tenses.it.FuturoAnteriore: [],
+        },
+        Moods.it.Congiuntivo: {Tenses.it.Passato: [], Tenses.it.Trapassato: []},
+        Moods.it.Condizionale: {Tenses.it.Passato: []},
+    }
+
+
+def _no_past_participle() -> dict[Mood, dict[Tense, list[tuple[str, str]]]]:
+    rules = _no_compound_tenses()
+    rules[Moods.it.Participio] = {Tenses.it.ParticipioPassato: []}
+    return rules
+
+
+def _third_person_tenses(
+    include_plural: bool,
+) -> dict[Mood, dict[Tense, list[tuple[str, str]]]]:
+    persons = [("3", "s"), ("3", "p")] if include_plural else [("3", "s")]
+    return {
+        Moods.it.Indicativo: {
+            tense: persons.copy()
+            for tense in (
+                Tenses.it.Presente,
+                Tenses.it.Imperfetto,
+                Tenses.it.PassatoRemoto,
+                Tenses.it.Futuro,
+                Tenses.it.PassatoProssimo,
+                Tenses.it.TrapassatoProssimo,
+                Tenses.it.TrapassatoRemoto,
+                Tenses.it.FuturoAnteriore,
+            )
+        },
+        Moods.it.Congiuntivo: {
+            tense: persons.copy()
+            for tense in (
+                Tenses.it.Presente,
+                Tenses.it.Imperfetto,
+                Tenses.it.Passato,
+                Tenses.it.Trapassato,
+            )
+        },
+        Moods.it.Condizionale: {
+            tense: persons.copy() for tense in (Tenses.it.Presente, Tenses.it.Passato)
+        },
+        Moods.it.Imperativo: {
+            Tenses.it.Affermativo: [],
+            Tenses.it.negativo: [],
+            Tenses.it.Negativo: [],
+        },
+    }
+
+
+# Treccani and WordReference record some rare forms and paradigms differently.
+DEFECTIVE_VERBS: dict[str, dict[Mood, dict[Tense, list[tuple[str, str]]]]] = {
+    verb: _no_past_participle()
+    for verb in (
+        "competere",
+        "concernere",
+        "divergere",
+        "fervere",
+        "fulgere",
+        "incombere",
+        "ostare",
+        "tangere",
+        "urgere",
+        "vertere",
+        "vigere",
+    )
+}
+for verb in ("concernere", "ostare", "tangere", "urgere"):
+    DEFECTIVE_VERBS[verb][Moods.it.Indicativo][Tenses.it.PassatoRemoto] = []
+
+DEFECTIVE_VERBS["calere"] = _third_person_tenses(include_plural=False)
+DEFECTIVE_VERBS["aggradare"] = _third_person_tenses(include_plural=True)
+DEFECTIVE_VERBS["solere"] = _no_compound_tenses()
+DEFECTIVE_VERBS["solere"][Moods.it.Indicativo][Tenses.it.Futuro] = []
+DEFECTIVE_VERBS["solere"][Moods.it.Condizionale][Tenses.it.Presente] = []
+DEFECTIVE_VERBS["solere"][Moods.it.Imperativo] = {
+    Tenses.it.Affermativo: [],
+    Tenses.it.negativo: [],
+    Tenses.it.Negativo: [],
+}
+DEFECTIVE_VERBS["consumere"] = {
+    Moods.it.Indicativo: {
+        Tenses.it.Presente: [],
+        Tenses.it.Imperfetto: [],
+        Tenses.it.Futuro: [],
+        Tenses.it.PassatoRemoto: [("1", "s"), ("3", "s"), ("3", "p")],
+    },
+    Moods.it.Congiuntivo: {Tenses.it.Presente: [], Tenses.it.Imperfetto: []},
+    Moods.it.Condizionale: {Tenses.it.Presente: []},
+    Moods.it.Imperativo: {
+        Tenses.it.Affermativo: [],
+        Tenses.it.negativo: [],
+        Tenses.it.Negativo: [],
+    },
+    Moods.it.Participio: {Tenses.it.ParticipioPresente: []},
+}
+
 VERBS_CONJUGATED_WITH_ESSERE = [
     "essere",
     "andare",
@@ -33,6 +138,8 @@ VERBS_CONJUGATED_WITH_ESSERE = [
     "apparire",
     "bastare",
     "bisognare",
+    "aggradare",
+    "calere",
     "comparire",
     "esistere",
     "occorrere",
@@ -55,6 +162,14 @@ class InflectorIt(Inflector):
 
     def get_lang(self) -> LangCodeISO639_1:
         return LangCodeISO639_1.it
+
+    def get_defective_tenses(
+        self, infinitive: str, mood: Mood, is_reflexive: bool = False
+    ) -> dict[Tense, list[tuple[str, str]]]:
+        rules = DEFECTIVE_VERBS.get(infinitive, {})
+        if is_reflexive:
+            rules = DEFECTIVE_VERBS.get(infinitive[:-1] + "si", rules)
+        return rules.get(mood, {})
 
     def is_auxiliary_verb_inflected(self, auxiliary_verb: str) -> bool:
         return auxiliary_verb == "essere"

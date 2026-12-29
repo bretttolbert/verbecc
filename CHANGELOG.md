@@ -1,5 +1,77 @@
 # verbecc Changelog
 
+- 2.1.1 [Unreleased]
+  - Conjugation
+    - Added defective-verb rules for French, Romanian, Spanish, Portuguese,
+      Italian, and Catalan. Unused tenses are returned as empty lists; partially
+      used tenses retain only allowed person/number combinations.
+    - Added French verbs and corrected verb-template assignments in several
+      languages to support the new rules.
+    - Corrected French aspirated-*h* handling so pronouns do not elide before
+      verbs marked with an aspirated *h*. Fixed compound conjugations for
+      impersonal verbs and verbs such as `clore`, `frire`, and `choir`.
+    - Corrected Romanian second-person singular present endings for `rade`,
+      `comanda`, and `pasa`; added distinct templates for diacritic variants
+      including `râde`, `păsa`, `dogorî`, and `horî`. Fixed singular imperative
+      forms for `merge`, `trece`, and `tăcea`.
+    - Fixed compound auxiliary person/number filtering, including Romanian
+      verbs with incomplete present-tense templates.
+    - Include Romanian conditional present and perfect in complete and
+      mood-level conjugations, including for defective verbs.
+    - Added standard and alternate `dogorî` forms, including its long infinitive
+      and compound tenses, and corrected its simple perfect endings.
+    - Corrected Portuguese regular `-ar` first-person plural preterite endings.
+    - Corrected Italian compound-tense auxiliary selection and past participles
+      for several verbs.
+    - Corrected Catalan `caldre` template endings and fixed `adir-se`
+      conjugation, preserving its distinct template and reflexive forms.
+    - Defective-verb coverage is incomplete, and existing templates may still
+      contain `-` or malformed forms. See [Defective Verbs](./README.md#defective-verbs)
+      for language-specific limitations and unsupported inputs.
+  - Machine-learning prediction
+    - Select the highest-scoring template compatible with the language's
+      inflection rules, including Catalan's looser matching. Raise
+      `VerbNotFoundError` if none matches; the reported score remains the
+      selected template's original model score.
+    - Make new training runs reproducible with fixed random seeds and log
+      estimator iteration limits without suppressing convergence warnings.
+      Results may still vary across environments.
+    - Store template mappings and training metadata with cached models.
+      Legacy or mismatched caches are retrained, which may take some time.
+    - Preserve accents in unknown-verb prediction to match the training data;
+      known verbs remain searchable with or without accents.
+    - Train production models on all available verbs and add a
+      [held-out evaluation script](./dev/scripts/README.md#evaluate-verb-models)
+      covering all six languages, rare templates, and incompatible predictions.
+      Singleton templates remain in training and are not evaluated as held-out
+      examples.
+  - Auto-translation
+    - Added `verb_xml_auto_translate.py` to fill missing English translations using OpenAI.
+    - Added language selection, dry runs, request pacing, retries, error logging, and model-aware settings. Existing translations and XML formatting are preserved.
+    - Ran translation across supported languages, adding entries in `<xr><en>` blocks.
+    - Formatted verb XML files
+    - Disabled cspell in main body of all XML files
+  - Development and documentation
+    - Added a Romanian conjugation comparison script with quiet output and
+      handling of unavailable forms; organized XML tools under `dev/scripts/xml`
+      and excluded development scripts from the source distribution.
+    - Separated conjugare.ro extraction from comparison and display individual
+      inflections in a table with verbecc first and the external source second.
+    - Added a dexonline paradigm extractor as an optional comparison source.
+    - Require a language for external comparisons and add Softcatalà and
+      Catalan Wiktionary extractors.
+    - Added a quick start, French JSON example, and reorganized language examples
+      and defective-verb documentation in the README.
+    - Added regression tests for the conjugation fixes and complete current
+      outputs for French `neiger` and Romanian `ninge`; improved type annotations
+      and corrected iterator return types.
+    - Added `.envrc` for the project virtual environment.
+  - Internal API changes
+    - Renamed `DataSet.dict_conjug` to `DataSet.conjugation_templates_dict` and
+      `Vectorizor` to `Vectorizer`. Code importing these internal names must
+      update its references.
+<!-- cspell:ignore Vectorizor conjug -->
+
 - 2.1.0 [7 November 2026]
   - In a nutshell
     - This PR (2.1.0) modernizes the project layout and drops Python 3.9 support. The biggest user-facing changes are a move to a standard src/ layout and a package rename/restructure (verbecc.src → verbecc.core). Development and CI now use uv with locked dependencies. Several __init__.py files were simplified, which may break some import paths, but `from verbecc import CompleteConjugator` remains supported. Fixed missing wheel data and added installed-wheel smoke tests.
@@ -74,6 +146,8 @@
     - Updated dependencies to explicitly pull optional `yaml` deps for `dataclass-wizard`
       - I.e. `"dataclass-wizard[yaml]>=0.39.1",`
 
+<!-- cSpell:ignore contraf vrea dezmi -->
+
 - 2.0.3 [26 August 2026]
   - PR #51 [Peter Abolins]
     - Fixes [#49](https://github.com/bretttolbert/verbecc/issues/49) [ro] Four damaged templates in conjugations-ro.xml produce non-words: contraf:ace, a:vea, :vrea, dezmi:nţi
@@ -85,7 +159,7 @@
   - PR #47:
     - Fixed Bug [#46](https://github.com/bretttolbert/verbecc/issues/46): [it] Missing alphabet for Italian
     - Fixed `IMPERATIVE_PERSONS_RO` vs. `IMPERATIVE_PERSONS_IT` mixup--one of several bugs reported by Peter Abolins
-    - Fixed misc. other issues in [gramar_defines.py](./verbecc/src/defs/constants/grammar_defines.py)
+    - Fixed misc. other issues in [grammar_defines.py](./verbecc/src/defs/constants/grammar_defines.py)
     - Changed `List` constants to `tuple`s to make them explicitly immutable
   - PR #44 [dependabot] Updated lxml from 6.0.2 to 6.1.0
 
@@ -268,7 +342,7 @@
   - Modernization: added type hints
   - Modernization: switched from setup.py to pyproject.toml
   - Updated dependencies (scikit-learn, etc.)
-  - Now targetting Python 3.11
+  - Now targeting Python 3.11
 
 - 1.8.1 [28 December 2022]
   - Updated from Python 3.7 to Python 3.10

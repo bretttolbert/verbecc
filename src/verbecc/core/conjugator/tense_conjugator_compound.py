@@ -3,7 +3,6 @@ from typing import Optional
 
 from verbecc.core.conjugator.conjugation_object import ConjugationObjects
 from verbecc.core.defs.constants import grammar_defines
-from verbecc.core.defs.types.data.person_ending import PersonEnding
 from verbecc.core.defs.types.gender import Gender
 from verbecc.core.defs.types.number import Number
 from verbecc.core.defs.types.person import Person
@@ -62,13 +61,6 @@ class TenseConjugatorCompound(AbstractConjugator):
         aux_tense_template = copy.deepcopy(
             aux_co.template.mood_templates[aux_mood].tense_templates[aux_tense]
         )
-        aux_person_endings: list[PersonEnding] = []
-        for aux_pe in aux_tense_template.person_endings:
-            if aux_pe.person is not None and aux_pe.person in [
-                pe.person for pe in person_endings if pe.person is not None
-            ]:
-                aux_person_endings.append(aux_pe)
-        aux_tense_template.person_endings = aux_person_endings
         aux_conj = self._tense_conjugator_simple.conjugate_simple_mood_tense(
             aux_co.verb_stem,
             aux_mood,  # todo: investigate (used to be "")
@@ -82,6 +74,20 @@ class TenseConjugatorCompound(AbstractConjugator):
                 not in self._inflector.get_tenses_conjugated_without_pronouns()
             ),
         )
+        if self._inflector.private_is_impersonal_verb(co.infinitive) or (
+            mood == self._inflector.get_imperative_mood() and not person_endings
+        ):
+            person_numbers = {
+                (pe.person, pe.number) for pe in person_endings if pe.person is not None
+            }
+            aux_conj = TenseConjugation(
+                aux_tense,
+                [
+                    aux_pc
+                    for aux_pc in aux_conj
+                    if (aux_pc.get_person(), aux_pc.get_number()) in person_numbers
+                ],
+            )
         # need to skip conjugating primary verb for certain tenses e.g. romanian viitor-1
         ret = self._conjugate_compound_primary_verb(
             co,
@@ -116,7 +122,7 @@ class TenseConjugatorCompound(AbstractConjugator):
         Forms a compound conjugation composed of an auxiliary verb (aka helping verb)
         conjugation and a primary verb, typically the participle tense.
         Typically the primary verb is a participle but there are exceptions e.g.
-        the Romanian indicativ viitor-1 uses the inifitive form instead of the participle
+        the Romanian indicativ viitor-1 uses the infinitive form instead of the participle
 
         E.g. in the French conjugation "j'ai parlé", "ai" is the conjugated form of the
         auxiliary verb "avoir" and "parlé" is the participle tense of the primary verb "parler".
@@ -215,27 +221,46 @@ class TenseConjugatorCompound(AbstractConjugator):
             # Doesn't use aux_conj, or rather sets aux_conj = p_conj
             # (see above)
 
-            if self._inflector.compound_has_no_primary_verb(
-                mood, tense
-            ) or self._inflector.compound_has_no_aux_verb(mood, tense):
-                for i, c in enumerate(aux_conj_scalar):
-                    aux_pc: Conjugation = aux_conj[i]
+            if self._inflector.compound_has_no_primary_verb(mood, tense):
+                for aux_pc in aux_conj:
+                    conjugations = [
+                        self._inflector.add_compound_aux_verb_suffix_if_applicable(
+                            self._inflector.insert_compound_aux_verb_prefix_if_applicable(
+                                value, mood, tense
+                            ),
+                            mood,
+                            tense,
+                        )
+                        for value in aux_pc
+                    ]
                     ret.append(
                         Conjugation(
                             aux_pc.get_person(),
                             aux_pc.get_number(),
                             aux_pc.get_gender(),
                             aux_pc.get_pronoun(),
-                            [c],
+                            conjugations,
+                        )
+                    )
+            elif self._inflector.compound_has_no_aux_verb(mood, tense):
+                for i, c in enumerate(aux_conj_scalar):
+                    aux_pc: Conjugation = aux_conj[i]
+                    prefix = c.rsplit(" ", 1)[0]
+                    ret.append(
+                        Conjugation(
+                            aux_pc.get_person(),
+                            aux_pc.get_number(),
+                            aux_pc.get_gender(),
+                            aux_pc.get_pronoun(),
+                            [f"{prefix} {participle}" for participle in p_conj[0]],
                         )
                     )
             else:
                 for i, hv in enumerate(aux_conj_scalar):
                     aux_pc: Conjugation = aux_conj[i]
-                    pc_value = grammar_defines.NO_VALUE
+                    pc_values = [grammar_defines.NO_VALUE]
                     if len(p_conj):
-                        pc = p_conj[0]
-                        pc_value = str(pc[0])
+                        pc_values = list(p_conj[0])
                     else:
                         self._logger.warning(
                             "(aux verb not inflected) primary (participle) conjugation is empty: co=%s p_mood=%s p_tense=%s",
@@ -250,7 +275,7 @@ class TenseConjugatorCompound(AbstractConjugator):
                             aux_pc.get_number(),
                             aux_pc.get_gender(),
                             aux_pc.get_pronoun(),
-                            [hv + " " + pc_value],
+                            [hv + " " + pc_value for pc_value in pc_values],
                         )
                     )
         else:

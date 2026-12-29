@@ -1,0 +1,69 @@
+# This workflow installs Python dependencies, runs tests, and lints across Python versions.
+# For details see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python
+
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ matrix.python-version }}
+
+    - name: Set up uv
+      uses: astral-sh/setup-uv@v6
+      with:
+        version: "0.13.7"
+        enable-cache: true
+
+    - name: Sync dependencies
+      run: uv sync --locked --extra dev --python ${{ matrix.python-version }}
+
+    - name: Lint with ruff
+      run: |
+        uv run --locked --extra dev ruff check .
+
+    - name: Test with pytest
+      run: |
+        uv run --locked --extra dev pytest
+
+    - name: Smoke test installed wheel
+      run: |
+        smoke_dir="$(mktemp -d "$RUNNER_TEMP/verbecc-wheel.XXXXXX")"
+        uv build --wheel --out-dir "$smoke_dir/dist"
+        uv venv --python "${{ matrix.python-version }}" "$smoke_dir/venv"
+        uv pip install --python "$smoke_dir/venv/bin/python" "$smoke_dir"/dist/*.whl
+        cd "$smoke_dir"
+        "$smoke_dir/venv/bin/python" -I - <<'PY'
+        from verbecc import CompleteConjugator
+        from verbecc.core.defs.types.lang_code import LangCodeISO639_1 as Lang
+
+        for lang, infinitive in [
+            (Lang.ca, "parlar"),
+            (Lang.fr, "parler"),
+            (Lang.it, "parlare"),
+            (Lang.pt, "falar"),
+            (Lang.ro, "vorbi"),
+            (Lang.es, "hablar"),
+        ]:
+            conjugation = CompleteConjugator(lang=lang).conjugate(infinitive)
+            assert conjugation, f"No conjugation for {lang}: {infinitive}"
+            print(f"Installed wheel smoke test passed: {lang} {infinitive}")
+        PY

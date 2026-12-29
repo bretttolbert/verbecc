@@ -1,4 +1,5 @@
 from functools import partial
+from numbers import Integral
 from typing import Any, cast
 import numpy as np
 
@@ -11,11 +12,13 @@ from verbecc.core.defs.types.lang_code import LangCodeISO639_1
 
 from verbecc.core.mlconjug.mltypes import (
     Classifier,
-    Vectorizor,
+    Vectorizer,
     FeatureSelector,
     CountVectorizer,
+    TRAINING_RANDOM_SEED,
 )
 from verbecc.core.mlconjug.feature_extract import extract_verb_features
+from verbecc.core.utils.logging_utils import LoggingUtils
 
 
 class Model:
@@ -33,7 +36,7 @@ class Model:
 
     def __init__(
         self,
-        vectorizer: Vectorizor = None,
+        vectorizer: Vectorizer = None,
         feature_selector: FeatureSelector = None,
         classifier: Classifier = None,
         lang: LangCodeISO639_1 = LangCodeISO639_1.fr,
@@ -44,7 +47,12 @@ class Model:
                 binary=True,
             )
         if not feature_selector:
-            feature_selector = SelectFromModel(LinearSVC(penalty="l1", max_iter=20000, dual=False, verbose=0))
+            feature_selector = SelectFromModel(
+                LinearSVC(
+                    penalty="l1", max_iter=20000, dual=False, verbose=0,
+                    random_state=TRAINING_RANDOM_SEED,
+                )
+            )
         if not classifier:
             classifier = SGDClassifier(
                 loss="log_loss",
@@ -53,6 +61,7 @@ class Model:
                 max_iter=100000,
                 alpha=1e-5,
                 verbose=0,
+                random_state=TRAINING_RANDOM_SEED,
             )
 
         self.pipeline = Pipeline(
@@ -63,6 +72,10 @@ class Model:
             ]
         )
         self.lang = lang
+        self.template_names: tuple[str, ...] | None = None
+        self.training_fingerprint: str | None = None
+        self.training_version: int | None = None
+        self.sklearn_version: str | None = None
         return
 
     def __repr__(self) -> str:
@@ -82,6 +95,26 @@ class Model:
 
         """
         self.pipeline = cast(Any, self.pipeline).fit(samples, labels)
+        logger = LoggingUtils.get_logger(__name__)
+        selector = self.pipeline.named_steps["feature_selector"]
+        classifier = self.pipeline.named_steps["classifier"]
+        for stage, estimator in (
+            ("feature selector", getattr(selector, "estimator_", selector)),
+            ("classifier", classifier),
+        ):
+            iterations = getattr(estimator, "n_iter_", None)
+            maximum = getattr(estimator, "max_iter", None)
+            if isinstance(iterations, Integral) and isinstance(maximum, Integral):
+                logger.info(
+                    "Model training (%s): %s iterations=%d/%d",
+                    self.lang, stage, iterations, maximum,
+                )
+                if iterations >= maximum:
+                    logger.warning(
+                        "Model training (%s): %s reached its iteration limit (%d); "
+                        "check for convergence warnings",
+                        self.lang, stage, maximum,
+                    )
         return
 
     def predict(self, verbs: list[str]) -> list[np.int64]:
@@ -91,7 +124,7 @@ class Model:
         :param verbs: list[str].
             List of verbs.
         :return: list[np.int64].
-            List of incices of predicted conjugation templates
+            List of indices of predicted conjugation templates
 
         """
         prediction = cast(Any, self.pipeline).predict(verbs)

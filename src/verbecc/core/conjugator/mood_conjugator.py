@@ -57,7 +57,10 @@ class MoodConjugator(AbstractConjugator):
         mood: Mood | str,
         conjugate_pronouns: bool = True,
     ) -> MoodConjugation:
-        if mood not in co.template.mood_templates.keys():
+        if (
+            mood not in co.template.mood_templates
+            and mood not in self._inflector.get_compound_conjugations_aux_verb_map()
+        ):
             raise InvalidMoodError()
         ret = self._get_simple_conjugations_for_mood(
             co,
@@ -72,6 +75,16 @@ class MoodConjugator(AbstractConjugator):
                 conjugate_pronouns,
             ),
         )
+        for tense in self._inflector.get_defective_tenses(
+            co.infinitive, cast(Mood, mood), co.is_reflexive
+        ):
+            if tense not in ret:
+                ret[tense] = self._tense_conjugator._conjugate_mood_tense( # type: ignore
+                    co,
+                    mood,
+                    tense,
+                    conjugate_pronouns=conjugate_pronouns,
+                )
         return ret
 
     def _get_simple_conjugations_for_mood(
@@ -81,7 +94,9 @@ class MoodConjugator(AbstractConjugator):
         conjugate_pronouns: bool = True,
     ) -> MoodConjugation:
         ret = MoodConjugation(cast(Mood, mood))
-        mood_template = co.template.mood_templates[cast(Mood, mood)]
+        mood_template = co.template.mood_templates.get(cast(Mood, mood))
+        if mood_template is None:
+            return ret
         for tense in mood_template.tense_templates:
             ret[tense] = self._tense_conjugator._conjugate_mood_tense( # type: ignore
                 co,

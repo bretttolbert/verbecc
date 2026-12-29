@@ -26,6 +26,28 @@
 - [Multi-Language Conjugation](#multi-language-conjugation)
 - [Multi-Language Conjugation using English mood and tense names via `localization` module](#multi-language-conjugation-using-english-mood-and-tense-names-via-localization-module)
 - [Credits / Collaborators](#credits--collaborators)
+- [Defective Verbs](#defective-verbs)
+
+## Quick Start
+
+### Install (Quick Start)
+Installation methods:
+- [(User) Install from PyPi](#user-install-from-pypi)
+- [(User) Install from GitHub repo](#user-install-from-github-repo)
+- [(Developer) Clone GitHub repo and install](#developer-clone-github-repo-and-install)
+
+### Conjugate (Quick Start)
+Open Python terminal
+```bash
+python
+```
+Get complete verb conjugation from infinitive
+```python
+>>> from verbecc import CompleteConjugator
+>>> cc = CompleteConjugator('fr')
+>>> cc.conjugate('manger')
+```
+[(output)](./doc/example_output/example_json/fr-manger.json)
 
 ## Live Demo
 - [Web GUI](https://verbe.cc)
@@ -33,12 +55,14 @@
 
 ### Example Output
 
-| Français / French | Català / Catalan | Español / Castellano / Spanish | Português / Portuguese | Italiano / Italian | Română / Romanian |
-| ------ | ------ | ------- | -------- | --------- | ------ |
-| [Français / French](./doc/example_output/fr.md) | [Català / Catalan](./doc/example_output/ca.md) | [Español / Castellano /Spanish](./doc/example_output/es.md) | [Português / Portuguese](./doc/example_output/pt.md) | [Italiano / Italian](./doc/example_output/it.md) | [Română / Romanian](./doc/example_output/ro.md) |
-| [French `être` (to be)](./doc/example_output/fr.md#french-être-to-be) | [Catalan `ser` (to be)](./doc/example_output/ca.md#example-catalan-ser-to-be) | [Spanish `ser` (to be)](./doc/example_output/es.md#example-spanish-ser-to-be) | [Portuguese `ser` (to be)](./doc/example_output/pt.md#example-portuguese--ser-to-be) | [Italian `essere` (to be)](./doc/example_output/it.md#italian-essere-to-be) | [Romanian `fi` (to be)](./doc/example_output/ro.md#romanian-fi-to-be) |
-| [French `se lever` (to lift oneself)](./doc/example_output/fr.md#french-se-lever-to-lift-oneself) |  |  |  |  |  |
-| [French `ubériser` (to "uberize") (unknown verb conjugated with ML template prediction))](./doc/example_output/fr.md#ml-prediction-french-uberiser-to-uberize) |  |  |  |  |  |
+| Language | Example | Example | Example |
+| ------ | ------ | ------ | ------ |
+| [Français (French)](./doc/example_output/fr.md) | [`être` (to be)](./doc/example_output/fr.md#french-être-to-be) | [`se lever` (to lift oneself)](./doc/example_output/fr.md#french-se-lever-to-lift-oneself) | [`ubériser` (to "uberize") (predicted conjugation)](./doc/example_output/fr.md#ml-prediction-french-uberiser-to-uberize) |
+| [Català (Catalan)](./doc/example_output/ca.md) | [`ser` (to be)](./doc/example_output/ca.md#example-catalan-ser-to-be) | | |
+| [Español/Castellano (Spanish)](./doc/example_output/es.md) | [`ser` (to be)](./doc/example_output/es.md#example-spanish-ser-to-be) | | |
+| [Português (Portuguese)](./doc/example_output/pt.md) | [`ser` (to be)](./doc/example_output/pt.md#example-portuguese--ser-to-be) | | |
+| [Italiano (Italian)](./doc/example_output/it.md) | [`essere` (to be)](./doc/example_output/it.md#italian-essere-to-be) | | |
+| [Română (Romanian)](./doc/example_output/ro.md) | [`fi` (to be)](./doc/example_output/ro.md#romanian-fi-to-be) | | |
 
 ## Features
 * **Multilingual**
@@ -50,7 +74,7 @@
     * Includes both simple and compound conjugations (i.e. with helping/auxiliary verbs)
     * Includes alternate conjugations (for regional variations, e.g. Catalan vs. Valencian)
     * Includes inflections for all genders where applicable
-    * Includes inlections for misc. pronouns such as the Spanish pronouns `usted` and `ustedes` and the French pronoun `on`.
+    * Includes inflections for misc. pronouns such as the Spanish pronouns `usted` and `ustedes` and the French pronoun `on`.
 * **Quality**
     * Fully type-annotated python library
         * Unit-tests require type-annotations on everything
@@ -62,6 +86,22 @@
     * Dependencies: `scikit-learn`, `scipy`, `numpy`, `lxml`, `pyaml`, `jsbeautifier`, `importlib_resources`
 * **Trusted**
     * Cited in [academic publications](#academic-publications-referencing-verbecc)
+
+For unknown verbs, prediction selects the highest-scoring template compatible
+with the language's inflection rules. If no template is compatible, it raises
+`VerbNotFoundError`. The reported prediction score is the model's original
+score for the selected template; compatibility does not guarantee correctness.
+Prediction preserves accents, matching the training data; known verbs are still
+looked up with or without accents.
+New production models train on all available verbs using fixed-seed default
+estimators. Training logs iteration counts and flags stages reaching their
+limits; scikit-learn convergence warnings remain visible. Cached models retain
+their template label mapping and are retrained when legacy metadata is missing,
+the training data changes, or the model format or scikit-learn version changes.
+The first use of an older cache therefore retrains and replaces it, which may
+take some time. Reproducibility may vary across environments.
+For held-out evaluation across languages, see the
+[evaluation script](./dev/scripts/README.md#evaluate-verb-models).
 
 ## Installation
 
@@ -116,6 +156,7 @@ uv pip install "git+https://github.com/bretttolbert/verbecc.git"
 ```bash
 git clone git@github.com/bretttolbert/verbecc.git && cd verbecc
 uv sync --locked --extra dev
+# Add --reinstall to rebuild
 ```
 
 This creates `.venv` in the project root and installs the project in editable
@@ -142,6 +183,14 @@ both the manifest and lockfile.
 
 ### Optional dependency extras
 - `[dev]` - development dependencies (includes `pytest` and `ruff`)
+
+### Publishing a release
+
+Configure a PyPI trusted publisher for the `verbecc` project with repository
+`bretttolbert/verbecc`, workflow `publish.yml`, and environment `pypi`.
+Confirm CI passes and the version in `pyproject.toml` matches the release tag,
+then publish a GitHub release. The publish workflow builds the distributions
+and uploads them to PyPI using trusted publishing; it does not wait for CI.
 
 ## Academic publications referencing verbecc
 
@@ -250,3 +299,62 @@ Observe below that strings may be still used for mood and tense, rather than the
 - French verb conjugation template XML files derived from Pierre Sarrazin's C++ program [Verbiste](https://perso.b2b2c.ca/~sarrazip/dev/verbiste.html). 
 - Conjugation XML files (Verbiste format) for Spanish, Portuguese, Italian and Romanian and machine-learning conjugation template prediction for unknown verbs dervied from Sekou Diao's older project [mlconjug](https://github.com/SekouD/mlconjug) however they have a newer version out now: [mlconjug3](https://github.com/SekouDiaoNlp/mlconjug3/)
 - Catalan verbs list imported from [catverbs](https://github.com/bpeel/catverbs)
+
+## Defective Verbs
+
+For defective French verbs e.g. `abstraire`, `accroire`, `gésir`, unused tenses are
+included with an empty conjugation list. Partially used tenses include only their
+listed person and number combinations. These restrictions reflect common modern
+usage and may omit historical forms; the list of defective verbs is incomplete.
+Reflexive forms can have different restrictions from the corresponding
+non-reflexive verb. Restrictions are specified by person and number, not by
+individual pronoun or verb sense.
+An entry in the defective-verb rules does not by itself register a verb or
+guarantee that prediction can find a suitable conjugation template.
+
+Romanian defective verbs use the same empty-list and person/number conventions.
+Rules follow dictionary evidence for common usage, without restricting a verb
+solely because one of its meanings is impersonal. Romanian reflexive and
+clitic constructions are not currently supported as infinitive inputs, and
+existing templates can still contain unavailable forms marked `-`.
+
+Spanish uses the same conventions. Restrictions are based on dictionary
+paradigms and common usage; figurative third-person plurals such as
+`llueven` are retained. Verbs with personal meanings or attested rare forms
+are not restricted solely because one use is impersonal. Sources disagree on
+some forms of `soler`; its compounds follow WordReference. Spanish reflexive
+rules are independent of their non-reflexive counterparts. The historical
+verb `premir` is not currently registered.
+
+Portuguese uses the same conventions. Its rules follow the documented
+defective paradigms in [Conjugação](https://www.conjugacao.com.br/) and
+[Priberam](https://dicionario.priberam.org/); the sources disagree on some
+verbs and forms. Weather and animal-sound verbs are not restricted solely
+because a particular meaning is impersonal or favors animal subjects.
+The third-person restriction for `urgir` follows the dictionary paradigms and
+cannot distinguish its different meanings.
+Reflexive forms inherit the base verb's rules unless they have their own entry.
+Other existing templates may still mark unavailable forms with `-`.
+
+Italian uses the same conventions, drawing on
+[Treccani](https://www.treccani.it/enciclopedia/verbi-difettivi_%28La-grammatica-italiana%29/)
+and [WordReference](https://www.wordreference.com/conj/ITverbs.aspx). Sources
+disagree on some rare forms; for example, the past historic of `divergere` is
+retained. Verbs are not restricted solely because one sense is impersonal.
+Reflexive forms inherit the base verb's rules unless they have their own entry.
+The historical verbs `arrogere`, `circonfulgere`, `colere`, `ire`,
+`prurigere`, and `serpere` are not registered. Existing templates can contain
+missing or malformed forms. In particular, Italian's combined infinitive and
+gerund group cannot suppress individual unused nonfinite forms with the
+person/number rules.
+
+Catalan follows the same conventions. The rules for `caldre` and `ploure`
+follow [Softcatalà](https://www.softcatala.org/conjugador-de-verbs/); for
+`soler` they follow [Viccionari](https://ca.wiktionary.org/wiki/soler), which
+lists fewer forms than Softcatalà. Other weather and animal-sound verbs retain
+personal forms when listed by Softcatalà, including figurative uses.
+Catalan compound tenses are not currently implemented, and existing templates
+can contain malformed forms. The clitic constructions `haver-hi` and
+`esdevenir-se` are not currently supported as infinitive inputs. `calamarsar`,
+`plugimor`, `atànyer`, and `succedir` are not registered; the registered
+spellings include `calamarsejar`, `atènyer`, and `succeir`.

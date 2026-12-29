@@ -1,4 +1,4 @@
-from typing import Iterable
+from typing import Iterator
 
 from verbecc.core.defs.types.conjugation.abstract_conjugation import AbstractConjugation
 from verbecc.core.defs.types.conjugation.verb_info import VerbInfo
@@ -51,7 +51,7 @@ class CompleteConjugation(AbstractConjugation):
     def __len__(self) -> int:
         return len(self._moods_conjugation)
 
-    def __iter__(self) -> Iterable[Mood]:
+    def __iter__(self) -> Iterator[Mood]:
         return iter(self._moods_conjugation.get_data().keys())
 
     def __contains__(self, key: Mood) -> bool:

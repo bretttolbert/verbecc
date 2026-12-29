@@ -5,15 +5,50 @@ from verbecc.core.defs.types.person import Person
 from verbecc.core.defs.types.number import Number
 from verbecc.core.defs.types.mood import Mood, Moods
 from verbecc.core.defs.types.tense import Tense, Tenses
-from verbecc.core.defs.types import exceptions
 from verbecc.core.defs.types.lang_code import LangCodeISO639_1
 from verbecc.core.defs.types.lang_specific_options import (
     LangSpecificOptions,
 )
 from verbecc.core.inflectors import inflector
-from verbecc.core.utils.string_utils import get_common_letter_count, strip_accents
 from verbecc.core.conjugator.conjugation_object import ConjugationObjects
 from verbecc.core.defs.types.pronoun import Pronoun, Pronouns
+from verbecc.core.defs.types.data.verb import Verb
+from verbecc.core.utils.string_utils import starts_with_vowel
+
+
+def _third_person_tenses() -> dict[Mood, dict[Tense, list[tuple[str, str]]]]:
+    persons = [("3", "s"), ("3", "p")]
+    return {
+        Moods.ca.Indicatiu: {
+            tense: persons.copy()
+            for tense in (
+                Tenses.ca.Present,
+                Tenses.ca.Imperfet,
+                Tenses.ca.PassatSimple,
+                Tenses.ca.Futur,
+            )
+        },
+        Moods.ca.Subjuntiu: {
+            tense: persons.copy() for tense in (Tenses.ca.Present, Tenses.ca.Imperfet)
+        },
+        Moods.ca.Condicional: {Tenses.ca.Present: persons.copy()},
+        Moods.ca.Imperatiu: {Tenses.ca.ImperatiuPresent: []},
+    }
+
+
+# Softcatalà's paradigms for caldre and ploure; Viccionari's paradigm for soler.
+DEFECTIVE_VERBS: dict[str, dict[Mood, dict[Tense, list[tuple[str, str]]]]] = {
+    "caldre": _third_person_tenses(),
+    "ploure": _third_person_tenses(),
+    "soler": {
+        Moods.ca.Indicatiu: {Tenses.ca.PassatSimple: [], Tenses.ca.Futur: []},
+        Moods.ca.Subjuntiu: {Tenses.ca.Present: [], Tenses.ca.Imperfet: []},
+        Moods.ca.Condicional: {Tenses.ca.Present: []},
+        Moods.ca.Imperatiu: {Tenses.ca.ImperatiuPresent: []},
+        Moods.ca.Gerundi: {Tenses.ca.Gerundi: []},
+        Moods.ca.Participi: {Tenses.ca.Participi: []},
+    },
+}
 
 
 class InflectorCa(inflector.Inflector):
@@ -24,6 +59,28 @@ class InflectorCa(inflector.Inflector):
 
     def get_lang(self) -> LangCodeISO639_1:
         return LangCodeISO639_1.ca
+
+    def split_reflexive(self, infinitive: str) -> Tuple[bool, str]:
+        # Preserve the template of an explicitly listed reflexive entry.
+        if infinitive.endswith("-se") and infinitive in self._verbs.infinitives:
+            return True, infinitive[:-3]
+        return False, infinitive
+
+    def find_verb_for_conjugation(self, infinitive: str, is_reflexive: bool) -> Verb:
+        if is_reflexive:
+            return self.find_verb_by_infinitive(infinitive + "-se")
+        return self.find_verb_by_infinitive(infinitive)
+
+    def get_verb_stem_from_template_name(
+        self, infinitive: str, template_name: str
+    ) -> str:
+        _, infinitive = self.split_reflexive(infinitive)
+        return super().get_verb_stem_from_template_name(infinitive, template_name)
+
+    def get_defective_tenses(
+        self, infinitive: str, mood: Mood, is_reflexive: bool = False
+    ) -> dict[Tense, list[tuple[str, str]]]:
+        return DEFECTIVE_VERBS.get(infinitive, {}).get(mood, {})
 
     def add_adverb_if_applicable(self, s: str, mood: Mood, tense: Tense) -> str:
         return s
@@ -42,7 +99,7 @@ class InflectorCa(inflector.Inflector):
         gender: Optional[Gender] = None,
         imperative: bool = False,
     ) -> list[Pronoun]:
-        ret : list[Pronoun] = []
+        ret: list[Pronoun] = []
         if (person is None or person == Person.First) and (
             number is None or number == Number.Singular
         ):
@@ -87,15 +144,69 @@ class InflectorCa(inflector.Inflector):
 
     def make_pronoun_reflexive(self, pronoun: Pronoun) -> str:
         if pronoun == Pronouns.ca.jo:
-            return pronoun + " me"
+            return pronoun + " em"
         elif pronoun == Pronouns.ca.tu:
-            return pronoun + " te"
+            return pronoun + " et"
         elif pronoun == Pronouns.ca.vosaltres:
-            return pronoun + " os"
+            return pronoun + " us"
         elif pronoun == Pronouns.ca.nosaltres:
-            return pronoun + " nos"
+            return pronoun + " ens"
         else:
-            return pronoun + " se"
+            return pronoun + " es"
+
+    def combine_pronoun_and_conj(
+        self,
+        pronoun: str,
+        conj: str,
+        mood: Optional[Mood] = None,
+        tense: Optional[Tense] = None,
+        reflexive: bool = False,
+        aspirate_h: bool = False,
+    ) -> str:
+        if reflexive and starts_with_vowel(conj, h_is_vowel=True):
+            for full, elided in ((" em", " m'"), (" et", " t'"), (" es", " s'")):
+                if pronoun.endswith(full):
+                    return pronoun[: -len(full)] + elided + conj
+        return super().combine_pronoun_and_conj(
+            pronoun, conj, mood, tense, reflexive, aspirate_h
+        )
+
+    def add_reflexive_pronoun_or_pronoun_suffix_if_applicable(
+        self,
+        s: str,
+        is_reflexive: bool,
+        mood: Mood,
+        tense: Tense,
+        person: Person,
+        number: Number,
+        gender: Gender,
+        pronoun: Optional[Pronoun],
+    ) -> str:
+        if not is_reflexive:
+            return s
+        if mood == Moods.ca.Imperatiu:
+            if person == Person.Second and number == Number.Singular:
+                return s + "-te"
+            if person == Person.First and number == Number.Plural:
+                return s + "-nos"
+            if person == Person.Second and number == Number.Plural:
+                return s + "-vos"
+            if number == Number.Singular and s.endswith(("a", "e", "i", "o", "u")):
+                return s + "'s"
+            return s + "-se"
+        if pronoun is None:
+            return s
+        reflexive_pronoun = self.make_pronoun_reflexive(pronoun)
+        return self.combine_pronoun_and_conj(
+            reflexive_pronoun, s, mood, tense, reflexive=True
+        )[len(pronoun) + 1 :]
+
+    def add_nonpersonal_reflexive_if_applicable(
+        self, s: str, is_reflexive: bool, mood: Mood, tense: Tense
+    ) -> str:
+        if is_reflexive and mood in (Moods.ca.Infinitiu, Moods.ca.Gerundi):
+            return s + "-se"
+        return s
 
     def get_tenses_conjugated_without_pronouns(self) -> list[Tense]:
         return [
@@ -143,7 +254,7 @@ class InflectorCa(inflector.Inflector):
         self,
     ) -> dict[Mood, dict[Tense, Tuple[Mood, Tense]]]:
         """
-        TODO: Implement all these compound tenses (Spanish compound tenses in this commment, for reference)
+        TODO: Implement all these compound tenses (Spanish compound tenses in this comment, for reference)
         return {
             'indicatiu': {
                 'pretèrit-perfet-compuest': ('indicatiu', 'present'),
@@ -162,45 +273,3 @@ class InflectorCa(inflector.Inflector):
         }
         """
         return {}
-
-    def get_verb_stem_from_template_name(
-        self, infinitive: str, template_name: str
-    ) -> str:
-        """Get the verb stem given an ininitive and a colon-delimited template name.
-        E.g. infinitive='parlar' template_name='cant:ar' -> 'parl'
-
-        Note: Base class get_verb_stem_from_template_name raises exception if template
-        ending doesn't match infinitive ending exactly but for Catalan, some verbs
-        have endings where at least the first letter doesn't match.
-
-        E.g. both 'jaure' and and 'jeure' are apparently conjugated
-        identically, so we want either one to use the 'j:aure' template.
-        So since this is Catalan, let it pass if the last n-1 letters of the
-        template ending match the infinitive ending
-
-        New problem: Template comen:çar ending doesn't match infinitive tòrcer
-
-        Solution we'll just verify that, ignoring accents, the template either
-        matches exactly or has at least len(template_ending)-1 characters in
-        common.
-        Ignoring accents, "çar" and "cer" have 2 characters in common which is at least 3-1
-        "aure" and "eure" have 3 characters in common which is at least 4-1
-        """
-        _, template_ending = template_name.split(":")
-        infinitive_no_accents = strip_accents(infinitive)
-        template_ending_no_accents = strip_accents(infinitive)
-        infinitive_ending_no_accents = infinitive_no_accents[-len(template_ending):]
-        if (
-            not infinitive_ending_no_accents == template_ending_no_accents
-            and not infinitive_no_accents[1:] == template_ending_no_accents[1:]
-            and get_common_letter_count(
-                infinitive_ending_no_accents, template_ending_no_accents
-            )
-            < len(template_ending) - 1
-        ):
-            raise exceptions.ConjugatorError(
-                "Template '{}' ending doesn't "
-                "match infinitive '{}', "
-                "not even a little bit".format(template_name, infinitive)
-            )
-        return infinitive[: len(infinitive) - len(template_ending)]

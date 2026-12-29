@@ -1,4 +1,4 @@
-from typing import cast, Iterable, Optional
+from typing import cast, Iterator, Optional
 
 from verbecc.core.defs.types.mood import Mood
 from verbecc.core.defs.types.tense import Tense
@@ -48,7 +48,7 @@ class MoodConjugation(AbstractConjugation):
     def __len__(self) -> int:
         return len(self._data)
 
-    def __iter__(self) -> Iterable[Tense]:
+    def __iter__(self) -> Iterator[Tense]:
         return iter(self._data)
 
     def __contains__(self, key: Tense) -> bool:

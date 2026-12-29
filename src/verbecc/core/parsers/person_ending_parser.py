@@ -9,6 +9,8 @@ from verbecc.core.defs.types.gender import Gender
 from verbecc.core.parsers.parser import Parser
 from verbecc.core.utils.xml_utils import xml_element_findall, xml_element_get_text
 
+# cspell:ignore eoir
+
 
 class PersonEndingParser(Parser):
     """

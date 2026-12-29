@@ -11,7 +11,13 @@ from verbecc.core.defs.types.mood import Mood, Moods
 from verbecc.core.defs.types.tense import TenseFactory
 from verbecc.core.parsers.parser import Parser
 from verbecc.core.parsers.person_ending_parser import PersonEndingParser
-from verbecc.core.utils.xml_utils import xml_element_get_tag, xml_element_to_string, xml_element_findall
+from verbecc.core.utils.xml_utils import (
+    xml_element_get_tag,
+    xml_element_to_string,
+    xml_element_findall,
+)
+
+# cspell:ignore euvent
 
 
 class TenseTemplateParser(Parser):
@@ -54,7 +60,7 @@ class TenseTemplateParser(Parser):
             [5]= '3p' (ils, elles)
 
         The following tenses have all 6 Persons:
-          présent, impafait, futur, passé-simple
+          présent, imparfait, futur, passé-simple
         These do not:
           infinitive-present has only 1
           imperative-present has 3

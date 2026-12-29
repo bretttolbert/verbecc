@@ -1,5 +1,5 @@
 from bisect import bisect_left
-from typing import Iterator
+from typing import Callable, Iterator
 
 from verbecc.core.utils.logging_utils import LoggingUtils
 from verbecc.core.defs.types.data.verb import Verb
@@ -41,7 +41,11 @@ class Verbs:
     def __iter__(self) -> Iterator[Verb]:
         return iter(self._verbs)
 
-    def find_verb_by_infinitive(self, infinitive: str) -> Verb:
+    def find_verb_by_infinitive(
+        self,
+        infinitive: str,
+        stem_for_template: Callable[[str, str], str] | None = None,
+    ) -> Verb:
         """First try to find with accents, e.g. if infinitive is 'Abañar',
         search for 'abañar' and not 'abanar'.
         If not found then try searching with accents stripped.
@@ -52,17 +56,19 @@ class Verbs:
         i = bisect_left(self.infinitives, query)
         if i != len(self.infinitives) and self.infinitives[i] == query:
             return self._verbs[i]
-        query = string_utils.strip_accents(infinitive.lower())
+        query_no_accents = string_utils.strip_accents(query)
 
-        i = bisect_left(self.infinitives_no_accents, query)
+        i = bisect_left(self.infinitives_no_accents, query_no_accents)
         if (
             i != len(self.infinitives_no_accents)
-            and self.infinitives_no_accents[i] == query
+            and self.infinitives_no_accents[i] == query_no_accents
         ):
             return self._verbs_no_accents[i]
         if config.ENABLE_ML_PREDICTION and self.template_predictor is not None:
-            template, pred_score = self.template_predictor.predict(query)
-            ret = Verb(infinitive.lower(), template, translation_en="")
+            template, pred_score = self.template_predictor.predict(
+                query, stem_for_template=stem_for_template
+            )
+            ret = Verb(query, template, translation_en="")
             ret.predicted = True
             ret.pred_score = pred_score
             return ret

@@ -20,6 +20,10 @@ uv run --locked --extra dev ruff check .
 uv run --locked --extra dev pytest
 ```
 
+Package tests are under `tests/`, mirroring `src/verbecc/`; development-script
+tests are under `dev/tests/scripts/`, mirroring `dev/scripts/`. The default
+pytest command runs both, along with the development style checks.
+
 Use the project-root `.venv` as your editor's Python interpreter. Dependencies
 are managed in `pyproject.toml` and `uv.lock`; run `uv lock` after changing
 dependencies and commit the updated lockfile.

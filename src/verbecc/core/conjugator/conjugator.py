@@ -157,6 +157,9 @@ class Conjugator(AbstractConjugator):
                             pronoun,
                         )
                     else:
+                        s = self._inflector.add_nonpersonal_reflexive_if_applicable(
+                            s, is_reflexive, mood, tense
+                        )
                         self._logger.debug("person is None")
             if ending != grammar_defines.NO_VALUE:
                 t = tense

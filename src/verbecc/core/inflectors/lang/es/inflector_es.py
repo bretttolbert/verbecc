@@ -19,6 +19,101 @@ from verbecc.core.utils.string_utils import strip_accents
 from verbecc.core.defs.types.pronoun import Pronoun, Pronouns
 
 
+def _third_person_tenses(
+    include_plural: bool,
+) -> dict[Mood, dict[Tense, list[tuple[str, str]]]]:
+    persons = [("3", "s"), ("3", "p")] if include_plural else [("3", "s")]
+    return {
+        Moods.es.Indicativo: {
+            tense: persons.copy()
+            for tense in (
+                Tenses.es.Presente,
+                Tenses.es.PretéritoImperfecto,
+                Tenses.es.PretéritoPerfectoSimple,
+                Tenses.es.Futuro,
+                Tenses.es.PretéritoPerfectoCompuesto,
+                Tenses.es.PretéritoPluscuamperfecto,
+                Tenses.es.PretéritoAnterior,
+                Tenses.es.FuturoPerfecto,
+            )
+        },
+        Moods.es.Subjuntivo: {
+            tense: persons.copy()
+            for tense in (
+                Tenses.es.Presente,
+                Tenses.es.PretéritoImperfecto1,
+                Tenses.es.PretéritoImperfecto2,
+                Tenses.es.Futuro,
+                Tenses.es.PretéritoPerfecto,
+                Tenses.es.PretéritoPluscuamperfecto1,
+                Tenses.es.PretéritoPluscuamperfecto2,
+                Tenses.es.FuturoPerfecto,
+            )
+        },
+        Moods.es.Condicional: {
+            tense: persons.copy()
+            for tense in (Tenses.es.Presente, Tenses.es.Perfecto)
+        },
+        Moods.es.Imperativo: {
+            Tenses.es.Afirmativo: [],
+            Tenses.es.Negativo: [],
+        },
+    }
+
+
+# WordReference/Espasa-Calpe conjugations and definitions:
+# https://www.wordreference.com/conj/EsVerbs.aspx
+DEFECTIVE_VERBS: dict[str, dict[Mood, dict[Tense, list[tuple[str, str]]]]] = {
+    verb: _third_person_tenses(include_plural=True)
+    for verb in (
+        "acaecer",
+        "acontecer",
+        "atañer",
+        "concernir",
+        "llover",
+        "relampaguear",
+    )
+}
+DEFECTIVE_VERBS.update(
+    {
+        verb: _third_person_tenses(include_plural=False)
+        for verb in ("diluviar", "lloviznar")
+    }
+)
+DEFECTIVE_VERBS.update(
+    {
+        "balbucir": {
+            Moods.es.Indicativo: {
+                Tenses.es.Presente: [
+                    ("2", "s"),
+                    ("3", "s"),
+                    ("1", "p"),
+                    ("2", "p"),
+                    ("3", "p"),
+                ]
+            },
+            Moods.es.Subjuntivo: {Tenses.es.Presente: []},
+            Moods.es.Imperativo: {
+                Tenses.es.Afirmativo: [("2", "s"), ("2", "p")],
+                Tenses.es.Negativo: [],
+            },
+        },
+        "soler": {
+            Moods.es.Indicativo: {
+                Tenses.es.PretéritoPerfectoSimple: [],
+                Tenses.es.Futuro: [],
+            },
+            Moods.es.Subjuntivo: {Tenses.es.Futuro: []},
+            Moods.es.Condicional: {Tenses.es.Presente: []},
+            Moods.es.Imperativo: {
+                Tenses.es.Afirmativo: [],
+                Tenses.es.Negativo: [],
+            },
+        },
+    }
+)
+
+
 class InflectorEs(Inflector):
     def __init__(
         self, lang_specific_options: Optional[LangSpecificOptions] = None
@@ -36,6 +131,12 @@ class InflectorEs(Inflector):
 
     def get_lang(self) -> LangCodeISO639_1:
         return LangCodeISO639_1.es
+
+    def get_defective_tenses(
+        self, infinitive: str, mood: Mood, is_reflexive: bool = False
+    ) -> dict[Tense, list[tuple[str, str]]]:
+        key = infinitive + "se" if is_reflexive else infinitive
+        return DEFECTIVE_VERBS.get(key, {}).get(mood, {})
 
     def add_adverb_if_applicable(self, s: str, mood: Mood, tense: Tense) -> str:
         if mood == Moods.es.Imperativo and tense == Tenses.es.Negativo:
