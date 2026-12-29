@@ -168,6 +168,14 @@ both the manifest and lockfile.
 ### Optional dependency extras
 - `[dev]` - development dependencies (includes `pytest` and `ruff`)
 
+### Publishing a release
+
+Configure a PyPI trusted publisher for the `verbecc` project with repository
+`bretttolbert/verbecc`, workflow `publish.yml`, and environment `pypi`.
+Confirm CI passes and the version in `pyproject.toml` matches the release tag,
+then publish a GitHub release. The publish workflow builds the distributions
+and uploads them to PyPI using trusted publishing; it does not wait for CI.
+
 ## Academic publications referencing verbecc
 
 - [Segura Lores, Alba. (2025) Estudio de la variación del sujeto pronominal en la ciudad de Málaga: sociolingüística cognitiva de su producción y percepción. Universität Heidelberg. pp. 69. [DOI:10.11588/heidok.00037508]](https://nbn-resolving.org/urn:nbn:de:bsz:16-heidok-375088)

@@ -260,7 +260,7 @@
 	<v>
 		<i>abarbar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>barbarize</en></xr></v>
 	<v>
 		<i>abarbechar</i>
 		<t>cort:ar</t>
@@ -271,7 +271,7 @@
 	<v>
 		<i>abarbetar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>secure with a breeching rope</en></xr></v>
 	<v>
 		<i>abarcar</i>
 		<t>sa:car</t>
@@ -335,7 +335,7 @@
 	<v>
 		<i>abarrenar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>bore; drill</en></xr></v>
 	<v>
 		<i>abarrer</i>
 		<t>deb:er</t>
@@ -353,7 +353,7 @@
 	<v>
 		<i>abarse</i>
 		<t>:abarse</t>
-	</v>
+	<xr><en>move away; withdraw</en></xr></v>
 	<v>
 		<i>abastar</i>
 		<t>cort:ar</t>
@@ -392,7 +392,7 @@
 	<v>
 		<i>abatanar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>full (cloth)</en></xr></v>
 	<v>
 		<i>abatatar</i>
 		<t>cort:ar</t>
@@ -414,7 +414,7 @@
 	<v>
 		<i>abayuncar</i>
 		<t>sa:car</t>
-	</v>
+	<xr><en>yoke</en></xr></v>
 	<v>
 		<i>abañar</i>
 		<t>cort:ar</t>
@@ -453,7 +453,7 @@
 	<v>
 		<i>abeldar</i>
 		<t>ab:eldar</t>
-	</v>
+	<xr><en>winnow</en></xr></v>
 	<v>
 		<i>abellacar</i>
 		<t>sa:car</t>
@@ -461,7 +461,7 @@
 	<v>
 		<i>abemolar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>flatten a musical note</en></xr></v>
 	<v>
 		<i>aberrar</i>
 		<t>:errar</t>
@@ -501,7 +501,7 @@
 	<v>
 		<i>abieldar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>winnow</en></xr></v>
 	<v>
 		<i>abigarrar</i>
 		<t>cort:ar</t>
@@ -512,7 +512,7 @@
 	<v>
 		<i>abijar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>dye with annatto</en></xr></v>
 	<v>
 		<i>abinar</i>
 		<t>cort:ar</t>
@@ -544,7 +544,7 @@
 	<v>
 		<i>abitar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>belay (a rope); secure (a cable to a bitt)</en></xr></v>
 	<v>
 		<i>abjurar</i>
 		<t>cort:ar</t>
@@ -569,11 +569,11 @@
 	<v>
 		<i>ablaquear</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>whiten; bleach</en></xr></v>
 	<v>
 		<i>ablentar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>winnow</en></xr></v>
 	<v>
 		<i>abnegar</i>
 		<t>r:egar</t>
@@ -654,7 +654,7 @@
 	<v>
 		<i>abodocarse</i>
 		<t>ab:ocarse</t>
-	</v>
+	<xr><en>become stupid</en></xr></v>
 	<v>
 		<i>abofarse</i>
 		<t>ab:ofarse</t>
@@ -921,7 +921,7 @@
 	<v>
 		<i>abriolar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>brail (a sail)</en></xr></v>
 	<v>
 		<i>abrir</i>
 		<t>ab:rir</t>
@@ -1002,7 +1002,7 @@
 	<v>
 		<i>absortar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>absorb; engross; captivate</en></xr></v>
 	<v>
 		<i>abstener</i>
 		<t>t:ener</t>
@@ -1125,7 +1125,7 @@
 	<v>
 		<i>acabalar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>complete; make whole</en></xr></v>
 	<v>
 		<i>acaballar</i>
 		<t>cort:ar</t>
@@ -1164,7 +1164,7 @@
 	<v>
 		<i>acabestrillar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>put a halter on</en></xr></v>
 	<v>
 		<i>acabildar</i>
 		<t>cort:ar</t>
@@ -1506,7 +1506,7 @@
 	<v>
 		<i>acebadar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>feed with barley</en></xr></v>
 	<v>
 		<i>acechar</i>
 		<t>cort:ar</t>
@@ -1524,7 +1524,7 @@
 	<v>
 		<i>acedar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>sour; make sour</en></xr></v>
 	<v>
 		<i>aceitar</i>
 		<t>cort:ar</t>
@@ -1542,7 +1542,7 @@
 	<v>
 		<i>acendrar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>purify; refine</en></xr></v>
 	<v>
 		<i>acenefar</i>
 		<t>cort:ar</t>
@@ -1613,7 +1613,7 @@
 	<v>
 		<i>acernadar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>wash clothes with wood-ash lye</en></xr></v>
 	<v>
 		<i>acerrojar</i>
 		<t>cort:ar</t>
@@ -1638,7 +1638,7 @@
 	<v>
 		<i>acetrinar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>make sallow; turn yellowish-green</en></xr></v>
 	<v>
 		<i>acezar</i>
 		<t>ca:zar</t>
@@ -1649,7 +1649,7 @@
 	<v>
 		<i>achabacanar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>make vulgar; become vulgar</en></xr></v>
 	<v>
 		<i>achacar</i>
 		<t>cort:ar</t>
@@ -1765,7 +1765,7 @@
 	<v>
 		<i>achingar</i>
 		<t>pag:ar</t>
-	</v>
+	<xr><en>annoy; bother</en></xr></v>
 	<v>
 		<i>achiquitar</i>
 		<t>cort:ar</t>
@@ -1846,7 +1846,7 @@
 	<v>
 		<i>achulaparse</i>
 		<t>achul:aparse</t>
-	</v>
+	<xr><en>act like a tough guy</en></xr></v>
 	<v>
 		<i>achularse</i>
 		<t>ach:ularse</t>
@@ -1903,7 +1903,7 @@
 	<v>
 		<i>aciberar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>feed a mill with grain</en></xr></v>
 	<v>
 		<i>acicalar</i>
 		<t>cort:ar</t>
@@ -2005,7 +2005,7 @@
 	<v>
 		<i>acocear</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>kick with the hind legs</en></xr></v>
 	<v>
 		<i>acocharse</i>
 		<t>ach:ocharse</t>
@@ -2307,7 +2307,7 @@
 	<v>
 		<i>acordelar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>measure with a cord</en></xr></v>
 	<v>
 		<i>acordonar</i>
 		<t>cort:ar</t>
@@ -2423,7 +2423,7 @@
 	<v>
 		<i>acoyundar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>yoke</en></xr></v>
 	<v>
 		<i>acoyuntar</i>
 		<t>cort:ar</t>
@@ -2455,11 +2455,11 @@
 	<v>
 		<i>acreer</i>
 		<t>cre:er</t>
-	</v>
+	<xr><en>believe</en></xr></v>
 	<v>
 		<i>acrianzar</i>
 		<t>ca:zar</t>
-	</v>
+	<xr><en>rear; bring up</en></xr></v>
 	<v>
 		<i>acribar</i>
 		<t>cort:ar</t>
@@ -2547,7 +2547,7 @@
 	<v>
 		<i>acuantiar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>quantify</en></xr></v>
 	<v>
 		<i>acuartelar</i>
 		<t>cort:ar</t>
@@ -2625,7 +2625,7 @@
 	<v>
 		<i>acular</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>back up; reverse</en></xr></v>
 	<v>
 		<i>acullicar</i>
 		<t>cort:ar</t>
@@ -2699,7 +2699,7 @@
 	<v>
 		<i>adamar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>adore; love passionately</en></xr></v>
 	<v>
 		<i>adanlascar</i>
 		<t>sa:car</t>
@@ -2732,7 +2732,7 @@
 	<v>
 		<i>adecenar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>group into tens</en></xr></v>
 	<v>
 		<i>adecentar</i>
 		<t>cort:ar</t>
@@ -3230,7 +3230,7 @@
 	<v>
 		<i>afelpar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>give a plush finish</en></xr></v>
 	<v>
 		<i>afeminar</i>
 		<t>cort:ar</t>
@@ -3339,11 +3339,11 @@
 	<v>
 		<i>afistular</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>become fistulous; form a fistula</en></xr></v>
 	<v>
 		<i>aflautar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>make sound like a flute</en></xr></v>
 	<v>
 		<i>afligir</i>
 		<t>afli:gir</t>
@@ -3368,11 +3368,11 @@
 	<v>
 		<i>afofar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>fluff up</en></xr></v>
 	<v>
 		<i>afogarar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>suffocate; drown</en></xr></v>
 	<v>
 		<i>afollar</i>
 		<t>ac:ollar</t>
@@ -3560,7 +3560,7 @@
 	<v>
 		<i>agarrochar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>wound with a goad</en></xr></v>
 	<v>
 		<i>agarrotar</i>
 		<t>cort:ar</t>
@@ -3592,7 +3592,7 @@
 	<v>
 		<i>agauchar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>make gaucho-like; adopt gaucho customs</en></xr></v>
 	<v>
 		<i>agavillar</i>
 		<t>cort:ar</t>
@@ -3652,7 +3652,7 @@
 	<v>
 		<i>agitanar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>make Gypsy-like; become Gypsy-like</en></xr></v>
 	<v>
 		<i>agitar</i>
 		<t>cort:ar</t>
@@ -3847,7 +3847,7 @@
 	<v>
 		<i>aguachar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>water excessively; make watery</en></xr></v>
 	<v>
 		<i>aguachinar</i>
 		<t>cort:ar</t>
@@ -3858,7 +3858,7 @@
 	<v>
 		<i>aguadar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>water down; dilute</en></xr></v>
 	<v>
 		<i>aguaitar</i>
 		<t>cort:ar</t>
@@ -3904,7 +3904,7 @@
 	<v>
 		<i>aguazar</i>
 		<t>ca:zar</t>
-	</v>
+	<xr><en>flood; become waterlogged</en></xr></v>
 	<v>
 		<i>agudizar</i>
 		<t>ca:zar</t>
@@ -3978,7 +3978,7 @@
 	<v>
 		<i>ahechar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>winnow; sift</en></xr></v>
 	<v>
 		<i>ahelear</i>
 		<t>cort:ar</t>
@@ -4031,7 +4031,7 @@
 	<v>
 		<i>ahitar</i>
 		<t>ah:itar</t>
-	</v>
+	<xr><en>overfeed; satiate; cause indigestion</en></xr></v>
 	<v>
 		<i>ahocicar</i>
 		<t>sa:car</t>
@@ -4252,7 +4252,7 @@
 	<v>
 		<i>ajobar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>carry on one's back</en></xr></v>
 	<v>
 		<i>ajorar</i>
 		<t>cort:ar</t>
@@ -4284,7 +4284,7 @@
 	<v>
 		<i>ajuglarar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>turn into a minstrel; become a minstrel</en></xr></v>
 	<v>
 		<i>ajuiciar</i>
 		<t>cort:ar</t>
@@ -4386,7 +4386,7 @@
 	<v>
 		<i>alampar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>crave; yearn for</en></xr></v>
 	<v>
 		<i>alancear</i>
 		<t>cort:ar</t>
@@ -4432,7 +4432,7 @@
 	<v>
 		<i>alastrar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>ballast</en></xr></v>
 	<v>
 		<i>albardar</i>
 		<t>cort:ar</t>
@@ -4464,7 +4464,7 @@
 	<v>
 		<i>albeldar</i>
 		<t>ab:eldar</t>
-	</v>
+	<xr><en>winnow</en></xr></v>
 	<v>
 		<i>albergar</i>
 		<t>pag:ar</t>
@@ -4566,7 +4566,7 @@
 	<v>
 		<i>alcorzar</i>
 		<t>ca:zar</t>
-	</v>
+	<xr><en>shorten; take a shortcut</en></xr></v>
 	<v>
 		<i>aldabear</i>
 		<t>cort:ar</t>
@@ -4612,7 +4612,7 @@
 	<v>
 		<i>alechugar</i>
 		<t>pag:ar</t>
-	</v>
+	<xr><en>wrinkle; crumple</en></xr></v>
 	<v>
 		<i>alegamar</i>
 		<t>cort:ar</t>
@@ -4701,7 +4701,7 @@
 	<v>
 		<i>aleudar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>leaven; rise</en></xr></v>
 	<v>
 		<i>alfabetizar</i>
 		<t>ca:zar</t>
@@ -4761,7 +4761,7 @@
 	<v>
 		<i>algaliar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>scent with civet</en></xr></v>
 	<v>
 		<i>algodonar</i>
 		<t>cort:ar</t>
@@ -4828,7 +4828,7 @@
 	<v>
 		<i>alijarar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>unload cargo</en></xr></v>
 	<v>
 		<i>alimentar</i>
 		<t>cort:ar</t>
@@ -4916,11 +4916,11 @@
 	<v>
 		<i>aljofarar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>adorn with small pearls</en></xr></v>
 	<v>
 		<i>aljofifar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>scrub (a floor)</en></xr></v>
 	<v>
 		<i>allanar</i>
 		<t>cort:ar</t>
@@ -4952,15 +4952,15 @@
 	<v>
 		<i>almadiar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>raft timber down a river</en></xr></v>
 	<v>
 		<i>almagrar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>paint with red ochre</en></xr></v>
 	<v>
 		<i>almarbatar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>tie up</en></xr></v>
 	<v>
 		<i>almenar</i>
 		<t>cort:ar</t>
@@ -4978,7 +4978,7 @@
 	<v>
 		<i>almiarar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>stack hay</en></xr></v>
 	<v>
 		<i>almibarar</i>
 		<t>cort:ar</t>
@@ -5017,7 +5017,7 @@
 	<v>
 		<i>almohazar</i>
 		<t>ca:zar</t>
-	</v>
+	<xr><en>curry (a horse)</en></xr></v>
 	<v>
 		<i>almonedar</i>
 		<t>cort:ar</t>
@@ -5042,7 +5042,7 @@
 	<v>
 		<i>alobar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>form into lobes</en></xr></v>
 	<v>
 		<i>alocar</i>
 		<t>sa:car</t>
@@ -5151,7 +5151,7 @@
 	<v>
 		<i>altivar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>raise; increase</en></xr></v>
 	<v>
 		<i>altivecer</i>
 		<t>cono:cer</t>
@@ -5204,7 +5204,7 @@
 	<v>
 		<i>alustrar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>polish; make shiny</en></xr></v>
 	<v>
 		<i>aluzar</i>
 		<t>ca:zar</t>
@@ -5215,7 +5215,7 @@
 	<v>
 		<i>alzaprimar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>lever up</en></xr></v>
 	<v>
 		<i>alzar</i>
 		<t>ca:zar</t>
@@ -5307,7 +5307,7 @@
 	<v>
 		<i>amajadar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>pen livestock</en></xr></v>
 	<v>
 		<i>amajanar</i>
 		<t>cort:ar</t>
@@ -5315,7 +5315,7 @@
 	<v>
 		<i>amalayar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>wish for; desire</en></xr></v>
 	<v>
 		<i>amalgamar</i>
 		<t>cort:ar</t>
@@ -5375,7 +5375,7 @@
 	<v>
 		<i>amangualar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>join forces; conspire</en></xr></v>
 	<v>
 		<i>amanojar</i>
 		<t>cort:ar</t>
@@ -5421,7 +5421,7 @@
 	<v>
 		<i>amarar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>land on water</en></xr></v>
 	<v>
 		<i>amarchantarse</i>
 		<t>amarch:antarse</t>
@@ -5488,7 +5488,7 @@
 	<v>
 		<i>amaromar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>secure with a rope</en></xr></v>
 	<v>
 		<i>amarrar</i>
 		<t>cort:ar</t>
@@ -5527,7 +5527,7 @@
 	<v>
 		<i>amayorazgar</i>
 		<t>pag:ar</t>
-	</v>
+	<xr><en>entail property</en></xr></v>
 	<v>
 		<i>amañar</i>
 		<t>cort:ar</t>
@@ -5545,7 +5545,7 @@
 	<v>
 		<i>ambiciar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>covet; aspire to</en></xr></v>
 	<v>
 		<i>ambicionar</i>
 		<t>cort:ar</t>
@@ -5605,7 +5605,7 @@
 	<v>
 		<i>amelgar</i>
 		<t>pag:ar</t>
-	</v>
+	<xr><en>mark out strips in a field</en></xr></v>
 	<v>
 		<i>amellar</i>
 		<t>cort:ar</t>
@@ -5750,7 +5750,7 @@
 	<v>
 		<i>amohecer</i>
 		<t>cono:cer</t>
-	</v>
+	<xr><en>become moldy</en></xr></v>
 	<v>
 		<i>amohinar</i>
 		<t>amait:inar</t>
@@ -6024,7 +6024,7 @@
 	<v>
 		<i>amuelar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>grind</en></xr></v>
 	<v>
 		<i>amuermar</i>
 		<t>cort:ar</t>
@@ -6035,7 +6035,7 @@
 	<v>
 		<i>amugronar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>propagate (a vine) by layering</en></xr></v>
 	<v>
 		<i>amular</i>
 		<t>cort:ar</t>
@@ -6046,7 +6046,7 @@
 	<v>
 		<i>amunicionar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>supply with ammunition</en></xr></v>
 	<v>
 		<i>amurallar</i>
 		<t>cort:ar</t>
@@ -6106,7 +6106,7 @@
 	<v>
 		<i>amustiar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>wither; wilt</en></xr></v>
 	<v>
 		<i>amuñuñar</i>
 		<t>cort:ar</t>
@@ -6355,7 +6355,7 @@
 	<v>
 		<i>anisar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>flavor with anise</en></xr></v>
 	<v>
 		<i>aniñarse</i>
 		<t>amurr:iñarse</t>
@@ -6387,7 +6387,7 @@
 	<v>
 		<i>anquear</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>sway its hindquarters</en></xr></v>
 	<v>
 		<i>anquilosar</i>
 		<t>cort:ar</t>
@@ -6598,7 +6598,7 @@
 	<v>
 		<i>apabilar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>fit with a wick</en></xr></v>
 	<v>
 		<i>apabullar</i>
 		<t>cort:ar</t>
@@ -6616,7 +6616,7 @@
 	<v>
 		<i>apacer</i>
 		<t>cono:cer</t>
-	</v>
+	<xr><en>graze</en></xr></v>
 	<v>
 		<i>apachar</i>
 		<t>cort:ar</t>
@@ -6683,7 +6683,7 @@
 	<v>
 		<i>apandar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>steal; take</en></xr></v>
 	<v>
 		<i>apandillar</i>
 		<t>cort:ar</t>
@@ -7125,7 +7125,7 @@
 	<v>
 		<i>apimplarse</i>
 		<t>ap:implarse</t>
-	</v>
+	<xr><en>get drunk</en></xr></v>
 	<v>
 		<i>apimpollarse</i>
 		<t>acri:ollarse</t>
@@ -7308,7 +7308,7 @@
 	<v>
 		<i>apolismar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>bruise; crush</en></xr></v>
 	<v>
 		<i>apoltronarse</i>
 		<t>abrib:onarse</t>
@@ -7589,7 +7589,7 @@
 	<v>
 		<i>apropincuar</i>
 		<t>act:uar</t>
-	</v>
+	<xr><en>approach; draw near</en></xr></v>
 	<v>
 		<i>aprovechar</i>
 		<t>cort:ar</t>
@@ -7698,7 +7698,7 @@
 	<v>
 		<i>aqueresar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>infest with maggots</en></xr></v>
 	<v>
 		<i>aquietar</i>
 		<t>cort:ar</t>
@@ -7716,7 +7716,7 @@
 	<v>
 		<i>aquistar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>acquire</en></xr></v>
 	<v>
 		<i>arabizar</i>
 		<t>ca:zar</t>
@@ -7797,7 +7797,7 @@
 	<v>
 		<i>arcar</i>
 		<t>sa:car</t>
-	</v>
+	<xr><en>arch; bend into an arc</en></xr></v>
 	<v>
 		<i>archivar</i>
 		<t>cort:ar</t>
@@ -7843,7 +7843,7 @@
 	<v>
 		<i>arencar</i>
 		<t>sa:car</t>
-	</v>
+	<xr><en>cure herring</en></xr></v>
 	<v>
 		<i>arengar</i>
 		<t>pag:ar</t>
@@ -7903,11 +7903,11 @@
 	<v>
 		<i>aricar</i>
 		<t>sa:car</t>
-	</v>
+	<xr><en>cultivate between crop rows</en></xr></v>
 	<v>
 		<i>aridecer</i>
 		<t>cono:cer</t>
-	</v>
+	<xr><en>become arid; dry up</en></xr></v>
 	<v>
 		<i>ariscarse</i>
 		<t>ar:iscarse</t>
@@ -8016,7 +8016,7 @@
 	<v>
 		<i>arrabiatar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>tie one animal to another by the tail</en></xr></v>
 	<v>
 		<i>arracimarse</i>
 		<t>arrac:imarse</t>
@@ -8034,7 +8034,7 @@
 	<v>
 		<i>arralar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>thin out; make sparse</en></xr></v>
 	<v>
 		<i>arramblar</i>
 		<t>cort:ar</t>
@@ -8115,7 +8115,7 @@
 	<v>
 		<i>arrebiatar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>tie animals together by their tails</en></xr></v>
 	<v>
 		<i>arrebolar</i>
 		<t>cort:ar</t>
@@ -8189,7 +8189,7 @@
 	<v>
 		<i>arregazar</i>
 		<t>ca:zar</t>
-	</v>
+	<xr><en>hitch up (clothing); gather up (skirts)</en></xr></v>
 	<v>
 		<i>arreglar</i>
 		<t>cort:ar</t>
@@ -8306,7 +8306,7 @@
 	<v>
 		<i>arrequintar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>tighten; cinch</en></xr></v>
 	<v>
 		<i>arrestar</i>
 		<t>cort:ar</t>
@@ -8324,7 +8324,7 @@
 	<v>
 		<i>arrezagar</i>
 		<t>pag:ar</t>
-	</v>
+	<xr><en>hitch up (one’s clothing)</en></xr></v>
 	<v>
 		<i>arriar</i>
 		<t>gu:iar</t>
@@ -8419,7 +8419,7 @@
 	<v>
 		<i>arrodrigonar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>stake (plants); support with stakes</en></xr></v>
 	<v>
 		<i>arrogar</i>
 		<t>pag:ar</t>
@@ -8444,7 +8444,7 @@
 	<v>
 		<i>arromadizar</i>
 		<t>ca:zar</t>
-	</v>
+	<xr><en>catch a cold</en></xr></v>
 	<v>
 		<i>arromanzar</i>
 		<t>ca:zar</t>
@@ -8469,7 +8469,7 @@
 	<v>
 		<i>arronzar</i>
 		<t>ca:zar</t>
-	</v>
+	<xr><en>drift to leeward</en></xr></v>
 	<v>
 		<i>arropar</i>
 		<t>cort:ar</t>
@@ -8568,7 +8568,7 @@
 	<v>
 		<i>artesonar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>ornament with coffers</en></xr></v>
 	<v>
 		<i>articular</i>
 		<t>cort:ar</t>
@@ -8600,7 +8600,7 @@
 	<v>
 		<i>asacar</i>
 		<t>sa:car</t>
-	</v>
+	<xr><en>extract; take out</en></xr></v>
 	<v>
 		<i>asaetear</i>
 		<t>cort:ar</t>
@@ -8611,7 +8611,7 @@
 	<v>
 		<i>asainetear</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>make into a farce</en></xr></v>
 	<v>
 		<i>asalariar</i>
 		<t>cort:ar</t>
@@ -8689,7 +8689,7 @@
 	<v>
 		<i>asegundar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>repeat; do again</en></xr></v>
 	<v>
 		<i>asegurar</i>
 		<t>cort:ar</t>
@@ -8770,7 +8770,7 @@
 	<v>
 		<i>asesar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>make sensible; become sensible</en></xr></v>
 	<v>
 		<i>asesinar</i>
 		<t>cort:ar</t>
@@ -8816,7 +8816,7 @@
 	<v>
 		<i>asibilar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>sibilate</en></xr></v>
 	<v>
 		<i>asignar</i>
 		<t>cort:ar</t>
@@ -8855,7 +8855,7 @@
 	<v>
 		<i>asnear</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>bray</en></xr></v>
 	<v>
 		<i>asobarcar</i>
 		<t>sa:car</t>
@@ -8884,7 +8884,7 @@
 	<v>
 		<i>asolanar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>scorch or wither plants in the sun</en></xr></v>
 	<v>
 		<i>asolapar</i>
 		<t>cort:ar</t>
@@ -8902,7 +8902,7 @@
 	<v>
 		<i>asoldadar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>solder; weld</en></xr></v>
 	<v>
 		<i>asoldar</i>
 		<t>as:oldar</t>
@@ -8955,7 +8955,7 @@
 	<v>
 		<i>asorocharse</i>
 		<t>ach:ocharse</t>
-	</v>
+	<xr><en>suffer from altitude sickness</en></xr></v>
 	<v>
 		<i>asotanar</i>
 		<t>cort:ar</t>
@@ -9008,7 +9008,7 @@
 	<v>
 		<i>asperger</i>
 		<t>co:ger</t>
-	</v>
+	<xr><en>sprinkle; besprinkle</en></xr></v>
 	<v>
 		<i>asperjar</i>
 		<t>cort:ar</t>
@@ -9019,7 +9019,7 @@
 	<v>
 		<i>aspillerar</i>
 		<t>cort:ar</t>
-	</v>
+	<xr><en>make loopholes in</en></xr></v>
 	<v>
 		<i>aspirar</i>
 		<t>cort:ar</t>
