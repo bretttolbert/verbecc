@@ -23,6 +23,23 @@
     - Defective-verb coverage is incomplete, and existing templates may still
       contain `-` or malformed forms. See [Defective Verbs](./README.md#defective-verbs)
       for language-specific limitations and unsupported inputs.
+  - Machine-learning prediction
+    - Select the highest-scoring template compatible with the language's
+      inflection rules, including Catalan's looser matching. Raise
+      `VerbNotFoundError` if none matches; the reported score remains the
+      selected template's original model score.
+    - Make new training runs reproducible with fixed random seeds and log
+      estimator iteration limits without suppressing convergence warnings.
+      Results may still vary across environments.
+    - Store template mappings and training metadata with cached models.
+      Legacy or mismatched caches are retrained, which may take some time.
+    - Preserve accents in unknown-verb prediction to match the training data;
+      known verbs remain searchable with or without accents.
+    - Train production models on all available verbs and add a
+      [held-out evaluation script](./dev/scripts/README.md#evaluate-verb-models)
+      covering all six languages, rare templates, and incompatible predictions.
+      Singleton templates remain in training and are not evaluated as held-out
+      examples.
   - Auto-translation
     - Added `verb_xml_auto_translate.py` to fill missing English translations using OpenAI.
     - Added language selection, dry runs, request pacing, retries, error logging, and model-aware settings. Existing translations and XML formatting are preserved.
@@ -31,8 +48,10 @@
     - Disabled cspell in main body of all XML files
   - Development and documentation
     - Added a Romanian conjugation comparison script with quiet output and
-      handling of unavailable forms; moved the XML modifier into `dev/scripts`
+      handling of unavailable forms; organized XML tools under `dev/scripts/xml`
       and excluded development scripts from the source distribution.
+    - Separated conjugare.ro extraction from comparison and display individual
+      inflections in a table with verbecc first and the external source second.
     - Added a quick start, French JSON example, and reorganized language examples
       and defective-verb documentation in the README.
     - Added regression tests for the conjugation fixes and complete current

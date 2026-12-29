@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from dev.scripts import evaluate_verb_models
+from dev.scripts.ml import evaluate_verb_models
 from verbecc.core.defs.types.lang_code import LangCodeISO639_1 as Lang
 
 

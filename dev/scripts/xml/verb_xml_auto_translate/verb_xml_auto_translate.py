@@ -27,7 +27,7 @@ else:
     from verb_xml_state import VerbState
 
 logger = logging.getLogger(__name__)
-VERBS_DIR = Path(__file__).resolve().parents[2] / "src/verbecc/data/xml/verbs"
+VERBS_DIR = Path(__file__).resolve().parents[4] / "src/verbecc/data/xml/verbs"
 API_URL = "https://api.openai.com/v1/chat/completions"
 LANGUAGES = {str(code): name for code, name in SUPPORTED_LANGUAGES.items()}
 TEMPERATURE_MODELS = frozenset(

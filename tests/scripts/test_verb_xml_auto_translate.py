@@ -12,7 +12,7 @@ from xml.etree import ElementTree
 
 import pytest
 
-from dev.scripts import verb_xml_auto_translate as script
+from dev.scripts.xml.verb_xml_auto_translate import verb_xml_auto_translate as script
 
 
 class FakeTranslator(script.Translator):
@@ -27,8 +27,8 @@ class FakeTranslator(script.Translator):
 @pytest.mark.parametrize(
     "command",
     [
-        ["dev/scripts/verb_xml_auto_translate.py"],
-        ["-m", "dev.scripts.verb_xml_auto_translate"],
+        ["dev/scripts/xml/verb_xml_auto_translate/verb_xml_auto_translate.py"],
+        ["-m", "dev.scripts.xml.verb_xml_auto_translate.verb_xml_auto_translate"],
     ],
 )
 def test_cli_runs_as_script_and_module(command: list[str]) -> None:
@@ -41,6 +41,12 @@ def test_cli_runs_as_script_and_module(command: list[str]) -> None:
         check=True,
     )
     assert "Verb translation finished" in result.stderr
+
+
+def test_verb_data_directory_is_resolved_from_new_script_location() -> None:
+    root = Path(__file__).resolve().parents[2]
+    assert script.VERBS_DIR == root / "src/verbecc/data/xml/verbs"
+    assert (script.VERBS_DIR / "verbs-fr.xml").is_file()
 
 
 def test_process_file_preserves_xml_and_fills_empty_elements(
@@ -101,7 +107,7 @@ import io
 import json
 import sys
 from pathlib import Path
-from dev.scripts import verb_xml_auto_translate as script
+from dev.scripts.xml.verb_xml_auto_translate import verb_xml_auto_translate as script
 
 script.VERBS_DIR = Path(sys.argv[1])
 def fake_open(request, timeout):

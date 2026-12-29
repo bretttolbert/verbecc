@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 from lxml import etree
 
-from dev.scripts import xml_modifier
+from dev.scripts.xml import xml_modifier
 from verbecc.core.utils.xml_utils import xml_element_to_string
 
 """

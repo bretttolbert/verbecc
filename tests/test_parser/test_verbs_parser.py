@@ -61,6 +61,7 @@ def test_french_translation_parsing(tmp_path: Path, monkeypatch: pytest.MonkeyPa
         return tmp_path
 
     monkeypatch.setattr(verbs_parser, "files", resource_files)
+    monkeypatch.setattr("verbecc.core.defs.types.data.verbs.config.ENABLE_ML_PREDICTION", False)
     verbs = VerbsParser(Lang.fr).parse()
     assert verbs.find_verb_by_infinitive("accastiller").translation_en == ""
     assert verbs.find_verb_by_infinitive("abaisser").translation_en == "lower"

@@ -1,7 +1,8 @@
 # Scripts
 
 These scripts are for development purposes only and are excluded from the
-verbecc package and source distribution.
+verbecc package and source distribution. XML tools are under
+[`dev/scripts/xml`](xml).
 
 From the repository root, install the project with its `dev` optional
 dependencies:
@@ -16,7 +17,7 @@ for details. Run the examples below from the repository root.
 ## Evaluate verb models
 
 ```bash
-uv run --locked --extra dev python dev/scripts/evaluate_verb_models.py
+uv run --locked --extra dev python dev/scripts/ml/evaluate_verb_models.py
 ```
 
 Use `--lang fr` to evaluate one language. The script trains separate,
@@ -29,25 +30,29 @@ class. The evaluation does not measure singleton-template generalization.
 
 ## Romanian conjugation comparison
 
-[`test_conjugare_ro.py`](test_conjugare_ro.py) compares a Romanian infinitive
-with its matching variant on conjugare.ro:
+[`compare_verbecc_conjugation_with_externals.py`](external/compare_verbecc_conjugation_with_externals.py)
+compares a Romanian infinitive with its matching variant on conjugare.ro.
+The [extractor](external/external_conjugator_extractors/conjugare_ro.py) handles
+the site lookup and parsing separately:
 
 ```bash
-uv run --locked --extra dev python dev/scripts/test_conjugare_ro.py dogori
+uv run --locked --extra dev python dev/scripts/external/compare_verbecc_conjugation_with_externals.py dogori
 ```
 
 Add `-q` (or `--quiet`) to omit matches and slots missing from conjugare.ro.
 The summary and exit status still count all differences, including omitted slots.
 
-Provide the infinitive without `a`. The script requires network access and reports
-forms and missing slots on either side. A `-` from conjugare.ro denotes an
-unavailable form, not a conjugation. Romanian cedilla and comma-below spellings
-are treated as equivalent. Exit status is 0 if all slots match, 1 if any differ,
-and 2 for lookup or parsing errors.
+Provide the infinitive without `a`. The script requires network access. Its
+table puts verbecc first and conjugare.ro second, with one inflection per row;
+additional columns identify the mood, tense, person, and whether the row
+matches. Missing forms are shown explicitly. A `-` from conjugare.ro denotes
+an unavailable form, not a conjugation. Romanian cedilla and comma-below
+spellings are treated as equivalent. Exit status is 0 if all slots match, 1 if
+any differ, and 2 for lookup or parsing errors.
 
 ## XML modifier
 
-[`xml_modifier.py`](xml_modifier.py) provides functions for batch editing
+[`xml_modifier.py`](xml/xml_modifier.py) provides functions for batch editing
 conjugation XML, including removing moods, tenses, or selected elements.
 It has no command-line entry point; import its functions and supply input and
 output paths. For example, to preview removal of the second `<p>` element from
@@ -56,7 +61,7 @@ Spanish infinitive and gerund templates:
 ```bash
 uv run --locked --extra dev python - <<'PY'
 from pathlib import Path
-from dev.scripts.xml_modifier import do_spanish_mods
+from dev.scripts.xml.xml_modifier import do_spanish_mods
 
 do_spanish_mods(
     Path("src/verbecc/data/xml/conjugations/conjugations-es.xml"),
@@ -73,12 +78,12 @@ helpers are in [`tests/scripts/test_xml_modifier.py`](../../tests/scripts/test_x
 
 ## Translate verb XML
 
-[`verb_xml_auto_translate.py`](verb_xml_auto_translate.py) fills missing
+[`verb_xml_auto_translate.py`](xml/verb_xml_auto_translate/verb_xml_auto_translate.py) fills missing
 English translations using the OpenAI API. Set `OPENAI_API_KEY` (or
 `LLM_API_KEY`), then run, for example:
 
 ```bash
-uv run --locked --extra dev python dev/scripts/verb_xml_auto_translate.py --lang fr --count 5 --sleep 5 --dry-run
+uv run --locked --extra dev python dev/scripts/xml/verb_xml_auto_translate/verb_xml_auto_translate.py --lang fr --count 5 --sleep 5 --dry-run
 ```
 
 Omit `--lang` to process all supported languages, and omit `--count` for no
