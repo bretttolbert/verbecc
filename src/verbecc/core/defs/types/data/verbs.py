@@ -56,19 +56,19 @@ class Verbs:
         i = bisect_left(self.infinitives, query)
         if i != len(self.infinitives) and self.infinitives[i] == query:
             return self._verbs[i]
-        query = string_utils.strip_accents(infinitive.lower())
+        query_no_accents = string_utils.strip_accents(query)
 
-        i = bisect_left(self.infinitives_no_accents, query)
+        i = bisect_left(self.infinitives_no_accents, query_no_accents)
         if (
             i != len(self.infinitives_no_accents)
-            and self.infinitives_no_accents[i] == query
+            and self.infinitives_no_accents[i] == query_no_accents
         ):
             return self._verbs_no_accents[i]
         if config.ENABLE_ML_PREDICTION and self.template_predictor is not None:
             template, pred_score = self.template_predictor.predict(
-                query, infinitive.lower(), stem_for_template
+                query, stem_for_template=stem_for_template
             )
-            ret = Verb(infinitive.lower(), template, translation_en="")
+            ret = Verb(query, template, translation_en="")
             ret.predicted = True
             ret.pred_score = pred_score
             return ret

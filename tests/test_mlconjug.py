@@ -327,6 +327,47 @@ def test_prediction_checks_original_infinitive_not_stripped_query(
         verbs.find_verb_by_infinitive("bréttre")
 
 
+@pytest.mark.parametrize(
+    ("infinitive", "expected"),
+    [("ÉXOTISER", "éxotiser"), ("EXOTISER", "exotiser")],
+)
+def test_unknown_verb_prediction_preserves_accents(
+    mock_prediction_model: None,
+    monkeypatch: pytest.MonkeyPatch,
+    infinitive: str,
+    expected: str,
+) -> None:
+    verbs = Verbs(
+        Lang.fr,
+        [Verb("aimer", "aim:er"), Verb("finir", "fin:ir"), Verb("parler", "parl:er")],
+    )
+    assert verbs.template_predictor is not None
+    inputs: list[str] = []
+
+    def predict_proba(words: list[str]) -> np.ndarray:
+        inputs.extend(words)
+        return np.array([[0.1, 0.7, 0.2]])
+
+    monkeypatch.setattr(verbs.template_predictor.model.pipeline, "predict_proba", predict_proba)
+    result = verbs.find_verb_by_infinitive(infinitive)
+    assert inputs == [expected]
+    assert result.infinitive == expected
+    assert result.predicted
+
+
+@pytest.mark.parametrize("infinitive", ["ÊTRE", "ETRE"])
+def test_known_verb_lookup_still_ignores_accents_before_prediction(
+    mock_prediction_model: None, infinitive: str
+) -> None:
+    verbs = Verbs(
+        Lang.fr,
+        [Verb("aimer", "aim:er"), Verb("finir", "fin:ir"), Verb("être", "êt:re")],
+    )
+    result = verbs.find_verb_by_infinitive(infinitive)
+    assert result.infinitive == "être"
+    assert not result.predicted
+
+
 def test_inflector_filters_with_its_own_stem_rules(
     mock_prediction_model: None, monkeypatch: pytest.MonkeyPatch
 ) -> None:
