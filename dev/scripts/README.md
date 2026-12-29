@@ -110,6 +110,26 @@ The [Translate verb XML agent](../../.github/agents/translate-verb-xml.agent.md)
 runs the translator for each supported language and commits each changed XML
 file separately.
 
+The [translation agentic workflow](../../.github/workflows/translate-verb-xml.md)
+runs weekly on Monday at 06:37 UTC and can also be started from the Actions
+tab. Its preparation step runs and validates each language separately, with a
+45-minute limit per language, and commits saved progress. The agent reviews
+those commits and proposes them in a draft pull request. A timeout or nonzero
+script exit leaves that language incomplete. The workflow skips translation
+while its earlier draft pull request is open; merge or close it before the
+next run. Runs can incur OpenAI API and Copilot charges.
+
+The workflow requires GitHub Actions repository secrets named
+`OPENAI_API_KEY` and `COPILOT_GITHUB_TOKEN`; an Agents secret alone is not
+available to GitHub Actions. The latter must be a fine-grained personal access
+token with account-level Copilot Requests read permission. Enable GitHub
+Actions and allow it to create pull requests in the repository settings.
+The OpenAI key is passed to the trusted preparation step, not the agent
+sandbox. That step executes repository code and installs locked dependencies
+outside the agent firewall, so changes to it and its dependencies require review.
+The workflow's PRs do not trigger CI by default; run checks separately before
+merging. See the [gh-aw authentication documentation](https://github.github.com/gh-aw/reference/auth/).
+
 Omit `--lang` to process all supported languages, and omit `--count` for no
 limit. Failed verbs count toward `--count`. `--dry-run` still makes paid API
 requests but does not modify files.
