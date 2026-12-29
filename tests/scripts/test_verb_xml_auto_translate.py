@@ -24,6 +24,25 @@ class FakeTranslator(script.Translator):
         return "go & see"
 
 
+@pytest.mark.parametrize(
+    "command",
+    [
+        ["dev/scripts/verb_xml_auto_translate.py"],
+        ["-m", "dev.scripts.verb_xml_auto_translate"],
+    ],
+)
+def test_cli_runs_as_script_and_module(command: list[str]) -> None:
+    root = Path(__file__).resolve().parents[2]
+    result = subprocess.run(
+        [sys.executable, *command, "--count", "0"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert "Verb translation finished" in result.stderr
+
+
 def test_process_file_preserves_xml_and_fills_empty_elements(
     tmp_path: Path, caplog: pytest.LogCaptureFixture, monkeypatch: pytest.MonkeyPatch
 ) -> None:

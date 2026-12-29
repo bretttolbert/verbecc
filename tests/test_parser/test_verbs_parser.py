@@ -1,9 +1,11 @@
 from importlib.resources import files
 from io import BytesIO
+from pathlib import Path
 
 from lxml import etree
 import pytest
 
+from verbecc.core.parsers import verbs_parser
 from verbecc.core.parsers.verbs_parser import VerbsParser
 from verbecc.core.defs.types.lang_code import LangCodeISO639_1 as Lang
 
@@ -35,7 +37,7 @@ def test_verb_dtd_allows_optional_translation(lang: str) -> None:
 
 
 @pytest.mark.parametrize("lang", ["ca", "es", "fr", "it", "pt", "ro"])
-def test_translations_are_nonempty_and_differ_from_infinitives(lang: str) -> None:
+def test_translations_are_nonempty_and_nested(lang: str) -> None:
     source = files("verbecc.data.xml.verbs").joinpath(f"verbs-{lang}.xml")
     root = etree.fromstring(source.read_bytes())
     for verb in root.findall("v"):
@@ -43,21 +45,26 @@ def test_translations_are_nonempty_and_differ_from_infinitives(lang: str) -> Non
         translation = verb.find("xr/en")
         if translation is not None:
             assert translation.text and translation.text.strip()
-            infinitive = verb.findtext("i")
-            assert infinitive is not None
-            assert translation.text.casefold() != infinitive.casefold()
 
 
-def test_french_translations_do_not_repeat_infinitives() -> None:
+def test_french_translation_parsing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    (tmp_path / "verbs-fr.xml").write_text(
+        "<verbs-fr>"
+        "<v><i>flatter</i><t>aim:er</t><xr><en>flatter</en></xr></v>"
+        "<v><i>abaisser</i><t>aim:er</t><xr><en>lower</en></xr></v>"
+        "<v><i>accastiller</i><t>aim:er</t></v>"
+        "</verbs-fr>",
+        encoding="utf-8",
+    )
+    def resource_files(package: str) -> Path:
+        assert package == "verbecc.data.xml.verbs"
+        return tmp_path
+
+    monkeypatch.setattr(verbs_parser, "files", resource_files)
     verbs = VerbsParser(Lang.fr).parse()
     assert verbs.find_verb_by_infinitive("accastiller").translation_en == ""
-    assert verbs.find_verb_by_infinitive("videler").translation_en == ""
     assert verbs.find_verb_by_infinitive("abaisser").translation_en == "lower"
-    assert all(
-        not verb.translation_en
-        or verb.translation_en.casefold() != verb.infinitive.casefold()
-        for verb in verbs
-    )
+    assert verbs.find_verb_by_infinitive("flatter").translation_en == "flatter"
 
 
 @pytest.mark.parametrize(

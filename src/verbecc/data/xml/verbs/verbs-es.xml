@@ -49,747 +49,747 @@
 
 <verbs-es>
 
-<v><i>ababillarse</i>		<t>abab:illarse</t></v>
-<v><i>abacadear</i>		<t>cort:ar</t></v>
-<v><i>abacorar</i>		<t>cort:ar</t></v>
+<v><i>ababillarse</i>		<t>abab:illarse</t><xr><en>become disheveled</en></xr></v>
+<v><i>abacadear</i>		<t>cort:ar</t><xr><en>spell out</en></xr></v>
+<v><i>abacorar</i>		<t>cort:ar</t><xr><en>cover with a cloth</en></xr></v>
 <v><i>abadanar</i>		<t>cort:ar</t></v>
-<v><i>abadernar</i>		<t>cort:ar</t></v>
-<v><i>abajar</i>		<t>cort:ar</t></v>
-<v><i>abalallar</i>		<t>cort:ar</t></v>
-<v><i>abalanzar</i>		<t>ca:zar</t></v>
+<v><i>abadernar</i>		<t>cort:ar</t><xr><en>border</en></xr></v>
+<v><i>abajar</i>		<t>cort:ar</t><xr><en>lower; go down</en></xr></v>
+<v><i>abalallar</i>		<t>cort:ar</t><xr><en>make a fuss</en></xr></v>
+<v><i>abalanzar</i>		<t>ca:zar</t><xr><en>lunge; pounce</en></xr></v>
 <v><i>abalar</i>		<t>cort:ar</t></v>
-<v><i>abalaustrar</i>		<t>cort:ar</t></v>
+<v><i>abalaustrar</i>		<t>cort:ar</t><xr><en>balustrade</en></xr></v>
 <v><i>abaldesar</i>		<t>cort:ar</t></v>
-<v><i>abaldonar</i>		<t>cort:ar</t></v>
-<v><i>abalear</i>		<t>cort:ar</t></v>
+<v><i>abaldonar</i>		<t>cort:ar</t><xr><en>abandon</en></xr></v>
+<v><i>abalear</i>		<t>cort:ar</t><xr><en>shoot</en></xr></v>
 <v><i>abaliar</i>		<t>gu:iar</t></v>
-<v><i>abalienar</i>		<t>cort:ar</t></v>
-<v><i>abalizar</i>		<t>ca:zar</t></v>
-<v><i>aballar</i>		<t>cort:ar</t></v>
-<v><i>aballestar</i>		<t>cort:ar</t></v>
+<v><i>abalienar</i>		<t>cort:ar</t><xr><en>alienate; transfer ownership</en></xr></v>
+<v><i>abalizar</i>		<t>ca:zar</t><xr><en>make a railing</en></xr></v>
+<v><i>aballar</i>		<t>cort:ar</t><xr><en>shake</en></xr></v>
+<v><i>aballestar</i>		<t>cort:ar</t><xr><en>ball up</en></xr></v>
 <v><i>abaluartar</i>		<t>cort:ar</t></v>
-<v><i>abanar</i>		<t>cort:ar</t></v>
-<v><i>abancalar</i>		<t>cort:ar</t></v>
-<v><i>abancuchar</i>		<t>cort:ar</t></v>
-<v><i>abandalizar</i>		<t>ca:zar</t></v>
-<v><i>abanderar</i>		<t>cort:ar</t></v>
-<v><i>abanderizar</i>		<t>ca:zar</t></v>
-<v><i>abandonar</i>		<t>cort:ar</t></v>
-<v><i>abanear</i>		<t>cort:ar</t></v>
-<v><i>abangar</i>		<t>pag:ar</t></v>
-<v><i>abanicar</i>		<t>sa:car</t></v>
+<v><i>abanar</i>		<t>cort:ar</t><xr><en>fan</en></xr></v>
+<v><i>abancalar</i>		<t>cort:ar</t><xr><en>support</en></xr></v>
+<v><i>abancuchar</i>		<t>cort:ar</t><xr><en>bend</en></xr></v>
+<v><i>abandalizar</i>		<t>ca:zar</t><xr><en>abandon</en></xr></v>
+<v><i>abanderar</i>		<t>cort:ar</t><xr><en>champion; endorse</en></xr></v>
+<v><i>abanderizar</i>		<t>ca:zar</t><xr><en>flag</en></xr></v>
+<v><i>abandonar</i>		<t>cort:ar</t><xr><en>abandon</en></xr></v>
+<v><i>abanear</i>		<t>cort:ar</t><xr><en>wave</en></xr></v>
+<v><i>abangar</i>		<t>pag:ar</t><xr><en>stretch out</en></xr></v>
+<v><i>abanicar</i>		<t>sa:car</t><xr><en>fan</en></xr></v>
 <v><i>abantar</i>		<t>cort:ar</t></v>
-<v><i>abarajar</i>		<t>cort:ar</t></v>
-<v><i>abaratar</i>		<t>cort:ar</t></v>
-<v><i>abarañar</i>		<t>cort:ar</t></v>
+<v><i>abarajar</i>		<t>cort:ar</t><xr><en>shuffle</en></xr></v>
+<v><i>abaratar</i>		<t>cort:ar</t><xr><en>reduce the price</en></xr></v>
+<v><i>abarañar</i>		<t>cort:ar</t><xr><en>cover with a blanket</en></xr></v>
 <v><i>abarbar</i>		<t>cort:ar</t></v>
-<v><i>abarbechar</i>		<t>cort:ar</t></v>
+<v><i>abarbechar</i>		<t>cort:ar</t><xr><en>harvest</en></xr></v>
 <v><i>abarbetar</i>		<t>cort:ar</t></v>
-<v><i>abarcar</i>		<t>sa:car</t></v>
+<v><i>abarcar</i>		<t>sa:car</t><xr><en>encompass; cover</en></xr></v>
 <v><i>abarcuzar</i>		<t>ca:zar</t></v>
-<v><i>abarloar</i>		<t>cort:ar</t></v>
-<v><i>abarquillar</i>		<t>cort:ar</t></v>
-<v><i>abarracar</i>		<t>sa:car</t></v>
-<v><i>abarraganarse</i>		<t>abarrag:anarse</t></v>
-<v><i>abarrajar</i>		<t>cort:ar</t></v>
-<v><i>abarrancar</i>		<t>sa:car</t></v>
-<v><i>abarrar</i>		<t>cort:ar</t></v>
+<v><i>abarloar</i>		<t>cort:ar</t><xr><en>moor</en></xr></v>
+<v><i>abarquillar</i>		<t>cort:ar</t><xr><en>arch</en></xr></v>
+<v><i>abarracar</i>		<t>sa:car</t><xr><en>barricade</en></xr></v>
+<v><i>abarraganarse</i>		<t>abarrag:anarse</t><xr><en>become a concubine; live in concubinage</en></xr></v>
+<v><i>abarrajar</i>		<t>cort:ar</t><xr><en>hug tightly; embrace</en></xr></v>
+<v><i>abarrancar</i>		<t>sa:car</t><xr><en>uproot</en></xr></v>
+<v><i>abarrar</i>		<t>cort:ar</t><xr><en>gather</en></xr></v>
 <v><i>abarrenar</i>		<t>cort:ar</t></v>
-<v><i>abarrer</i>		<t>deb:er</t></v>
-<v><i>abarrotar</i>		<t>cort:ar</t></v>
+<v><i>abarrer</i>		<t>deb:er</t><xr><en>sweep</en></xr></v>
+<v><i>abarrotar</i>		<t>cort:ar</t><xr><en>crowd; pack</en></xr></v>
 <v><i>abarse</i>		<t>:abarse</t></v>
-<v><i>abastar</i>		<t>cort:ar</t></v>
-<v><i>abastardar</i>		<t>cort:ar</t></v>
-<v><i>abastarse</i>		<t>ab:astarse</t></v>
-<v><i>abastecer</i>		<t>cono:cer</t></v>
-<v><i>abastionar</i>		<t>cort:ar</t></v>
+<v><i>abastar</i>		<t>cort:ar</t><xr><en>supply</en></xr></v>
+<v><i>abastardar</i>		<t>cort:ar</t><xr><en>bastardize</en></xr></v>
+<v><i>abastarse</i>		<t>ab:astarse</t><xr><en>supply oneself</en></xr></v>
+<v><i>abastecer</i>		<t>cono:cer</t><xr><en>supply</en></xr></v>
+<v><i>abastionar</i>		<t>cort:ar</t><xr><en>supply</en></xr></v>
 <v><i>abatanar</i>		<t>cort:ar</t></v>
 <v><i>abatatar</i>		<t>cort:ar</t></v>
-<v><i>abatir</i>		<t>viv:ir</t></v>
-<v><i>abatojar</i>		<t>cort:ar</t></v>
+<v><i>abatir</i>		<t>viv:ir</t><xr><en>knock down; bring down; shoot down</en></xr></v>
+<v><i>abatojar</i>		<t>cort:ar</t><xr><en>cover or wrap up</en></xr></v>
 <v><i>abayuncar</i>		<t>sa:car</t></v>
 <v><i>abañar</i>		<t>cort:ar</t><xr><en>sift</en></xr></v>
-<v><i>abdicar</i>		<t>sa:car</t></v>
-<v><i>abducir</i>		<t>produ:cir</t></v>
-<v><i>abejonear</i>		<t>cort:ar</t></v>
-<v><i>abejorrear</i>		<t>cort:ar</t></v>
+<v><i>abdicar</i>		<t>sa:car</t><xr><en>abdicate</en></xr></v>
+<v><i>abducir</i>		<t>produ:cir</t><xr><en>abduct</en></xr></v>
+<v><i>abejonear</i>		<t>cort:ar</t><xr><en>bee-hive</en></xr></v>
+<v><i>abejorrear</i>		<t>cort:ar</t><xr><en>buzz</en></xr></v>
 <v><i>abeldar</i>		<t>ab:eldar</t></v>
 <v><i>abellacar</i>		<t>sa:car</t></v>
 <v><i>abemolar</i>		<t>cort:ar</t></v>
-<v><i>aberrar</i>		<t>:errar</t></v>
-<v><i>aberrear</i>		<t>cort:ar</t></v>
+<v><i>aberrar</i>		<t>:errar</t><xr><en>deviate; stray</en></xr></v>
+<v><i>aberrear</i>		<t>cort:ar</t><xr><en>stray; wander</en></xr></v>
 <v><i>abestiarse</i>		<t>abest:iarse</t></v>
 <v><i>abestionar</i>		<t>cort:ar</t></v>
-<v><i>abetunar</i>		<t>cort:ar</t></v>
-<v><i>abicharse</i>		<t>ab:icharse</t></v>
+<v><i>abetunar</i>		<t>cort:ar</t><xr><en>polish</en></xr></v>
+<v><i>abicharse</i>		<t>ab:icharse</t><xr><en>become entangled</en></xr></v>
 <v><i>abieldar</i>		<t>cort:ar</t></v>
-<v><i>abigarrar</i>		<t>cort:ar</t></v>
+<v><i>abigarrar</i>		<t>cort:ar</t><xr><en>mix; jumble</en></xr></v>
 <v><i>abijar</i>		<t>cort:ar</t></v>
-<v><i>abinar</i>		<t>cort:ar</t></v>
-<v><i>abisagrar</i>		<t>cort:ar</t></v>
-<v><i>abiselar</i>		<t>cort:ar</t></v>
-<v><i>abismar</i>		<t>cort:ar</t></v>
+<v><i>abinar</i>		<t>cort:ar</t><xr><en>match</en></xr></v>
+<v><i>abisagrar</i>		<t>cort:ar</t><xr><en>hinge</en></xr></v>
+<v><i>abiselar</i>		<t>cort:ar</t><xr><en>open up</en></xr></v>
+<v><i>abismar</i>		<t>cort:ar</t><xr><en>overwhelm; astonish</en></xr></v>
 <v><i>abitar</i>		<t>cort:ar</t></v>
-<v><i>abjurar</i>		<t>cort:ar</t></v>
-<v><i>ablandar</i>		<t>cort:ar</t></v>
-<v><i>ablandecer</i>		<t>cono:cer</t></v>
+<v><i>abjurar</i>		<t>cort:ar</t><xr><en>renounce</en></xr></v>
+<v><i>ablandar</i>		<t>cort:ar</t><xr><en>soften</en></xr></v>
+<v><i>ablandecer</i>		<t>cono:cer</t><xr><en>soften</en></xr></v>
 <v><i>ablaquear</i>		<t>cort:ar</t></v>
 <v><i>ablentar</i>		<t>cort:ar</t></v>
-<v><i>abnegar</i>		<t>r:egar</t></v>
-<v><i>abobar</i>		<t>cort:ar</t></v>
-<v><i>abocadar</i>		<t>cort:ar</t></v>
-<v><i>abocadear</i>		<t>cort:ar</t></v>
-<v><i>abocanar</i>		<t>cort:ar</t></v>
-<v><i>abocar</i>		<t>sa:car</t></v>
-<v><i>abocardar</i>		<t>cort:ar</t></v>
-<v><i>abocarse</i>		<t>ab:ocarse</t></v>
-<v><i>abocetar</i>		<t>cort:ar</t></v>
-<v><i>abochornar</i>		<t>cort:ar</t></v>
-<v><i>abocinar</i>		<t>cort:ar</t></v>
+<v><i>abnegar</i>		<t>r:egar</t><xr><en>deny</en></xr></v>
+<v><i>abobar</i>		<t>cort:ar</t><xr><en>stun; daze</en></xr></v>
+<v><i>abocadar</i>		<t>cort:ar</t><xr><en>lead to</en></xr></v>
+<v><i>abocadear</i>		<t>cort:ar</t><xr><en>advocate</en></xr></v>
+<v><i>abocanar</i>		<t>cort:ar</t><xr><en>make a funnel; narrow</en></xr></v>
+<v><i>abocar</i>		<t>sa:car</t><xr><en>direct; focus</en></xr></v>
+<v><i>abocardar</i>		<t>cort:ar</t><xr><en>taper</en></xr></v>
+<v><i>abocarse</i>		<t>ab:ocarse</t><xr><en>focus</en></xr></v>
+<v><i>abocetar</i>		<t>cort:ar</t><xr><en>sketch</en></xr></v>
+<v><i>abochornar</i>		<t>cort:ar</t><xr><en>embarrass</en></xr></v>
+<v><i>abocinar</i>		<t>cort:ar</t><xr><en>make a fool of</en></xr></v>
 <v><i>abodocarse</i>		<t>ab:ocarse</t></v>
-<v><i>abofarse</i>		<t>ab:ofarse</t></v>
-<v><i>abofetear</i>		<t>cort:ar</t></v>
-<v><i>abogar</i>		<t>pag:ar</t></v>
-<v><i>abolir</i>		<t>viv:ir</t></v>
-<v><i>abollar</i>		<t>cort:ar</t></v>
-<v><i>abollonar</i>		<t>cort:ar</t></v>
-<v><i>abolsarse</i>		<t>ab:olsarse</t></v>
-<v><i>abombar</i>		<t>cort:ar</t></v>
-<v><i>abominar</i>		<t>cort:ar</t></v>
-<v><i>abonanzar</i>		<t>ca:zar</t></v>
-<v><i>abonar</i>		<t>cort:ar</t></v>
-<v><i>aboquillar</i>		<t>cort:ar</t></v>
-<v><i>abordar</i>		<t>cort:ar</t></v>
-<v><i>aborrajar</i>		<t>cort:ar</t></v>
-<v><i>aborrascarse</i>		<t>aborr:ascarse</t></v>
-<v><i>aborrecer</i>		<t>cono:cer</t></v>
-<v><i>aborregarse</i>		<t>aborr:egarse</t></v>
-<v><i>aborricarse</i>		<t>aborr:icarse</t></v>
-<v><i>aborronar</i>		<t>cort:ar</t></v>
-<v><i>aborrugarse</i>		<t>aborr:ugarse</t></v>
-<v><i>abortar</i>		<t>cort:ar</t></v>
-<v><i>aborujar</i>		<t>cort:ar</t></v>
-<v><i>abotagarse</i>		<t>abot:agarse</t></v>
-<v><i>abotargarse</i>		<t>abot:argarse</t></v>
-<v><i>abotonar</i>		<t>cort:ar</t></v>
-<v><i>abovedar</i>		<t>cort:ar</t></v>
-<v><i>aboyar</i>		<t>cort:ar</t></v>
-<v><i>abozalar</i>		<t>cort:ar</t></v>
-<v><i>abracar</i>		<t>sa:car</t></v>
-<v><i>abrasar</i>		<t>cort:ar</t></v>
-<v><i>abravecer</i>		<t>cono:cer</t></v>
-<v><i>abrazar</i>		<t>ca:zar</t></v>
-<v><i>abretonar</i>		<t>cort:ar</t></v>
-<v><i>abrevar</i>		<t>cort:ar</t></v>
-<v><i>abreviar</i>		<t>cort:ar</t></v>
+<v><i>abofarse</i>		<t>ab:ofarse</t><xr><en>slap</en></xr></v>
+<v><i>abofetear</i>		<t>cort:ar</t><xr><en>slap</en></xr></v>
+<v><i>abogar</i>		<t>pag:ar</t><xr><en>advocate; plead</en></xr></v>
+<v><i>abolir</i>		<t>viv:ir</t><xr><en>abolish</en></xr></v>
+<v><i>abollar</i>		<t>cort:ar</t><xr><en>dent</en></xr></v>
+<v><i>abollonar</i>		<t>cort:ar</t><xr><en>dent</en></xr></v>
+<v><i>abolsarse</i>		<t>ab:olsarse</t><xr><en>abolish oneself</en></xr></v>
+<v><i>abombar</i>		<t>cort:ar</t><xr><en>bomb</en></xr></v>
+<v><i>abominar</i>		<t>cort:ar</t><xr><en>abhor</en></xr></v>
+<v><i>abonanzar</i>		<t>ca:zar</t><xr><en>calm down; pacify</en></xr></v>
+<v><i>abonar</i>		<t>cort:ar</t><xr><en>pay; fertilize</en></xr></v>
+<v><i>aboquillar</i>		<t>cort:ar</t><xr><en>edge</en></xr></v>
+<v><i>abordar</i>		<t>cort:ar</t><xr><en>board; tackle</en></xr></v>
+<v><i>aborrajar</i>		<t>cort:ar</t><xr><en>make dull; tire</en></xr></v>
+<v><i>aborrascarse</i>		<t>aborr:ascarse</t><xr><en>become bored</en></xr></v>
+<v><i>aborrecer</i>		<t>cono:cer</t><xr><en>abhor</en></xr></v>
+<v><i>aborregarse</i>		<t>aborr:egarse</t><xr><en>become sheep-like</en></xr></v>
+<v><i>aborricarse</i>		<t>aborr:icarse</t><xr><en>become bitter</en></xr></v>
+<v><i>aborronar</i>		<t>cort:ar</t><xr><en>darken</en></xr></v>
+<v><i>aborrugarse</i>		<t>aborr:ugarse</t><xr><en>become wrinkled</en></xr></v>
+<v><i>abortar</i>		<t>cort:ar</t><xr><en>abort</en></xr></v>
+<v><i>aborujar</i>		<t>cort:ar</t><xr><en>annoy; bother</en></xr></v>
+<v><i>abotagarse</i>		<t>abot:agarse</t><xr><en>become entangled</en></xr></v>
+<v><i>abotargarse</i>		<t>abot:argarse</t><xr><en>swell up; bloat</en></xr></v>
+<v><i>abotonar</i>		<t>cort:ar</t><xr><en>button</en></xr></v>
+<v><i>abovedar</i>		<t>cort:ar</t><xr><en>arch</en></xr></v>
+<v><i>aboyar</i>		<t>cort:ar</t><xr><en>hoot</en></xr></v>
+<v><i>abozalar</i>		<t>cort:ar</t><xr><en>howl</en></xr></v>
+<v><i>abracar</i>		<t>sa:car</t><xr><en>embrace</en></xr></v>
+<v><i>abrasar</i>		<t>cort:ar</t><xr><en>burn; scorch</en></xr></v>
+<v><i>abravecer</i>		<t>cono:cer</t><xr><en>become brave; embolden</en></xr></v>
+<v><i>abrazar</i>		<t>ca:zar</t><xr><en>hug; embrace</en></xr></v>
+<v><i>abretonar</i>		<t>cort:ar</t><xr><en>open up</en></xr></v>
+<v><i>abrevar</i>		<t>cort:ar</t><xr><en>water</en></xr></v>
+<v><i>abreviar</i>		<t>cort:ar</t><xr><en>abbreviate</en></xr></v>
 <v><i>abribonarse</i>		<t>abrib:onarse</t></v>
-<v><i>abrigar</i>		<t>pag:ar</t></v>
-<v><i>abrillantar</i>		<t>cort:ar</t></v>
+<v><i>abrigar</i>		<t>pag:ar</t><xr><en>shelter; wrap up</en></xr></v>
+<v><i>abrillantar</i>		<t>cort:ar</t><xr><en>polish</en></xr></v>
 <v><i>abriolar</i>		<t>cort:ar</t></v>
-<v><i>abrir</i>		<t>ab:rir</t></v>
-<v><i>abrochar</i>		<t>cort:ar</t></v>
-<v><i>abrogar</i>		<t>pag:ar</t></v>
-<v><i>abromarse</i>		<t>abr:omarse</t></v>
-<v><i>abroncar</i>		<t>sa:car</t></v>
-<v><i>abroquelar</i>		<t>cort:ar</t></v>
-<v><i>abrotoñar</i>		<t>cort:ar</t></v>
-<v><i>abrumar</i>		<t>cort:ar</t></v>
-<v><i>abruzarse</i>		<t>abr:uzarse</t></v>
-<v><i>absolver</i>		<t>v:olver</t></v>
-<v><i>absorber</i>		<t>absor:ber</t></v>
+<v><i>abrir</i>		<t>ab:rir</t><xr><en>open</en></xr></v>
+<v><i>abrochar</i>		<t>cort:ar</t><xr><en>fasten</en></xr></v>
+<v><i>abrogar</i>		<t>pag:ar</t><xr><en>repeal</en></xr></v>
+<v><i>abromarse</i>		<t>abr:omarse</t><xr><en>tease</en></xr></v>
+<v><i>abroncar</i>		<t>sa:car</t><xr><en>scold; reprimand</en></xr></v>
+<v><i>abroquelar</i>		<t>cort:ar</t><xr><en>shield</en></xr></v>
+<v><i>abrotoñar</i>		<t>cort:ar</t><xr><en>sprout</en></xr></v>
+<v><i>abrumar</i>		<t>cort:ar</t><xr><en>overwhelm</en></xr></v>
+<v><i>abruzarse</i>		<t>abr:uzarse</t><xr><en>embrace</en></xr></v>
+<v><i>absolver</i>		<t>v:olver</t><xr><en>absolve</en></xr></v>
+<v><i>absorber</i>		<t>absor:ber</t><xr><en>absorb</en></xr></v>
 <v><i>absortar</i>		<t>cort:ar</t></v>
-<v><i>abstener</i>		<t>t:ener</t></v>
-<v><i>absterger</i>		<t>co:ger</t></v>
-<v><i>abstraer</i>		<t>abstra:er</t></v>
-<v><i>abuchear</i>		<t>cort:ar</t></v>
-<v><i>abujardar</i>		<t>cort:ar</t></v>
-<v><i>abulonar</i>		<t>cort:ar</t></v>
-<v><i>abultar</i>		<t>cort:ar</t></v>
-<v><i>abundar</i>		<t>cort:ar</t></v>
-<v><i>aburar</i>		<t>cort:ar</t></v>
-<v><i>aburguesarse</i>		<t>aburgu:esarse</t></v>
-<v><i>aburrarse</i>		<t>ab:urrarse</t></v>
-<v><i>aburrir</i>		<t>viv:ir</t></v>
-<v><i>aburujar</i>		<t>cort:ar</t></v>
-<v><i>abusar</i>		<t>cort:ar</t></v>
-<v><i>abuzarse</i>		<t>abr:uzarse</t></v>
-<v><i>abuñolar</i>		<t>abuñ:olar</t></v>
-<v><i>abuñuelar</i>		<t>cort:ar</t></v>
+<v><i>abstener</i>		<t>t:ener</t><xr><en>abstain</en></xr></v>
+<v><i>absterger</i>		<t>co:ger</t><xr><en>cleanse; purify</en></xr></v>
+<v><i>abstraer</i>		<t>abstra:er</t><xr><en>abstract</en></xr></v>
+<v><i>abuchear</i>		<t>cort:ar</t><xr><en>boo</en></xr></v>
+<v><i>abujardar</i>		<t>cort:ar</t><xr><en>make a hole</en></xr></v>
+<v><i>abulonar</i>		<t>cort:ar</t><xr><en>make a fuss</en></xr></v>
+<v><i>abultar</i>		<t>cort:ar</t><xr><en>bulge; swell</en></xr></v>
+<v><i>abundar</i>		<t>cort:ar</t><xr><en>abound</en></xr></v>
+<v><i>aburar</i>		<t>cort:ar</t><xr><en>bore</en></xr></v>
+<v><i>aburguesarse</i>		<t>aburgu:esarse</t><xr><en>become bourgeois</en></xr></v>
+<v><i>aburrarse</i>		<t>ab:urrarse</t><xr><en>get bored</en></xr></v>
+<v><i>aburrir</i>		<t>viv:ir</t><xr><en>bore</en></xr></v>
+<v><i>aburujar</i>		<t>cort:ar</t><xr><en>annoy</en></xr></v>
+<v><i>abusar</i>		<t>cort:ar</t><xr><en>abuse</en></xr></v>
+<v><i>abuzarse</i>		<t>abr:uzarse</t><xr><en>abuse oneself</en></xr></v>
+<v><i>abuñolar</i>		<t>abuñ:olar</t><xr><en>make a fuss</en></xr></v>
+<v><i>abuñuelar</i>		<t>cort:ar</t><xr><en>make a doughnut</en></xr></v>
 <v><i>acabalar</i>		<t>cort:ar</t></v>
-<v><i>acaballar</i>		<t>cort:ar</t></v>
-<v><i>acaballerar</i>		<t>cort:ar</t></v>
-<v><i>acaballonar</i>		<t>cort:ar</t></v>
-<v><i>acabar</i>		<t>cort:ar</t></v>
-<v><i>acabañar</i>		<t>cort:ar</t></v>
+<v><i>acaballar</i>		<t>cort:ar</t><xr><en>mount</en></xr></v>
+<v><i>acaballerar</i>		<t>cort:ar</t><xr><en>mount a horse</en></xr></v>
+<v><i>acaballonar</i>		<t>cort:ar</t><xr><en>form ridges</en></xr></v>
+<v><i>acabar</i>		<t>cort:ar</t><xr><en>finish; end; complete</en></xr></v>
+<v><i>acabañar</i>		<t>cort:ar</t><xr><en>finish off; complete</en></xr></v>
 <v><i>acabestrillar</i>		<t>cort:ar</t></v>
 <v><i>acabildar</i>		<t>cort:ar</t></v>
-<v><i>acacharse</i>		<t>ac:acharse</t></v>
-<v><i>acachetar</i>		<t>cort:ar</t></v>
-<v><i>acachetear</i>		<t>cort:ar</t></v>
-<v><i>academizar</i>		<t>ca:zar</t></v>
-<v><i>acaecer</i>		<t>cono:cer</t></v>
+<v><i>acacharse</i>		<t>ac:acharse</t><xr><en>crouch</en></xr></v>
+<v><i>acachetar</i>		<t>cort:ar</t><xr><en>hide</en></xr></v>
+<v><i>acachetear</i>		<t>cort:ar</t><xr><en>hide</en></xr></v>
+<v><i>academizar</i>		<t>ca:zar</t><xr><en>academicize</en></xr></v>
+<v><i>acaecer</i>		<t>cono:cer</t><xr><en>happen</en></xr></v>
 <v><i>acaguasarse</i>		<t>acagu:asarse</t></v>
 <v><i>acairelar</i>		<t>cort:ar</t></v>
-<v><i>acalabrotar</i>		<t>cort:ar</t></v>
-<v><i>acalambarse</i>		<t>acal:ambarse</t></v>
-<v><i>acalenturarse</i>		<t>acalent:urarse</t></v>
-<v><i>acallar</i>		<t>cort:ar</t></v>
+<v><i>acalabrotar</i>		<t>cort:ar</t><xr><en>cramp</en></xr></v>
+<v><i>acalambarse</i>		<t>acal:ambarse</t><xr><en>cramp</en></xr></v>
+<v><i>acalenturarse</i>		<t>acalent:urarse</t><xr><en>warm up</en></xr></v>
+<v><i>acallar</i>		<t>cort:ar</t><xr><en>silence</en></xr></v>
 <v><i>acalobrotar</i>		<t>cort:ar</t></v>
-<v><i>acalorar</i>		<t>cort:ar</t></v>
-<v><i>acamar</i>		<t>cort:ar</t></v>
-<v><i>acamellonar</i>		<t>cort:ar</t></v>
-<v><i>acampanar</i>		<t>cort:ar</t></v>
-<v><i>acampar</i>		<t>cort:ar</t></v>
-<v><i>acanalar</i>		<t>cort:ar</t></v>
-<v><i>acanallar</i>		<t>cort:ar</t></v>
-<v><i>acanelonar</i>		<t>cort:ar</t></v>
-<v><i>acantarar</i>		<t>cort:ar</t></v>
-<v><i>acantilar</i>		<t>cort:ar</t></v>
-<v><i>acantonar</i>		<t>cort:ar</t></v>
-<v><i>acaparar</i>		<t>cort:ar</t></v>
-<v><i>acaparrarse</i>		<t>acap:arrarse</t></v>
-<v><i>acapullarse</i>		<t>acap:ullarse</t></v>
-<v><i>acaramelar</i>		<t>cort:ar</t></v>
-<v><i>acarar</i>		<t>cort:ar</t></v>
-<v><i>acardenalar</i>		<t>cort:ar</t></v>
-<v><i>acarear</i>		<t>cort:ar</t></v>
-<v><i>acariciar</i>		<t>cort:ar</t></v>
-<v><i>acariñar</i>		<t>cort:ar</t></v>
-<v><i>acarralar</i>		<t>cort:ar</t></v>
-<v><i>acarrarse</i>		<t>acap:arrarse</t></v>
-<v><i>acarrear</i>		<t>cort:ar</t></v>
-<v><i>acarroñar</i>		<t>cort:ar</t></v>
-<v><i>acartonar</i>		<t>cort:ar</t></v>
-<v><i>acaserarse</i>		<t>acas:erarse</t></v>
-<v><i>acatar</i>		<t>cort:ar</t></v>
-<v><i>acatarrar</i>		<t>cort:ar</t></v>
-<v><i>acatarse</i>		<t>ac:atarse</t></v>
-<v><i>acaudalar</i>		<t>cort:ar</t></v>
-<v><i>acaudillar</i>		<t>cort:ar</t></v>
-<v><i>acautelarse</i>		<t>acaut:elarse</t></v>
-<v><i>acañaverear</i>		<t>cort:ar</t></v>
-<v><i>acañonear</i>		<t>cort:ar</t></v>
-<v><i>acceder</i>		<t>deb:er</t></v>
-<v><i>accidentar</i>		<t>cort:ar</t></v>
-<v><i>accionar</i>		<t>cort:ar</t></v>
+<v><i>acalorar</i>		<t>cort:ar</t><xr><en>warm up; heat up</en></xr></v>
+<v><i>acamar</i>		<t>cort:ar</t><xr><en>anchor</en></xr></v>
+<v><i>acamellonar</i>		<t>cort:ar</t><xr><en>form ridges</en></xr></v>
+<v><i>acampanar</i>		<t>cort:ar</t><xr><en>bell</en></xr></v>
+<v><i>acampar</i>		<t>cort:ar</t><xr><en>camp</en></xr></v>
+<v><i>acanalar</i>		<t>cort:ar</t><xr><en>groove; channel</en></xr></v>
+<v><i>acanallar</i>		<t>cort:ar</t><xr><en>channel</en></xr></v>
+<v><i>acanelonar</i>		<t>cort:ar</t><xr><en>make a groove</en></xr></v>
+<v><i>acantarar</i>		<t>cort:ar</t><xr><en>sing</en></xr></v>
+<v><i>acantilar</i>		<t>cort:ar</t><xr><en>cliff</en></xr></v>
+<v><i>acantonar</i>		<t>cort:ar</t><xr><en>encamp; station</en></xr></v>
+<v><i>acaparar</i>		<t>cort:ar</t><xr><en>hoard; monopolize</en></xr></v>
+<v><i>acaparrarse</i>		<t>acap:arrarse</t><xr><en>monopolize; hoard</en></xr></v>
+<v><i>acapullarse</i>		<t>acap:ullarse</t><xr><en>wrap oneself in a cocoon</en></xr></v>
+<v><i>acaramelar</i>		<t>cort:ar</t><xr><en>caramelize</en></xr></v>
+<v><i>acarar</i>		<t>cort:ar</t><xr><en>confront</en></xr></v>
+<v><i>acardenalar</i>		<t>cort:ar</t><xr><en>make a card</en></xr></v>
+<v><i>acarear</i>		<t>cort:ar</t><xr><en>bring together; confront</en></xr></v>
+<v><i>acariciar</i>		<t>cort:ar</t><xr><en>caress</en></xr></v>
+<v><i>acariñar</i>		<t>cort:ar</t><xr><en>caress; cuddle</en></xr></v>
+<v><i>acarralar</i>		<t>cort:ar</t><xr><en>corner</en></xr></v>
+<v><i>acarrarse</i>		<t>acap:arrarse</t><xr><en>cling</en></xr></v>
+<v><i>acarrear</i>		<t>cort:ar</t><xr><en>carry; entail</en></xr></v>
+<v><i>acarroñar</i>		<t>cort:ar</t><xr><en>cuddle</en></xr></v>
+<v><i>acartonar</i>		<t>cort:ar</t><xr><en>box</en></xr></v>
+<v><i>acaserarse</i>		<t>acas:erarse</t><xr><en>marry</en></xr></v>
+<v><i>acatar</i>		<t>cort:ar</t><xr><en>comply; obey</en></xr></v>
+<v><i>acatarrar</i>		<t>cort:ar</t><xr><en>catch a cold</en></xr></v>
+<v><i>acatarse</i>		<t>ac:atarse</t><xr><en>comply</en></xr></v>
+<v><i>acaudalar</i>		<t>cort:ar</t><xr><en>gather</en></xr></v>
+<v><i>acaudillar</i>		<t>cort:ar</t><xr><en>lead</en></xr></v>
+<v><i>acautelarse</i>		<t>acaut:elarse</t><xr><en>take precautions</en></xr></v>
+<v><i>acañaverear</i>		<t>cort:ar</t><xr><en>weave with cane</en></xr></v>
+<v><i>acañonear</i>		<t>cort:ar</t><xr><en>cannon</en></xr></v>
+<v><i>acceder</i>		<t>deb:er</t><xr><en>access; agree</en></xr></v>
+<v><i>accidentar</i>		<t>cort:ar</t><xr><en>cause an accident</en></xr></v>
+<v><i>accionar</i>		<t>cort:ar</t><xr><en>activate; operate</en></xr></v>
 <v><i>acebadar</i>		<t>cort:ar</t></v>
-<v><i>acechar</i>		<t>cort:ar</t></v>
-<v><i>acecinar</i>		<t>cort:ar</t></v>
+<v><i>acechar</i>		<t>cort:ar</t><xr><en>stalk; watch closely</en></xr></v>
+<v><i>acecinar</i>		<t>cort:ar</t><xr><en>fatten up</en></xr></v>
 <v><i>acedar</i>		<t>cort:ar</t></v>
-<v><i>aceitar</i>		<t>cort:ar</t></v>
-<v><i>acelerar</i>		<t>cort:ar</t></v>
+<v><i>aceitar</i>		<t>cort:ar</t><xr><en>oil</en></xr></v>
+<v><i>acelerar</i>		<t>cort:ar</t><xr><en>accelerate</en></xr></v>
 <v><i>acendrar</i>		<t>cort:ar</t></v>
 <v><i>acenefar</i>		<t>cort:ar</t></v>
-<v><i>acensar</i>		<t>cort:ar</t></v>
-<v><i>acensuar</i>		<t>act:uar</t></v>
-<v><i>acentuar</i>		<t>act:uar</t></v>
-<v><i>acepar</i>		<t>cort:ar</t></v>
-<v><i>acepillar</i>		<t>cort:ar</t></v>
-<v><i>aceptar</i>		<t>cort:ar</t></v>
-<v><i>acequiar</i>		<t>cort:ar</t></v>
-<v><i>acerar</i>		<t>cort:ar</t></v>
-<v><i>acercar</i>		<t>sa:car</t></v>
+<v><i>acensar</i>		<t>cort:ar</t><xr><en>enlist; enroll</en></xr></v>
+<v><i>acensuar</i>		<t>act:uar</t><xr><en>praise</en></xr></v>
+<v><i>acentuar</i>		<t>act:uar</t><xr><en>accentuate; emphasize</en></xr></v>
+<v><i>acepar</i>		<t>cort:ar</t><xr><en>accept</en></xr></v>
+<v><i>acepillar</i>		<t>cort:ar</t><xr><en>pierce</en></xr></v>
+<v><i>aceptar</i>		<t>cort:ar</t><xr><en>accept</en></xr></v>
+<v><i>acequiar</i>		<t>cort:ar</t><xr><en>flood</en></xr></v>
+<v><i>acerar</i>		<t>cort:ar</t><xr><en>sharpen</en></xr></v>
+<v><i>acercar</i>		<t>sa:car</t><xr><en>bring closer; approach</en></xr></v>
 <v><i>acernadar</i>		<t>cort:ar</t></v>
-<v><i>acerrojar</i>		<t>cort:ar</t></v>
-<v><i>acertar</i>		<t>ac:ertar</t></v>
-<v><i>acetificar</i>		<t>sa:car</t></v>
+<v><i>acerrojar</i>		<t>cort:ar</t><xr><en>tighten</en></xr></v>
+<v><i>acertar</i>		<t>ac:ertar</t><xr><en>hit; guess correctly</en></xr></v>
+<v><i>acetificar</i>		<t>sa:car</t><xr><en>acetify</en></xr></v>
 <v><i>acetrinar</i>		<t>cort:ar</t></v>
-<v><i>acezar</i>		<t>ca:zar</t></v>
+<v><i>acezar</i>		<t>ca:zar</t><xr><en>be sluggish</en></xr></v>
 <v><i>achabacanar</i>		<t>cort:ar</t></v>
-<v><i>achacar</i>		<t>cort:ar</t></v>
-<v><i>achaflanar</i>		<t>cort:ar</t></v>
-<v><i>achajuanarse</i>		<t>abarrag:anarse</t></v>
-<v><i>achamparse</i>		<t>ach:amparse</t></v>
-<v><i>achanchar</i>		<t>cort:ar</t></v>
-<v><i>achantar</i>		<t>cort:ar</t></v>
-<v><i>achaparrarse</i>		<t>acap:arrarse</t></v>
-<v><i>achapinarse</i>		<t>achap:inarse</t></v>
-<v><i>achaplinarse</i>		<t>achap:inarse</t></v>
-<v><i>acharar</i>		<t>cort:ar</t></v>
-<v><i>acharolar</i>		<t>cort:ar</t></v>
-<v><i>achatar</i>		<t>cort:ar</t></v>
-<v><i>achicar</i>		<t>sa:car</t></v>
-<v><i>achicharrar</i>		<t>cort:ar</t></v>
-<v><i>achiguar</i>		<t>averig:uar</t></v>
-<v><i>achinar</i>		<t>cort:ar</t></v>
+<v><i>achacar</i>		<t>cort:ar</t><xr><en>blame; attribute</en></xr></v>
+<v><i>achaflanar</i>		<t>cort:ar</t><xr><en>bevel</en></xr></v>
+<v><i>achajuanarse</i>		<t>abarrag:anarse</t><xr><en>act in a cowardly manner; back down</en></xr></v>
+<v><i>achamparse</i>		<t>ach:amparse</t><xr><en>huddle</en></xr></v>
+<v><i>achanchar</i>		<t>cort:ar</t><xr><en>squash; flatten</en></xr></v>
+<v><i>achantar</i>		<t>cort:ar</t><xr><en>intimidate; scare off</en></xr></v>
+<v><i>achaparrarse</i>		<t>acap:arrarse</t><xr><en>dwarf</en></xr></v>
+<v><i>achapinarse</i>		<t>achap:inarse</t><xr><en>become chubby</en></xr></v>
+<v><i>achaplinarse</i>		<t>achap:inarse</t><xr><en>become like Chaplin</en></xr></v>
+<v><i>acharar</i>		<t>cort:ar</t><xr><en>find out</en></xr></v>
+<v><i>acharolar</i>		<t>cort:ar</t><xr><en>make a fuss</en></xr></v>
+<v><i>achatar</i>		<t>cort:ar</t><xr><en>flatten</en></xr></v>
+<v><i>achicar</i>		<t>sa:car</t><xr><en>shrink; reduce</en></xr></v>
+<v><i>achicharrar</i>		<t>cort:ar</t><xr><en>scorch; roast</en></xr></v>
+<v><i>achiguar</i>		<t>averig:uar</t><xr><en>make smaller; reduce</en></xr></v>
+<v><i>achinar</i>		<t>cort:ar</t><xr><en>squint</en></xr></v>
 <v><i>achingar</i>		<t>pag:ar</t></v>
-<v><i>achiquitar</i>		<t>cort:ar</t></v>
-<v><i>achispar</i>		<t>cort:ar</t></v>
-<v><i>achocar</i>		<t>sa:car</t></v>
-<v><i>achocharse</i>		<t>ach:ocharse</t></v>
-<v><i>acholar</i>		<t>cort:ar</t></v>
-<v><i>achubascarse</i>		<t>aborr:ascarse</t></v>
-<v><i>achuchar</i>		<t>cort:ar</t></v>
-<v><i>achucharrar</i>		<t>cort:ar</t></v>
-<v><i>achucharse</i>		<t>ach:ucharse</t></v>
-<v><i>achucutar</i>		<t>cort:ar</t></v>
-<v><i>achucuyar</i>		<t>cort:ar</t></v>
+<v><i>achiquitar</i>		<t>cort:ar</t><xr><en>shrink</en></xr></v>
+<v><i>achispar</i>		<t>cort:ar</t><xr><en>sneeze</en></xr></v>
+<v><i>achocar</i>		<t>sa:car</t><xr><en>crash</en></xr></v>
+<v><i>achocharse</i>		<t>ach:ocharse</t><xr><en>become shy</en></xr></v>
+<v><i>acholar</i>		<t>cort:ar</t><xr><en>become lazy; slacken</en></xr></v>
+<v><i>achubascarse</i>		<t>aborr:ascarse</t><xr><en>get soaked</en></xr></v>
+<v><i>achuchar</i>		<t>cort:ar</t><xr><en>hug; squeeze</en></xr></v>
+<v><i>achucharrar</i>		<t>cort:ar</t><xr><en>hug tightly; squeeze</en></xr></v>
+<v><i>achucharse</i>		<t>ach:ucharse</t><xr><en>cuddle; hug</en></xr></v>
+<v><i>achucutar</i>		<t>cort:ar</t><xr><en>crush; squash</en></xr></v>
+<v><i>achucuyar</i>		<t>cort:ar</t><xr><en>squeeze</en></xr></v>
 <v><i>achulaparse</i>		<t>achul:aparse</t></v>
-<v><i>achularse</i>		<t>ach:ularse</t></v>
-<v><i>achunchar</i>		<t>cort:ar</t></v>
-<v><i>achuntar</i>		<t>cort:ar</t></v>
-<v><i>achurar</i>		<t>cort:ar</t></v>
-<v><i>achurruscar</i>		<t>sa:car</t></v>
+<v><i>achularse</i>		<t>ach:ularse</t><xr><en>become angry</en></xr></v>
+<v><i>achunchar</i>		<t>cort:ar</t><xr><en>make a fuss</en></xr></v>
+<v><i>achuntar</i>		<t>cort:ar</t><xr><en>hit the mark; get it right</en></xr></v>
+<v><i>achurar</i>		<t>cort:ar</t><xr><en>chop up; cut up</en></xr></v>
+<v><i>achurruscar</i>		<t>sa:car</t><xr><en>cuddle; snuggle</en></xr></v>
 <v><i>aciarecer</i>		<t>cono:cer</t></v>
-<v><i>acibarar</i>		<t>cort:ar</t></v>
-<v><i>acibarrar</i>		<t>cort:ar</t></v>
+<v><i>acibarar</i>		<t>cort:ar</t><xr><en>embitter</en></xr></v>
+<v><i>acibarrar</i>		<t>cort:ar</t><xr><en>barricade</en></xr></v>
 <v><i>aciberar</i>		<t>cort:ar</t></v>
-<v><i>acicalar</i>		<t>cort:ar</t></v>
-<v><i>acicatear</i>		<t>cort:ar</t></v>
-<v><i>acidificar</i>		<t>sa:car</t></v>
-<v><i>acidular</i>		<t>cort:ar</t></v>
-<v><i>aciguatarse</i>		<t>ac:atarse</t></v>
-<v><i>acinturar</i>		<t>cort:ar</t></v>
-<v><i>aclamar</i>		<t>cort:ar</t></v>
-<v><i>aclarar</i>		<t>cort:ar</t></v>
-<v><i>aclimatar</i>		<t>cort:ar</t></v>
-<v><i>aclocar</i>		<t>tr:ocar</t></v>
-<v><i>aclocarse</i>		<t>acl:ocarse</t></v>
-<v><i>acobardar</i>		<t>cort:ar</t></v>
-<v><i>acobijar</i>		<t>cort:ar</t></v>
-<v><i>acocarse</i>		<t>ab:ocarse</t></v>
+<v><i>acicalar</i>		<t>cort:ar</t><xr><en>groom; adorn</en></xr></v>
+<v><i>acicatear</i>		<t>cort:ar</t><xr><en>spur; incite</en></xr></v>
+<v><i>acidificar</i>		<t>sa:car</t><xr><en>acidify</en></xr></v>
+<v><i>acidular</i>		<t>cort:ar</t><xr><en>acidify</en></xr></v>
+<v><i>aciguatarse</i>		<t>ac:atarse</t><xr><en>become calm</en></xr></v>
+<v><i>acinturar</i>		<t>cort:ar</t><xr><en>belt</en></xr></v>
+<v><i>aclamar</i>		<t>cort:ar</t><xr><en>acclaim</en></xr></v>
+<v><i>aclarar</i>		<t>cort:ar</t><xr><en>clarify; explain</en></xr></v>
+<v><i>aclimatar</i>		<t>cort:ar</t><xr><en>acclimate</en></xr></v>
+<v><i>aclocar</i>		<t>tr:ocar</t><xr><en>place</en></xr></v>
+<v><i>aclocarse</i>		<t>acl:ocarse</t><xr><en>settle down</en></xr></v>
+<v><i>acobardar</i>		<t>cort:ar</t><xr><en>intimidate</en></xr></v>
+<v><i>acobijar</i>		<t>cort:ar</t><xr><en>shelter; protect</en></xr></v>
+<v><i>acocarse</i>		<t>ab:ocarse</t><xr><en>lie down</en></xr></v>
 <v><i>acocear</i>		<t>cort:ar</t></v>
-<v><i>acocharse</i>		<t>ach:ocharse</t></v>
-<v><i>acochinar</i>		<t>cort:ar</t></v>
-<v><i>acocotar</i>		<t>cort:ar</t></v>
-<v><i>acodalar</i>		<t>cort:ar</t></v>
-<v><i>acodar</i>		<t>cort:ar</t></v>
-<v><i>acoderar</i>		<t>cort:ar</t></v>
-<v><i>acodiciar</i>		<t>cort:ar</t></v>
-<v><i>acodillar</i>		<t>cort:ar</t></v>
-<v><i>acoger</i>		<t>co:ger</t></v>
-<v><i>acogollar</i>		<t>cort:ar</t></v>
+<v><i>acocharse</i>		<t>ach:ocharse</t><xr><en>crouch</en></xr></v>
+<v><i>acochinar</i>		<t>cort:ar</t><xr><en>make a fuss; bother</en></xr></v>
+<v><i>acocotar</i>		<t>cort:ar</t><xr><en>curl up</en></xr></v>
+<v><i>acodalar</i>		<t>cort:ar</t><xr><en>elbow</en></xr></v>
+<v><i>acodar</i>		<t>cort:ar</t><xr><en>bend; curve</en></xr></v>
+<v><i>acoderar</i>		<t>cort:ar</t><xr><en>code</en></xr></v>
+<v><i>acodiciar</i>		<t>cort:ar</t><xr><en>covet</en></xr></v>
+<v><i>acodillar</i>		<t>cort:ar</t><xr><en>bend</en></xr></v>
+<v><i>acoger</i>		<t>co:ger</t><xr><en>welcome; receive</en></xr></v>
+<v><i>acogollar</i>		<t>cort:ar</t><xr><en>embrace</en></xr></v>
 <v><i>acogombrar</i>		<t>cort:ar</t></v>
-<v><i>acogotar</i>		<t>cort:ar</t></v>
-<v><i>acohombrar</i>		<t>cort:ar</t></v>
-<v><i>acojinar</i>		<t>cort:ar</t></v>
-<v><i>acojonar</i>		<t>cort:ar</t></v>
-<v><i>acolar</i>		<t>cort:ar</t></v>
-<v><i>acolchar</i>		<t>cort:ar</t></v>
-<v><i>acolchonar</i>		<t>cort:ar</t></v>
-<v><i>acolitar</i>		<t>cort:ar</t></v>
-<v><i>acollar</i>		<t>ac:ollar</t></v>
-<v><i>acollonar</i>		<t>cort:ar</t></v>
-<v><i>acombar</i>		<t>cort:ar</t></v>
-<v><i>acomedirse</i>		<t>acom:edirse</t></v>
-<v><i>acometer</i>		<t>deb:er</t></v>
-<v><i>acomodar</i>		<t>cort:ar</t></v>
-<v><i>acompasar</i>		<t>cort:ar</t></v>
-<v><i>acompañar</i>		<t>cort:ar</t></v>
-<v><i>acomplejar</i>		<t>cort:ar</t></v>
-<v><i>acomunarse</i>		<t>acom:unarse</t></v>
-<v><i>aconchabarse</i>		<t>aconch:abarse</t></v>
-<v><i>aconchar</i>		<t>cort:ar</t></v>
-<v><i>acondicionar</i>		<t>cort:ar</t></v>
-<v><i>acongojar</i>		<t>cort:ar</t></v>
-<v><i>aconsejar</i>		<t>cort:ar</t></v>
-<v><i>aconsonantar</i>		<t>cort:ar</t></v>
-<v><i>acontecer</i>		<t>cono:cer</t></v>
-<v><i>acopar</i>		<t>cort:ar</t></v>
-<v><i>acopiar</i>		<t>cort:ar</t></v>
-<v><i>acopiarse</i>		<t>abest:iarse</t></v>
-<v><i>acoquinar</i>		<t>cort:ar</t></v>
-<v><i>acorar</i>		<t>cort:ar</t></v>
-<v><i>acorazar</i>		<t>ca:zar</t></v>
-<v><i>acordar</i>		<t>ac:ordar</t></v>
+<v><i>acogotar</i>		<t>cort:ar</t><xr><en>choke</en></xr></v>
+<v><i>acohombrar</i>		<t>cort:ar</t><xr><en>make a home</en></xr></v>
+<v><i>acojinar</i>		<t>cort:ar</t><xr><en>cushion</en></xr></v>
+<v><i>acojonar</i>		<t>cort:ar</t><xr><en>scare</en></xr></v>
+<v><i>acolar</i>		<t>cort:ar</t><xr><en>collar</en></xr></v>
+<v><i>acolchar</i>		<t>cort:ar</t><xr><en>pad</en></xr></v>
+<v><i>acolchonar</i>		<t>cort:ar</t><xr><en>pad</en></xr></v>
+<v><i>acolitar</i>		<t>cort:ar</t><xr><en>support; assist</en></xr></v>
+<v><i>acollar</i>		<t>ac:ollar</t><xr><en>collar</en></xr></v>
+<v><i>acollonar</i>		<t>cort:ar</t><xr><en>corner; trap</en></xr></v>
+<v><i>acombar</i>		<t>cort:ar</t><xr><en>bend</en></xr></v>
+<v><i>acomedirse</i>		<t>acom:edirse</t><xr><en>accommodate oneself</en></xr></v>
+<v><i>acometer</i>		<t>deb:er</t><xr><en>tackle; attack</en></xr></v>
+<v><i>acomodar</i>		<t>cort:ar</t><xr><en>arrange; accommodate</en></xr></v>
+<v><i>acompasar</i>		<t>cort:ar</t><xr><en>synchronize; match</en></xr></v>
+<v><i>acompañar</i>		<t>cort:ar</t><xr><en>accompany</en></xr></v>
+<v><i>acomplejar</i>		<t>cort:ar</t><xr><en>complexify; make self-conscious</en></xr></v>
+<v><i>acomunarse</i>		<t>acom:unarse</t><xr><en>become common</en></xr></v>
+<v><i>aconchabarse</i>		<t>aconch:abarse</t><xr><en>collude; conspire</en></xr></v>
+<v><i>aconchar</i>		<t>cort:ar</t><xr><en>cover</en></xr></v>
+<v><i>acondicionar</i>		<t>cort:ar</t><xr><en>condition; prepare</en></xr></v>
+<v><i>acongojar</i>		<t>cort:ar</t><xr><en>distress; grieve</en></xr></v>
+<v><i>aconsejar</i>		<t>cort:ar</t><xr><en>advise</en></xr></v>
+<v><i>aconsonantar</i>		<t>cort:ar</t><xr><en>consonant</en></xr></v>
+<v><i>acontecer</i>		<t>cono:cer</t><xr><en>happen; occur</en></xr></v>
+<v><i>acopar</i>		<t>cort:ar</t><xr><en>gather; collect</en></xr></v>
+<v><i>acopiar</i>		<t>cort:ar</t><xr><en>gather; collect</en></xr></v>
+<v><i>acopiarse</i>		<t>abest:iarse</t><xr><en>gather</en></xr></v>
+<v><i>acoquinar</i>		<t>cort:ar</t><xr><en>intimidate; scare</en></xr></v>
+<v><i>acorar</i>		<t>cort:ar</t><xr><en>moor; secure</en></xr></v>
+<v><i>acorazar</i>		<t>ca:zar</t><xr><en>armor</en></xr></v>
+<v><i>acordar</i>		<t>ac:ordar</t><xr><en>agree; remember</en></xr></v>
 <v><i>acordelar</i>		<t>cort:ar</t></v>
-<v><i>acordonar</i>		<t>cort:ar</t></v>
-<v><i>acornar</i>		<t>ac:ornar</t></v>
-<v><i>acornear</i>		<t>cort:ar</t></v>
-<v><i>acorralar</i>		<t>cort:ar</t></v>
-<v><i>acorrer</i>		<t>deb:er</t></v>
-<v><i>acorrucarse</i>		<t>acorr:ucarse</t></v>
-<v><i>acortar</i>		<t>cort:ar</t></v>
-<v><i>acortejarse</i>		<t>acort:ejarse</t></v>
-<v><i>acorullar</i>		<t>cort:ar</t></v>
-<v><i>acorvar</i>		<t>cort:ar</t></v>
-<v><i>acosar</i>		<t>cort:ar</t></v>
-<v><i>acosijar</i>		<t>cort:ar</t></v>
-<v><i>acostar</i>		<t>ac:ostar</t></v>
-<v><i>acostumbrar</i>		<t>cort:ar</t></v>
-<v><i>acotar</i>		<t>cort:ar</t></v>
-<v><i>acotejar</i>		<t>cort:ar</t></v>
+<v><i>acordonar</i>		<t>cort:ar</t><xr><en>cordon off; lace up</en></xr></v>
+<v><i>acornar</i>		<t>ac:ornar</t><xr><en>horn</en></xr></v>
+<v><i>acornear</i>		<t>cort:ar</t><xr><en>horn</en></xr></v>
+<v><i>acorralar</i>		<t>cort:ar</t><xr><en>corner; trap</en></xr></v>
+<v><i>acorrer</i>		<t>deb:er</t><xr><en>run to</en></xr></v>
+<v><i>acorrucarse</i>		<t>acorr:ucarse</t><xr><en>curl up</en></xr></v>
+<v><i>acortar</i>		<t>cort:ar</t><xr><en>shorten</en></xr></v>
+<v><i>acortejarse</i>		<t>acort:ejarse</t><xr><en>court</en></xr></v>
+<v><i>acorullar</i>		<t>cort:ar</t><xr><en>cover with a roof; shelter</en></xr></v>
+<v><i>acorvar</i>		<t>cort:ar</t><xr><en>bend</en></xr></v>
+<v><i>acosar</i>		<t>cort:ar</t><xr><en>harass</en></xr></v>
+<v><i>acosijar</i>		<t>cort:ar</t><xr><en>advise</en></xr></v>
+<v><i>acostar</i>		<t>ac:ostar</t><xr><en>lay down</en></xr></v>
+<v><i>acostumbrar</i>		<t>cort:ar</t><xr><en>get used to; accustom</en></xr></v>
+<v><i>acotar</i>		<t>cort:ar</t><xr><en>delimit; define</en></xr></v>
+<v><i>acotejar</i>		<t>cort:ar</t><xr><en>limit; restrict</en></xr></v>
 <v><i>acoyundar</i>		<t>cort:ar</t></v>
-<v><i>acoyuntar</i>		<t>cort:ar</t></v>
-<v><i>acrecentar</i>		<t>acrec:entar</t></v>
-<v><i>acrecer</i>		<t>cono:cer</t></v>
-<v><i>acreditar</i>		<t>cort:ar</t></v>
+<v><i>acoyuntar</i>		<t>cort:ar</t><xr><en>join together</en></xr></v>
+<v><i>acrecentar</i>		<t>acrec:entar</t><xr><en>increase</en></xr></v>
+<v><i>acrecer</i>		<t>cono:cer</t><xr><en>increase</en></xr></v>
+<v><i>acreditar</i>		<t>cort:ar</t><xr><en>accredit; certify</en></xr></v>
 <v><i>acreer</i>		<t>cre:er</t></v>
 <v><i>acrianzar</i>		<t>ca:zar</t></v>
-<v><i>acribar</i>		<t>cort:ar</t></v>
-<v><i>acribillar</i>		<t>cort:ar</t></v>
-<v><i>acriminar</i>		<t>cort:ar</t></v>
-<v><i>acriollarse</i>		<t>acri:ollarse</t></v>
-<v><i>acrisolar</i>		<t>cort:ar</t></v>
-<v><i>acristalar</i>		<t>cort:ar</t></v>
-<v><i>acristianar</i>		<t>cort:ar</t></v>
-<v><i>acromatizar</i>		<t>ca:zar</t></v>
-<v><i>activar</i>		<t>cort:ar</t></v>
-<v><i>actualizar</i>		<t>ca:zar</t></v>
-<v><i>actuar</i>		<t>act:uar</t></v>
-<v><i>acuadrillar</i>		<t>cort:ar</t></v>
+<v><i>acribar</i>		<t>cort:ar</t><xr><en>pepper</en></xr></v>
+<v><i>acribillar</i>		<t>cort:ar</t><xr><en>pepper</en></xr></v>
+<v><i>acriminar</i>		<t>cort:ar</t><xr><en>accuse</en></xr></v>
+<v><i>acriollarse</i>		<t>acri:ollarse</t><xr><en>become creole</en></xr></v>
+<v><i>acrisolar</i>		<t>cort:ar</t><xr><en>clarify</en></xr></v>
+<v><i>acristalar</i>		<t>cort:ar</t><xr><en>glaze</en></xr></v>
+<v><i>acristianar</i>		<t>cort:ar</t><xr><en>Christianize</en></xr></v>
+<v><i>acromatizar</i>		<t>ca:zar</t><xr><en>make achromatic</en></xr></v>
+<v><i>activar</i>		<t>cort:ar</t><xr><en>activate</en></xr></v>
+<v><i>actualizar</i>		<t>ca:zar</t><xr><en>update</en></xr></v>
+<v><i>actuar</i>		<t>act:uar</t><xr><en>act</en></xr></v>
+<v><i>acuadrillar</i>		<t>cort:ar</t><xr><en>square off</en></xr></v>
 <v><i>acuantiar</i>		<t>cort:ar</t></v>
-<v><i>acuartelar</i>		<t>cort:ar</t></v>
-<v><i>acuartillar</i>		<t>cort:ar</t></v>
-<v><i>acuatizar</i>		<t>ca:zar</t></v>
-<v><i>acuchar</i>		<t>cort:ar</t></v>
-<v><i>acuchillar</i>		<t>cort:ar</t></v>
-<v><i>acuchillear</i>		<t>cort:ar</t></v>
-<v><i>acuciar</i>		<t>cort:ar</t></v>
-<v><i>acuclillarse</i>		<t>abab:illarse</t></v>
-<v><i>acudir</i>		<t>viv:ir</t></v>
+<v><i>acuartelar</i>		<t>cort:ar</t><xr><en>quarter</en></xr></v>
+<v><i>acuartillar</i>		<t>cort:ar</t><xr><en>quarter</en></xr></v>
+<v><i>acuatizar</i>		<t>ca:zar</t><xr><en>land on water</en></xr></v>
+<v><i>acuchar</i>		<t>cort:ar</t><xr><en>stab</en></xr></v>
+<v><i>acuchillar</i>		<t>cort:ar</t><xr><en>stab</en></xr></v>
+<v><i>acuchillear</i>		<t>cort:ar</t><xr><en>stab</en></xr></v>
+<v><i>acuciar</i>		<t>cort:ar</t><xr><en>urge; hasten</en></xr></v>
+<v><i>acuclillarse</i>		<t>abab:illarse</t><xr><en>crouch</en></xr></v>
+<v><i>acudir</i>		<t>viv:ir</t><xr><en>attend; come</en></xr></v>
 <v><i>acuilmarse</i>		<t>acu:ilmarse</t></v>
-<v><i>acuitar</i>		<t>cort:ar</t></v>
+<v><i>acuitar</i>		<t>cort:ar</t><xr><en>frighten</en></xr></v>
 <v><i>acular</i>		<t>cort:ar</t></v>
-<v><i>acullicar</i>		<t>cort:ar</t></v>
-<v><i>acumular</i>		<t>cort:ar</t></v>
-<v><i>acunar</i>		<t>cort:ar</t></v>
-<v><i>acurdarse</i>		<t>ac:urdarse</t></v>
-<v><i>acurrucarse</i>		<t>acorr:ucarse</t></v>
-<v><i>acurruilar</i>		<t>cort:ar</t></v>
-<v><i>acusar</i>		<t>cort:ar</t></v>
-<v><i>acuñar</i>		<t>cort:ar</t></v>
-<v><i>acuñarse</i>		<t>ac:uñarse</t></v>
-<v><i>adaguar</i>		<t>averig:uar</t></v>
+<v><i>acullicar</i>		<t>cort:ar</t><xr><en>chew</en></xr></v>
+<v><i>acumular</i>		<t>cort:ar</t><xr><en>accumulate</en></xr></v>
+<v><i>acunar</i>		<t>cort:ar</t><xr><en>rock</en></xr></v>
+<v><i>acurdarse</i>		<t>ac:urdarse</t><xr><en>remember</en></xr></v>
+<v><i>acurrucarse</i>		<t>acorr:ucarse</t><xr><en>curl up</en></xr></v>
+<v><i>acurruilar</i>		<t>cort:ar</t><xr><en>snuggle</en></xr></v>
+<v><i>acusar</i>		<t>cort:ar</t><xr><en>accuse</en></xr></v>
+<v><i>acuñar</i>		<t>cort:ar</t><xr><en>mint</en></xr></v>
+<v><i>acuñarse</i>		<t>ac:uñarse</t><xr><en>mint</en></xr></v>
+<v><i>adaguar</i>		<t>averig:uar</t><xr><en>drizzle</en></xr></v>
 <v><i>adamar</i>		<t>cort:ar</t></v>
 <v><i>adanlascar</i>		<t>sa:car</t></v>
-<v><i>adaptar</i>		<t>cort:ar</t></v>
-<v><i>adargar</i>		<t>pag:ar</t></v>
+<v><i>adaptar</i>		<t>cort:ar</t><xr><en>adapt</en></xr></v>
+<v><i>adargar</i>		<t>pag:ar</t><xr><en>shield; protect</en></xr></v>
 <v><i>adarvar</i>		<t>cort:ar</t></v>
-<v><i>adatar</i>		<t>cort:ar</t></v>
+<v><i>adatar</i>		<t>cort:ar</t><xr><en>adapt</en></xr></v>
 <v><i>adecenar</i>		<t>cort:ar</t></v>
-<v><i>adecentar</i>		<t>cort:ar</t></v>
-<v><i>adecuar</i>		<t>act:uar</t></v>
-<v><i>adehesar</i>		<t>cort:ar</t></v>
-<v><i>adelantar</i>		<t>cort:ar</t></v>
-<v><i>adelgazar</i>		<t>ca:zar</t></v>
-<v><i>ademar</i>		<t>cort:ar</t></v>
-<v><i>adensar</i>		<t>cort:ar</t></v>
-<v><i>adentellar</i>		<t>cort:ar</t></v>
-<v><i>adentrarse</i>		<t>ad:entrarse</t></v>
-<v><i>aderezar</i>		<t>ca:zar</t></v>
-<v><i>adestrar</i>		<t>ad:estrar</t></v>
-<v><i>adeudar</i>		<t>cort:ar</t></v>
-<v><i>adherir</i>		<t>adh:erir</t></v>
-<v><i>adiar</i>		<t>gu:iar</t></v>
-<v><i>adicionar</i>		<t>cort:ar</t></v>
-<v><i>adiestrar</i>		<t>cort:ar</t></v>
-<v><i>adietar</i>		<t>cort:ar</t></v>
-<v><i>adinerar</i>		<t>cort:ar</t></v>
-<v><i>adir</i>		<t>adir:</t></v>
-<v><i>adivinar</i>		<t>cort:ar</t></v>
-<v><i>adjetivar</i>		<t>cort:ar</t></v>
-<v><i>adjudicar</i>		<t>sa:car</t></v>
-<v><i>adjuntar</i>		<t>cort:ar</t></v>
-<v><i>adminicular</i>		<t>cort:ar</t></v>
-<v><i>administrar</i>		<t>cort:ar</t></v>
-<v><i>admirar</i>		<t>cort:ar</t></v>
-<v><i>admitir</i>		<t>viv:ir</t></v>
-<v><i>adobar</i>		<t>cort:ar</t></v>
-<v><i>adocenar</i>		<t>cort:ar</t></v>
-<v><i>adoctrinar</i>		<t>cort:ar</t></v>
-<v><i>adolecer</i>		<t>cono:cer</t></v>
-<v><i>adonizarse</i>		<t>adon:izarse</t></v>
-<v><i>adoptar</i>		<t>cort:ar</t></v>
-<v><i>adoquinar</i>		<t>cort:ar</t></v>
-<v><i>adorar</i>		<t>cort:ar</t></v>
-<v><i>adormecer</i>		<t>cono:cer</t></v>
-<v><i>adormilarse</i>		<t>adorm:ilarse</t></v>
-<v><i>adormir</i>		<t>d:ormir</t></v>
-<v><i>adormitarse</i>		<t>adorm:itarse</t></v>
-<v><i>adornar</i>		<t>cort:ar</t></v>
-<v><i>adosar</i>		<t>cort:ar</t></v>
-<v><i>adquirir</i>		<t>adqui:rir</t></v>
-<v><i>adrizar</i>		<t>ca:zar</t></v>
-<v><i>adscribir</i>		<t>adscri:bir</t></v>
-<v><i>adsorber</i>		<t>deb:er</t></v>
-<v><i>adstringir</i>		<t>adstrin:gir</t></v>
-<v><i>aduanar</i>		<t>cort:ar</t></v>
-<v><i>aducir</i>		<t>produ:cir</t></v>
-<v><i>adueñarse</i>		<t>adu:eñarse</t></v>
-<v><i>adujar</i>		<t>cort:ar</t></v>
-<v><i>adular</i>		<t>cort:ar</t></v>
-<v><i>adulciguar</i>		<t>averig:uar</t></v>
-<v><i>adulterar</i>		<t>cort:ar</t></v>
-<v><i>adulzar</i>		<t>ca:zar</t></v>
-<v><i>adulzorar</i>		<t>cort:ar</t></v>
-<v><i>adumbrar</i>		<t>cort:ar</t></v>
-<v><i>adunar</i>		<t>cort:ar</t></v>
-<v><i>advenir</i>		<t>v:enir</t></v>
-<v><i>adverar</i>		<t>cort:ar</t></v>
-<v><i>adverbializar</i>		<t>ca:zar</t></v>
-<v><i>advertir</i>		<t>adv:ertir</t></v>
-<v><i>adyacer</i>		<t>ya:cer</t></v>
-<v><i>aerotransportar</i>		<t>cort:ar</t></v>
+<v><i>adecentar</i>		<t>cort:ar</t><xr><en>tidy up; arrange</en></xr></v>
+<v><i>adecuar</i>		<t>act:uar</t><xr><en>adapt</en></xr></v>
+<v><i>adehesar</i>		<t>cort:ar</t><xr><en>convert into pasture</en></xr></v>
+<v><i>adelantar</i>		<t>cort:ar</t><xr><en>advance; overtake</en></xr></v>
+<v><i>adelgazar</i>		<t>ca:zar</t><xr><en>lose weight</en></xr></v>
+<v><i>ademar</i>		<t>cort:ar</t><xr><en>add</en></xr></v>
+<v><i>adensar</i>		<t>cort:ar</t><xr><en>densify; thicken</en></xr></v>
+<v><i>adentellar</i>		<t>cort:ar</t><xr><en>penetrate</en></xr></v>
+<v><i>adentrarse</i>		<t>ad:entrarse</t><xr><en>enter deeply; delve into</en></xr></v>
+<v><i>aderezar</i>		<t>ca:zar</t><xr><en>season; dress</en></xr></v>
+<v><i>adestrar</i>		<t>ad:estrar</t><xr><en>train</en></xr></v>
+<v><i>adeudar</i>		<t>cort:ar</t><xr><en>owe</en></xr></v>
+<v><i>adherir</i>		<t>adh:erir</t><xr><en>adhere</en></xr></v>
+<v><i>adiar</i>		<t>gu:iar</t><xr><en>delay; postpone</en></xr></v>
+<v><i>adicionar</i>		<t>cort:ar</t><xr><en>add</en></xr></v>
+<v><i>adiestrar</i>		<t>cort:ar</t><xr><en>train</en></xr></v>
+<v><i>adietar</i>		<t>cort:ar</t><xr><en>diet</en></xr></v>
+<v><i>adinerar</i>		<t>cort:ar</t><xr><en>enrich</en></xr></v>
+<v><i>adir</i>		<t>adir:</t><xr><en>add</en></xr></v>
+<v><i>adivinar</i>		<t>cort:ar</t><xr><en>guess</en></xr></v>
+<v><i>adjetivar</i>		<t>cort:ar</t><xr><en>adjectivize</en></xr></v>
+<v><i>adjudicar</i>		<t>sa:car</t><xr><en>award; allocate</en></xr></v>
+<v><i>adjuntar</i>		<t>cort:ar</t><xr><en>attach</en></xr></v>
+<v><i>adminicular</i>		<t>cort:ar</t><xr><en>support; assist</en></xr></v>
+<v><i>administrar</i>		<t>cort:ar</t><xr><en>manage; administer</en></xr></v>
+<v><i>admirar</i>		<t>cort:ar</t><xr><en>admire</en></xr></v>
+<v><i>admitir</i>		<t>viv:ir</t><xr><en>admit; acknowledge</en></xr></v>
+<v><i>adobar</i>		<t>cort:ar</t><xr><en>season; marinate</en></xr></v>
+<v><i>adocenar</i>		<t>cort:ar</t><xr><en>make docile</en></xr></v>
+<v><i>adoctrinar</i>		<t>cort:ar</t><xr><en>indoctrinate</en></xr></v>
+<v><i>adolecer</i>		<t>cono:cer</t><xr><en>suffer from</en></xr></v>
+<v><i>adonizarse</i>		<t>adon:izarse</t><xr><en>adorn oneself</en></xr></v>
+<v><i>adoptar</i>		<t>cort:ar</t><xr><en>adopt</en></xr></v>
+<v><i>adoquinar</i>		<t>cort:ar</t><xr><en>pave</en></xr></v>
+<v><i>adorar</i>		<t>cort:ar</t><xr><en>adore</en></xr></v>
+<v><i>adormecer</i>		<t>cono:cer</t><xr><en>lull; put to sleep</en></xr></v>
+<v><i>adormilarse</i>		<t>adorm:ilarse</t><xr><en>doze off</en></xr></v>
+<v><i>adormir</i>		<t>d:ormir</t><xr><en>lull; put to sleep</en></xr></v>
+<v><i>adormitarse</i>		<t>adorm:itarse</t><xr><en>doze off</en></xr></v>
+<v><i>adornar</i>		<t>cort:ar</t><xr><en>decorate</en></xr></v>
+<v><i>adosar</i>		<t>cort:ar</t><xr><en>lean against; attach</en></xr></v>
+<v><i>adquirir</i>		<t>adqui:rir</t><xr><en>acquire</en></xr></v>
+<v><i>adrizar</i>		<t>ca:zar</t><xr><en>straighten</en></xr></v>
+<v><i>adscribir</i>		<t>adscri:bir</t><xr><en>assign; ascribe</en></xr></v>
+<v><i>adsorber</i>		<t>deb:er</t><xr><en>adsorb</en></xr></v>
+<v><i>adstringir</i>		<t>adstrin:gir</t><xr><en>constrict; bind</en></xr></v>
+<v><i>aduanar</i>		<t>cort:ar</t><xr><en>customs</en></xr></v>
+<v><i>aducir</i>		<t>produ:cir</t><xr><en>allege; put forward</en></xr></v>
+<v><i>adueñarse</i>		<t>adu:eñarse</t><xr><en>take over; seize</en></xr></v>
+<v><i>adujar</i>		<t>cort:ar</t><xr><en>bend</en></xr></v>
+<v><i>adular</i>		<t>cort:ar</t><xr><en>flatter</en></xr></v>
+<v><i>adulciguar</i>		<t>averig:uar</t><xr><en>sweeten</en></xr></v>
+<v><i>adulterar</i>		<t>cort:ar</t><xr><en>adulterate</en></xr></v>
+<v><i>adulzar</i>		<t>ca:zar</t><xr><en>sweeten</en></xr></v>
+<v><i>adulzorar</i>		<t>cort:ar</t><xr><en>sweeten</en></xr></v>
+<v><i>adumbrar</i>		<t>cort:ar</t><xr><en>foreshadow; outline</en></xr></v>
+<v><i>adunar</i>		<t>cort:ar</t><xr><en>add up; gather</en></xr></v>
+<v><i>advenir</i>		<t>v:enir</t><xr><en>happen; come about</en></xr></v>
+<v><i>adverar</i>		<t>cort:ar</t><xr><en>warn</en></xr></v>
+<v><i>adverbializar</i>		<t>ca:zar</t><xr><en>adverbialize</en></xr></v>
+<v><i>advertir</i>		<t>adv:ertir</t><xr><en>warn; advise; notice</en></xr></v>
+<v><i>adyacer</i>		<t>ya:cer</t><xr><en>adjoin</en></xr></v>
+<v><i>aerotransportar</i>		<t>cort:ar</t><xr><en>airlift</en></xr></v>
 <v><i>afacer</i>		<t>satisf:acer</t></v>
-<v><i>afamar</i>		<t>cort:ar</t></v>
-<v><i>afanar</i>		<t>cort:ar</t></v>
-<v><i>afarolarse</i>		<t>afar:olarse</t></v>
-<v><i>afear</i>		<t>cort:ar</t></v>
-<v><i>afeccionarse</i>		<t>abrib:onarse</t></v>
-<v><i>afectar</i>		<t>cort:ar</t></v>
-<v><i>afeitar</i>		<t>cort:ar</t></v>
+<v><i>afamar</i>		<t>cort:ar</t><xr><en>fame; make famous</en></xr></v>
+<v><i>afanar</i>		<t>cort:ar</t><xr><en>steal</en></xr></v>
+<v><i>afarolarse</i>		<t>afar:olarse</t><xr><en>show off</en></xr></v>
+<v><i>afear</i>		<t>cort:ar</t><xr><en>make ugly; criticize</en></xr></v>
+<v><i>afeccionarse</i>		<t>abrib:onarse</t><xr><en>become fond of</en></xr></v>
+<v><i>afectar</i>		<t>cort:ar</t><xr><en>affect</en></xr></v>
+<v><i>afeitar</i>		<t>cort:ar</t><xr><en>shave</en></xr></v>
 <v><i>afelpar</i>		<t>cort:ar</t></v>
-<v><i>afeminar</i>		<t>cort:ar</t></v>
-<v><i>aferrar</i>		<t>af:errar</t></v>
-<v><i>afianzar</i>		<t>ca:zar</t></v>
-<v><i>afiatarse</i>		<t>ac:atarse</t></v>
-<v><i>aficiar</i>		<t>cort:ar</t></v>
-<v><i>aficionar</i>		<t>cort:ar</t></v>
-<v><i>afiebrarse</i>		<t>afi:ebrarse</t></v>
-<v><i>afilar</i>		<t>cort:ar</t></v>
-<v><i>afiliar</i>		<t>cort:ar</t></v>
-<v><i>afiligranar</i>		<t>cort:ar</t></v>
-<v><i>afilorar</i>		<t>cort:ar</t></v>
-<v><i>afinar</i>		<t>cort:ar</t></v>
-<v><i>afincar</i>		<t>sa:car</t></v>
-<v><i>afirmar</i>		<t>cort:ar</t></v>
-<v><i>afirolar</i>		<t>cort:ar</t></v>
+<v><i>afeminar</i>		<t>cort:ar</t><xr><en>feminize</en></xr></v>
+<v><i>aferrar</i>		<t>af:errar</t><xr><en>grasp; cling</en></xr></v>
+<v><i>afianzar</i>		<t>ca:zar</t><xr><en>strengthen; secure</en></xr></v>
+<v><i>afiatarse</i>		<t>ac:atarse</t><xr><en>get ready</en></xr></v>
+<v><i>aficiar</i>		<t>cort:ar</t><xr><en>be fond of; be a fan of</en></xr></v>
+<v><i>aficionar</i>		<t>cort:ar</t><xr><en>become fond of; be fond of</en></xr></v>
+<v><i>afiebrarse</i>		<t>afi:ebrarse</t><xr><en>have a fever</en></xr></v>
+<v><i>afilar</i>		<t>cort:ar</t><xr><en>sharpen</en></xr></v>
+<v><i>afiliar</i>		<t>cort:ar</t><xr><en>affiliate</en></xr></v>
+<v><i>afiligranar</i>		<t>cort:ar</t><xr><en>filigree</en></xr></v>
+<v><i>afilorar</i>		<t>cort:ar</t><xr><en>sharpen</en></xr></v>
+<v><i>afinar</i>		<t>cort:ar</t><xr><en>tune; sharpen</en></xr></v>
+<v><i>afincar</i>		<t>sa:car</t><xr><en>establish; settle</en></xr></v>
+<v><i>afirmar</i>		<t>cort:ar</t><xr><en>affirm; assert</en></xr></v>
+<v><i>afirolar</i>		<t>cort:ar</t><xr><en>sharpen</en></xr></v>
 <v><i>afistular</i>		<t>cort:ar</t></v>
 <v><i>aflautar</i>		<t>cort:ar</t></v>
-<v><i>afligir</i>		<t>afli:gir</t></v>
-<v><i>aflojar</i>		<t>cort:ar</t></v>
-<v><i>afluir</i>		<t>influ:ir</t></v>
+<v><i>afligir</i>		<t>afli:gir</t><xr><en>afflict; distress</en></xr></v>
+<v><i>aflojar</i>		<t>cort:ar</t><xr><en>loosen; relax</en></xr></v>
+<v><i>afluir</i>		<t>influ:ir</t><xr><en>flow in</en></xr></v>
 <v><i>afofar</i>		<t>cort:ar</t></v>
 <v><i>afogarar</i>		<t>cort:ar</t></v>
-<v><i>afollar</i>		<t>ac:ollar</t></v>
-<v><i>afondar</i>		<t>cort:ar</t></v>
-<v><i>aforar</i>		<t>af:orar</t></v>
-<v><i>aforrar</i>		<t>cort:ar</t></v>
-<v><i>afortunar</i>		<t>cort:ar</t></v>
+<v><i>afollar</i>		<t>ac:ollar</t><xr><en>cover with leaves; copulate</en></xr></v>
+<v><i>afondar</i>		<t>cort:ar</t><xr><en>deepen; sink</en></xr></v>
+<v><i>aforar</i>		<t>af:orar</t><xr><en>gauge; measure</en></xr></v>
+<v><i>aforrar</i>		<t>cort:ar</t><xr><en>save</en></xr></v>
+<v><i>afortunar</i>		<t>cort:ar</t><xr><en>fortuitously happen</en></xr></v>
 <v><i>afosarse</i>		<t>af:osarse</t></v>
-<v><i>afrailar</i>		<t>cort:ar</t></v>
-<v><i>afrancesar</i>		<t>cort:ar</t></v>
-<v><i>afrecharse</i>		<t>afr:echarse</t></v>
-<v><i>afrenillar</i>		<t>cort:ar</t></v>
-<v><i>afrentar</i>		<t>cort:ar</t></v>
-<v><i>afretar</i>		<t>cort:ar</t></v>
-<v><i>afreñir</i>		<t>r:eñir</t></v>
-<v><i>africanizar</i>		<t>ca:zar</t></v>
-<v><i>afrontar</i>		<t>cort:ar</t></v>
-<v><i>afrontilar</i>		<t>cort:ar</t></v>
-<v><i>afuetear</i>		<t>cort:ar</t></v>
-<v><i>afufar</i>		<t>cort:ar</t></v>
-<v><i>afutrarse</i>		<t>af:utrarse</t></v>
-<v><i>agabachar</i>		<t>cort:ar</t></v>
-<v><i>agachaparse</i>		<t>achul:aparse</t></v>
-<v><i>agachar</i>		<t>cort:ar</t></v>
+<v><i>afrailar</i>		<t>cort:ar</t><xr><en>frighten</en></xr></v>
+<v><i>afrancesar</i>		<t>cort:ar</t><xr><en>Frenchify</en></xr></v>
+<v><i>afrecharse</i>		<t>afr:echarse</t><xr><en>become angry</en></xr></v>
+<v><i>afrenillar</i>		<t>cort:ar</t><xr><en>bridle</en></xr></v>
+<v><i>afrentar</i>		<t>cort:ar</t><xr><en>affront; insult</en></xr></v>
+<v><i>afretar</i>		<t>cort:ar</t><xr><en>frighten</en></xr></v>
+<v><i>afreñir</i>		<t>r:eñir</t><xr><en>restrain; hold back</en></xr></v>
+<v><i>africanizar</i>		<t>ca:zar</t><xr><en>Africanize</en></xr></v>
+<v><i>afrontar</i>		<t>cort:ar</t><xr><en>face; confront</en></xr></v>
+<v><i>afrontilar</i>		<t>cort:ar</t><xr><en>face</en></xr></v>
+<v><i>afuetear</i>		<t>cort:ar</t><xr><en>whip</en></xr></v>
+<v><i>afufar</i>		<t>cort:ar</t><xr><en>puff</en></xr></v>
+<v><i>afutrarse</i>		<t>af:utrarse</t><xr><en>become disheveled</en></xr></v>
+<v><i>agabachar</i>		<t>cort:ar</t><xr><en>bend down; stoop</en></xr></v>
+<v><i>agachaparse</i>		<t>achul:aparse</t><xr><en>crouch</en></xr></v>
+<v><i>agachar</i>		<t>cort:ar</t><xr><en>lower; bend down</en></xr></v>
 <v><i>agalerar</i>		<t>cort:ar</t></v>
 <v><i>agamitar</i>		<t>cort:ar</t></v>
-<v><i>agamuzar</i>		<t>ca:zar</t></v>
-<v><i>agangrenarse</i>		<t>agangr:enarse</t></v>
+<v><i>agamuzar</i>		<t>ca:zar</t><xr><en>bend</en></xr></v>
+<v><i>agangrenarse</i>		<t>agangr:enarse</t><xr><en>gangrene</en></xr></v>
 <v><i>agarbarse</i>		<t>ag:arbarse</t></v>
-<v><i>agarrar</i>		<t>cort:ar</t></v>
+<v><i>agarrar</i>		<t>cort:ar</t><xr><en>grab; catch; hold</en></xr></v>
 <v><i>agarrochar</i>		<t>cort:ar</t></v>
-<v><i>agarrotar</i>		<t>cort:ar</t></v>
-<v><i>agarrotear</i>		<t>cort:ar</t></v>
-<v><i>agasajar</i>		<t>cort:ar</t></v>
-<v><i>agatizar</i>		<t>ca:zar</t></v>
+<v><i>agarrotar</i>		<t>cort:ar</t><xr><en>stiffen; seize</en></xr></v>
+<v><i>agarrotear</i>		<t>cort:ar</t><xr><en>strangle; choke</en></xr></v>
+<v><i>agasajar</i>		<t>cort:ar</t><xr><en>pamper; flatter</en></xr></v>
+<v><i>agatizar</i>		<t>ca:zar</t><xr><en>agitate</en></xr></v>
 <v><i>agauchar</i>		<t>cort:ar</t></v>
-<v><i>agavillar</i>		<t>cort:ar</t></v>
-<v><i>agazapar</i>		<t>cort:ar</t></v>
-<v><i>agenciar</i>		<t>cort:ar</t></v>
-<v><i>agermanarse</i>		<t>abarrag:anarse</t></v>
-<v><i>agigantar</i>		<t>cort:ar</t></v>
-<v><i>agilipollar</i>		<t>cort:ar</t></v>
-<v><i>agilitar</i>		<t>cort:ar</t></v>
-<v><i>agilizar</i>		<t>ca:zar</t></v>
+<v><i>agavillar</i>		<t>cort:ar</t><xr><en>bundle</en></xr></v>
+<v><i>agazapar</i>		<t>cort:ar</t><xr><en>crouch</en></xr></v>
+<v><i>agenciar</i>		<t>cort:ar</t><xr><en>arrange; procure</en></xr></v>
+<v><i>agermanarse</i>		<t>abarrag:anarse</t><xr><en>become related by blood</en></xr></v>
+<v><i>agigantar</i>		<t>cort:ar</t><xr><en>enlarge; amplify</en></xr></v>
+<v><i>agilipollar</i>		<t>cort:ar</t><xr><en>make foolish</en></xr></v>
+<v><i>agilitar</i>		<t>cort:ar</t><xr><en>streamline</en></xr></v>
+<v><i>agilizar</i>		<t>ca:zar</t><xr><en>speed up; streamline</en></xr></v>
 <v><i>agitanar</i>		<t>cort:ar</t></v>
-<v><i>agitar</i>		<t>cort:ar</t></v>
-<v><i>aglomerar</i>		<t>cort:ar</t></v>
-<v><i>aglutinar</i>		<t>cort:ar</t></v>
-<v><i>agobiar</i>		<t>cort:ar</t></v>
+<v><i>agitar</i>		<t>cort:ar</t><xr><en>shake; stir</en></xr></v>
+<v><i>aglomerar</i>		<t>cort:ar</t><xr><en>cluster; gather</en></xr></v>
+<v><i>aglutinar</i>		<t>cort:ar</t><xr><en>agglutinate; gather</en></xr></v>
+<v><i>agobiar</i>		<t>cort:ar</t><xr><en>overwhelm</en></xr></v>
 <v><i>agolar</i>		<t>cort:ar</t></v>
-<v><i>agolpar</i>		<t>cort:ar</t></v>
-<v><i>agonizar</i>		<t>ca:zar</t></v>
-<v><i>agorgojarse</i>		<t>agorg:ojarse</t></v>
+<v><i>agolpar</i>		<t>cort:ar</t><xr><en>gather; crowd together</en></xr></v>
+<v><i>agonizar</i>		<t>ca:zar</t><xr><en>agonize</en></xr></v>
+<v><i>agorgojarse</i>		<t>agorg:ojarse</t><xr><en>curl up</en></xr></v>
 <v><i>agorzomar</i>		<t>cort:ar</t></v>
-<v><i>agostar</i>		<t>cort:ar</t></v>
-<v><i>agraciar</i>		<t>cort:ar</t></v>
-<v><i>agradar</i>		<t>cort:ar</t></v>
-<v><i>agradecer</i>		<t>cono:cer</t></v>
+<v><i>agostar</i>		<t>cort:ar</t><xr><en>dry up; wither</en></xr></v>
+<v><i>agraciar</i>		<t>cort:ar</t><xr><en>grace; favor</en></xr></v>
+<v><i>agradar</i>		<t>cort:ar</t><xr><en>please</en></xr></v>
+<v><i>agradecer</i>		<t>cono:cer</t><xr><en>thank</en></xr></v>
 <v><i>agramar</i>		<t>cort:ar</t></v>
 <v><i>agramilar</i>		<t>cort:ar</t></v>
-<v><i>agrandar</i>		<t>cort:ar</t></v>
-<v><i>agravar</i>		<t>cort:ar</t></v>
-<v><i>agraviar</i>		<t>cort:ar</t></v>
-<v><i>agrazar</i>		<t>ca:zar</t></v>
-<v><i>agredir</i>		<t>viv:ir</t></v>
-<v><i>agregar</i>		<t>pag:ar</t></v>
-<v><i>agremiar</i>		<t>cort:ar</t></v>
-<v><i>agriar</i>		<t>cort:ar</t></v>
-<v><i>agrietar</i>		<t>cort:ar</t></v>
-<v><i>agrillarse</i>		<t>abab:illarse</t></v>
-<v><i>agringarse</i>		<t>agr:ingarse</t></v>
-<v><i>agrisar</i>		<t>cort:ar</t></v>
-<v><i>agrumar</i>		<t>cort:ar</t></v>
-<v><i>agrupar</i>		<t>cort:ar</t></v>
+<v><i>agrandar</i>		<t>cort:ar</t><xr><en>enlarge</en></xr></v>
+<v><i>agravar</i>		<t>cort:ar</t><xr><en>aggravate</en></xr></v>
+<v><i>agraviar</i>		<t>cort:ar</t><xr><en>offend; wrong</en></xr></v>
+<v><i>agrazar</i>		<t>ca:zar</t><xr><en>embrace</en></xr></v>
+<v><i>agredir</i>		<t>viv:ir</t><xr><en>attack; assault</en></xr></v>
+<v><i>agregar</i>		<t>pag:ar</t><xr><en>add</en></xr></v>
+<v><i>agremiar</i>		<t>cort:ar</t><xr><en>organize into a guild</en></xr></v>
+<v><i>agriar</i>		<t>cort:ar</t><xr><en>sour</en></xr></v>
+<v><i>agrietar</i>		<t>cort:ar</t><xr><en>crack</en></xr></v>
+<v><i>agrillarse</i>		<t>abab:illarse</t><xr><en>grill oneself</en></xr></v>
+<v><i>agringarse</i>		<t>agr:ingarse</t><xr><en>become anglicized</en></xr></v>
+<v><i>agrisar</i>		<t>cort:ar</t><xr><en>sour</en></xr></v>
+<v><i>agrumar</i>		<t>cort:ar</t><xr><en>sour; turn acidic</en></xr></v>
+<v><i>agrupar</i>		<t>cort:ar</t><xr><en>group</en></xr></v>
 <v><i>aguachar</i>		<t>cort:ar</t></v>
-<v><i>aguachinar</i>		<t>cort:ar</t></v>
+<v><i>aguachinar</i>		<t>cort:ar</t><xr><en>soak</en></xr></v>
 <v><i>aguadar</i>		<t>cort:ar</t></v>
-<v><i>aguaitar</i>		<t>cort:ar</t></v>
-<v><i>aguantar</i>		<t>cort:ar</t></v>
-<v><i>aguar</i>		<t>averig:uar</t></v>
-<v><i>aguardar</i>		<t>cort:ar</t></v>
-<v><i>aguarse</i>		<t>:aguarse</t></v>
-<v><i>aguasarse</i>		<t>acagu:asarse</t></v>
+<v><i>aguaitar</i>		<t>cort:ar</t><xr><en>lurk; spy</en></xr></v>
+<v><i>aguantar</i>		<t>cort:ar</t><xr><en>endure; bear; tolerate</en></xr></v>
+<v><i>aguar</i>		<t>averig:uar</t><xr><en>rain</en></xr></v>
+<v><i>aguardar</i>		<t>cort:ar</t><xr><en>wait</en></xr></v>
+<v><i>aguarse</i>		<t>:aguarse</t><xr><en>get wet</en></xr></v>
+<v><i>aguasarse</i>		<t>acagu:asarse</t><xr><en>get wet</en></xr></v>
 <v><i>aguazar</i>		<t>ca:zar</t></v>
-<v><i>agudizar</i>		<t>ca:zar</t></v>
-<v><i>aguerrir</i>		<t>abol:ir</t></v>
-<v><i>aguijar</i>		<t>cort:ar</t></v>
-<v><i>aguijonear</i>		<t>cort:ar</t></v>
-<v><i>aguizgar</i>		<t>pag:ar</t></v>
-<v><i>agujerar</i>		<t>cort:ar</t></v>
-<v><i>agujerear</i>		<t>cort:ar</t></v>
-<v><i>agusanarse</i>		<t>abarrag:anarse</t></v>
-<v><i>aguzar</i>		<t>ca:zar</t></v>
-<v><i>ahajar</i>		<t>cort:ar</t></v>
+<v><i>agudizar</i>		<t>ca:zar</t><xr><en>sharpen; intensify</en></xr></v>
+<v><i>aguerrir</i>		<t>abol:ir</t><xr><en>arm; prepare for battle</en></xr></v>
+<v><i>aguijar</i>		<t>cort:ar</t><xr><en>sting</en></xr></v>
+<v><i>aguijonear</i>		<t>cort:ar</t><xr><en>sting; provoke</en></xr></v>
+<v><i>aguizgar</i>		<t>pag:ar</t><xr><en>tease; provoke</en></xr></v>
+<v><i>agujerar</i>		<t>cort:ar</t><xr><en>pierce; perforate</en></xr></v>
+<v><i>agujerear</i>		<t>cort:ar</t><xr><en>pierce; perforate</en></xr></v>
+<v><i>agusanarse</i>		<t>abarrag:anarse</t><xr><en>rot; become rotten</en></xr></v>
+<v><i>aguzar</i>		<t>ca:zar</t><xr><en>sharpen; keen</en></xr></v>
+<v><i>ahajar</i>		<t>cort:ar</t><xr><en>gather</en></xr></v>
 <v><i>ahechar</i>		<t>cort:ar</t></v>
-<v><i>ahelear</i>		<t>cort:ar</t></v>
-<v><i>aherrojar</i>		<t>cort:ar</t></v>
-<v><i>aherrumbrar</i>		<t>cort:ar</t></v>
-<v><i>ahervorarse</i>		<t>aherv:orarse</t></v>
-<v><i>ahijar</i>		<t>ah:ijar</t></v>
-<v><i>ahilar</i>		<t>ah:ilar</t></v>
-<v><i>ahincar</i>		<t>ah:incar</t></v>
+<v><i>ahelear</i>		<t>cort:ar</t><xr><en>make a noise; shout</en></xr></v>
+<v><i>aherrojar</i>		<t>cort:ar</t><xr><en>shackle</en></xr></v>
+<v><i>aherrumbrar</i>		<t>cort:ar</t><xr><en>rust</en></xr></v>
+<v><i>ahervorarse</i>		<t>aherv:orarse</t><xr><en>boil over</en></xr></v>
+<v><i>ahijar</i>		<t>ah:ijar</t><xr><en>godparent; adopt</en></xr></v>
+<v><i>ahilar</i>		<t>ah:ilar</t><xr><en>spin</en></xr></v>
+<v><i>ahincar</i>		<t>ah:incar</t><xr><en>urge; press</en></xr></v>
 <v><i>ahitar</i>		<t>ah:itar</t></v>
-<v><i>ahocicar</i>		<t>sa:car</t></v>
-<v><i>ahocinarse</i>		<t>achap:inarse</t></v>
-<v><i>ahogar</i>		<t>pag:ar</t></v>
-<v><i>ahondar</i>		<t>cort:ar</t></v>
-<v><i>ahorcajarse</i>		<t>ahorc:ajarse</t></v>
-<v><i>ahorcar</i>		<t>sa:car</t></v>
-<v><i>ahormar</i>		<t>cort:ar</t></v>
-<v><i>ahornagarse</i>		<t>abot:agarse</t></v>
-<v><i>ahornar</i>		<t>cort:ar</t></v>
-<v><i>ahorquillar</i>		<t>cort:ar</t></v>
-<v><i>ahorrar</i>		<t>cort:ar</t></v>
-<v><i>ahoyar</i>		<t>cort:ar</t></v>
-<v><i>ahuchar</i>		<t>ah:uchar</t></v>
-<v><i>ahuchear</i>		<t>cort:ar</t></v>
-<v><i>ahuecar</i>		<t>sa:car</t></v>
-<v><i>ahuesarse</i>		<t>aburgu:esarse</t></v>
-<v><i>ahuevar</i>		<t>cort:ar</t></v>
-<v><i>ahumar</i>		<t>ah:umar</t></v>
-<v><i>ahusar</i>		<t>ah:usar</t></v>
-<v><i>ahuyentar</i>		<t>cort:ar</t></v>
-<v><i>airar</i>		<t>a:irar</t></v>
-<v><i>airear</i>		<t>cort:ar</t></v>
-<v><i>aislar</i>		<t>a:islar</t></v>
-<v><i>ajamonarse</i>		<t>abrib:onarse</t></v>
-<v><i>ajaquecarse</i>		<t>ajaqu:ecarse</t></v>
-<v><i>ajar</i>		<t>cort:ar</t></v>
-<v><i>ajardinar</i>		<t>cort:ar</t></v>
-<v><i>ajarse</i>		<t>ahorc:ajarse</t></v>
-<v><i>ajear</i>		<t>cort:ar</t></v>
-<v><i>ajetrear</i>		<t>cort:ar</t></v>
-<v><i>ajironar</i>		<t>cort:ar</t></v>
+<v><i>ahocicar</i>		<t>sa:car</t><xr><en>strangle</en></xr></v>
+<v><i>ahocinarse</i>		<t>achap:inarse</t><xr><en>hang oneself</en></xr></v>
+<v><i>ahogar</i>		<t>pag:ar</t><xr><en>drown; suffocate</en></xr></v>
+<v><i>ahondar</i>		<t>cort:ar</t><xr><en>deepen; delve into</en></xr></v>
+<v><i>ahorcajarse</i>		<t>ahorc:ajarse</t><xr><en>straddle</en></xr></v>
+<v><i>ahorcar</i>		<t>sa:car</t><xr><en>hang</en></xr></v>
+<v><i>ahormar</i>		<t>cort:ar</t><xr><en>shape; mold</en></xr></v>
+<v><i>ahornagarse</i>		<t>abot:agarse</t><xr><en>become horned</en></xr></v>
+<v><i>ahornar</i>		<t>cort:ar</t><xr><en>bend</en></xr></v>
+<v><i>ahorquillar</i>		<t>cort:ar</t><xr><en>hang</en></xr></v>
+<v><i>ahorrar</i>		<t>cort:ar</t><xr><en>save</en></xr></v>
+<v><i>ahoyar</i>		<t>cort:ar</t><xr><en>support</en></xr></v>
+<v><i>ahuchar</i>		<t>ah:uchar</t><xr><en>urge</en></xr></v>
+<v><i>ahuchear</i>		<t>cort:ar</t><xr><en>make a noise or sound</en></xr></v>
+<v><i>ahuecar</i>		<t>sa:car</t><xr><en>hollow out</en></xr></v>
+<v><i>ahuesarse</i>		<t>aburgu:esarse</t><xr><en>become sunburned</en></xr></v>
+<v><i>ahuevar</i>		<t>cort:ar</t><xr><en>chicken out</en></xr></v>
+<v><i>ahumar</i>		<t>ah:umar</t><xr><en>smoke</en></xr></v>
+<v><i>ahusar</i>		<t>ah:usar</t><xr><en>sharpen</en></xr></v>
+<v><i>ahuyentar</i>		<t>cort:ar</t><xr><en>scare away</en></xr></v>
+<v><i>airar</i>		<t>a:irar</t><xr><en>air</en></xr></v>
+<v><i>airear</i>		<t>cort:ar</t><xr><en>air</en></xr></v>
+<v><i>aislar</i>		<t>a:islar</t><xr><en>isolate</en></xr></v>
+<v><i>ajamonarse</i>		<t>abrib:onarse</t><xr><en>become jammed</en></xr></v>
+<v><i>ajaquecarse</i>		<t>ajaqu:ecarse</t><xr><en>suffer from a headache</en></xr></v>
+<v><i>ajar</i>		<t>cort:ar</t><xr><en>open slightly</en></xr></v>
+<v><i>ajardinar</i>		<t>cort:ar</t><xr><en>landscape</en></xr></v>
+<v><i>ajarse</i>		<t>ahorc:ajarse</t><xr><en>shrink</en></xr></v>
+<v><i>ajear</i>		<t>cort:ar</t><xr><en>shake</en></xr></v>
+<v><i>ajetrear</i>		<t>cort:ar</t><xr><en>bustle</en></xr></v>
+<v><i>ajironar</i>		<t>cort:ar</t><xr><en>iron out</en></xr></v>
 <v><i>ajobar</i>		<t>cort:ar</t></v>
-<v><i>ajorar</i>		<t>cort:ar</t></v>
-<v><i>ajornalar</i>		<t>cort:ar</t></v>
-<v><i>ajotar</i>		<t>cort:ar</t></v>
-<v><i>ajuarar</i>		<t>cort:ar</t></v>
+<v><i>ajorar</i>		<t>cort:ar</t><xr><en>age</en></xr></v>
+<v><i>ajornalar</i>		<t>cort:ar</t><xr><en>postpone</en></xr></v>
+<v><i>ajotar</i>		<t>cort:ar</t><xr><en>beat</en></xr></v>
+<v><i>ajuarar</i>		<t>cort:ar</t><xr><en>provide with a dowry</en></xr></v>
 <v><i>ajuglarar</i>		<t>cort:ar</t></v>
-<v><i>ajuiciar</i>		<t>cort:ar</t></v>
-<v><i>ajumarse</i>		<t>aj:umarse</t></v>
-<v><i>ajuntar</i>		<t>cort:ar</t></v>
-<v><i>ajustar</i>		<t>cort:ar</t></v>
-<v><i>ajusticiar</i>		<t>cort:ar</t></v>
-<v><i>alabar</i>		<t>cort:ar</t></v>
-<v><i>alabear</i>		<t>cort:ar</t></v>
-<v><i>alaciarse</i>		<t>abest:iarse</t></v>
-<v><i>alacranear</i>		<t>cort:ar</t></v>
-<v><i>alagar</i>		<t>pag:ar</t></v>
-<v><i>alagartarse</i>		<t>alag:artarse</t></v>
-<v><i>alambicar</i>		<t>sa:car</t></v>
-<v><i>alambrar</i>		<t>cort:ar</t></v>
-<v><i>alambrear</i>		<t>cort:ar</t></v>
+<v><i>ajuiciar</i>		<t>cort:ar</t><xr><en>judge</en></xr></v>
+<v><i>ajumarse</i>		<t>aj:umarse</t><xr><en>get drunk</en></xr></v>
+<v><i>ajuntar</i>		<t>cort:ar</t><xr><en>join; gather</en></xr></v>
+<v><i>ajustar</i>		<t>cort:ar</t><xr><en>adjust</en></xr></v>
+<v><i>ajusticiar</i>		<t>cort:ar</t><xr><en>execute</en></xr></v>
+<v><i>alabar</i>		<t>cort:ar</t><xr><en>praise</en></xr></v>
+<v><i>alabear</i>		<t>cort:ar</t><xr><en>praise</en></xr></v>
+<v><i>alaciarse</i>		<t>abest:iarse</t><xr><en>smooth out</en></xr></v>
+<v><i>alacranear</i>		<t>cort:ar</t><xr><en>sting like a scorpion</en></xr></v>
+<v><i>alagar</i>		<t>pag:ar</t><xr><en>flatter</en></xr></v>
+<v><i>alagartarse</i>		<t>alag:artarse</t><xr><en>stretch out like a lizard</en></xr></v>
+<v><i>alambicar</i>		<t>sa:car</t><xr><en>distill</en></xr></v>
+<v><i>alambrar</i>		<t>cort:ar</t><xr><en>wire</en></xr></v>
+<v><i>alambrear</i>		<t>cort:ar</t><xr><en>wire</en></xr></v>
 <v><i>alampar</i>		<t>cort:ar</t></v>
-<v><i>alancear</i>		<t>cort:ar</t></v>
-<v><i>alandrearse</i>		<t>alandr:earse</t></v>
-<v><i>alanzar</i>		<t>ca:zar</t></v>
-<v><i>alardear</i>		<t>cort:ar</t></v>
-<v><i>alargar</i>		<t>pag:ar</t></v>
-<v><i>alarmar</i>		<t>cort:ar</t></v>
+<v><i>alancear</i>		<t>cort:ar</t><xr><en>swing</en></xr></v>
+<v><i>alandrearse</i>		<t>alandr:earse</t><xr><en>sway</en></xr></v>
+<v><i>alanzar</i>		<t>ca:zar</t><xr><en>reach</en></xr></v>
+<v><i>alardear</i>		<t>cort:ar</t><xr><en>boast</en></xr></v>
+<v><i>alargar</i>		<t>pag:ar</t><xr><en>lengthen; extend</en></xr></v>
+<v><i>alarmar</i>		<t>cort:ar</t><xr><en>alarm; frighten</en></xr></v>
 <v><i>alastrar</i>		<t>cort:ar</t></v>
-<v><i>albardar</i>		<t>cort:ar</t></v>
-<v><i>albardear</i>		<t>cort:ar</t></v>
-<v><i>albañilear</i>		<t>cort:ar</t></v>
-<v><i>albear</i>		<t>cort:ar</t></v>
+<v><i>albardar</i>		<t>cort:ar</t><xr><en>saddle</en></xr></v>
+<v><i>albardear</i>		<t>cort:ar</t><xr><en>saddle</en></xr></v>
+<v><i>albañilear</i>		<t>cort:ar</t><xr><en>bricklay; build with bricks</en></xr></v>
+<v><i>albear</i>		<t>cort:ar</t><xr><en>bear witness</en></xr></v>
 <v><i>albeldar</i>		<t>ab:eldar</t></v>
-<v><i>albergar</i>		<t>pag:ar</t></v>
-<v><i>alborear</i>		<t>cort:ar</t></v>
-<v><i>alborotar</i>		<t>cort:ar</t></v>
-<v><i>alborozar</i>		<t>ca:zar</t></v>
-<v><i>albriciar</i>		<t>cort:ar</t></v>
-<v><i>albuminar</i>		<t>cort:ar</t></v>
-<v><i>alburear</i>		<t>cort:ar</t></v>
-<v><i>alcahuetear</i>		<t>cort:ar</t></v>
-<v><i>alcalizar</i>		<t>ca:zar</t></v>
-<v><i>alcanforar</i>		<t>cort:ar</t></v>
-<v><i>alcantarillar</i>		<t>cort:ar</t></v>
-<v><i>alcanzar</i>		<t>ca:zar</t></v>
-<v><i>alcoholar</i>		<t>cort:ar</t></v>
-<v><i>alcoholizar</i>		<t>ca:zar</t></v>
+<v><i>albergar</i>		<t>pag:ar</t><xr><en>house; host</en></xr></v>
+<v><i>alborear</i>		<t>cort:ar</t><xr><en>dawn</en></xr></v>
+<v><i>alborotar</i>		<t>cort:ar</t><xr><en>stir up; agitate</en></xr></v>
+<v><i>alborozar</i>		<t>ca:zar</t><xr><en>rejoice; delight</en></xr></v>
+<v><i>albriciar</i>		<t>cort:ar</t><xr><en>announce good news; rejoice</en></xr></v>
+<v><i>albuminar</i>		<t>cort:ar</t><xr><en>albuminize</en></xr></v>
+<v><i>alburear</i>		<t>cort:ar</t><xr><en>pun; make a double entendre</en></xr></v>
+<v><i>alcahuetear</i>		<t>cort:ar</t><xr><en>act as a go-between; facilitate a romantic relationship</en></xr></v>
+<v><i>alcalizar</i>		<t>ca:zar</t><xr><en>alkalize</en></xr></v>
+<v><i>alcanforar</i>		<t>cort:ar</t><xr><en>camphor</en></xr></v>
+<v><i>alcantarillar</i>		<t>cort:ar</t><xr><en>lay a sewer</en></xr></v>
+<v><i>alcanzar</i>		<t>ca:zar</t><xr><en>reach; achieve</en></xr></v>
+<v><i>alcoholar</i>		<t>cort:ar</t><xr><en>alcoholize</en></xr></v>
+<v><i>alcoholizar</i>		<t>ca:zar</t><xr><en>alcoholize</en></xr></v>
 <v><i>alcorzar</i>		<t>ca:zar</t></v>
-<v><i>aldabear</i>		<t>cort:ar</t></v>
-<v><i>alear</i>		<t>cort:ar</t></v>
-<v><i>alebrarse</i>		<t>al:ebrarse</t></v>
-<v><i>alebrestarse</i>		<t>alebr:estarse</t></v>
-<v><i>alebronarse</i>		<t>abrib:onarse</t></v>
-<v><i>aleccionar</i>		<t>cort:ar</t></v>
+<v><i>aldabear</i>		<t>cort:ar</t><xr><en>knock</en></xr></v>
+<v><i>alear</i>		<t>cort:ar</t><xr><en>leap; jump</en></xr></v>
+<v><i>alebrarse</i>		<t>al:ebrarse</t><xr><en>become wild; get excited</en></xr></v>
+<v><i>alebrestarse</i>		<t>alebr:estarse</t><xr><en>become agitated; get excited</en></xr></v>
+<v><i>alebronarse</i>		<t>abrib:onarse</t><xr><en>become agitated; get worked up</en></xr></v>
+<v><i>aleccionar</i>		<t>cort:ar</t><xr><en>instruct; teach</en></xr></v>
 <v><i>alechugar</i>		<t>pag:ar</t></v>
 <v><i>alegamar</i>		<t>cort:ar</t></v>
-<v><i>aleganarse</i>		<t>abarrag:anarse</t></v>
-<v><i>alegar</i>		<t>pag:ar</t></v>
-<v><i>alegorizar</i>		<t>ca:zar</t></v>
-<v><i>alegrar</i>		<t>cort:ar</t></v>
-<v><i>alejar</i>		<t>cort:ar</t></v>
-<v><i>alelar</i>		<t>cort:ar</t></v>
+<v><i>aleganarse</i>		<t>abarrag:anarse</t><xr><en>claim</en></xr></v>
+<v><i>alegar</i>		<t>pag:ar</t><xr><en>allege; claim</en></xr></v>
+<v><i>alegorizar</i>		<t>ca:zar</t><xr><en>allegorize</en></xr></v>
+<v><i>alegrar</i>		<t>cort:ar</t><xr><en>cheer up</en></xr></v>
+<v><i>alejar</i>		<t>cort:ar</t><xr><en>distance</en></xr></v>
+<v><i>alelar</i>		<t>cort:ar</t><xr><en>stupefy; daze</en></xr></v>
 <v><i>alenguar</i>		<t>averig:uar</t></v>
-<v><i>alentar</i>		<t>acrec:entar</t></v>
-<v><i>aleonar</i>		<t>cort:ar</t></v>
-<v><i>alertar</i>		<t>cort:ar</t></v>
-<v><i>aletargar</i>		<t>pag:ar</t></v>
-<v><i>aletear</i>		<t>cort:ar</t></v>
+<v><i>alentar</i>		<t>acrec:entar</t><xr><en>encourage</en></xr></v>
+<v><i>aleonar</i>		<t>cort:ar</t><xr><en>encourage</en></xr></v>
+<v><i>alertar</i>		<t>cort:ar</t><xr><en>alert</en></xr></v>
+<v><i>aletargar</i>		<t>pag:ar</t><xr><en>delay; slow down</en></xr></v>
+<v><i>aletear</i>		<t>cort:ar</t><xr><en>flutter</en></xr></v>
 <v><i>aleudar</i>		<t>cort:ar</t></v>
-<v><i>alfabetizar</i>		<t>ca:zar</t></v>
-<v><i>alfalfar</i>		<t>cort:ar</t></v>
-<v><i>alfar</i>		<t>cort:ar</t></v>
-<v><i>alfeizar</i>		<t>ca:zar</t></v>
-<v><i>alfeñicarse</i>		<t>aborr:icarse</t></v>
-<v><i>alfilerar</i>		<t>cort:ar</t></v>
-<v><i>alfombrar</i>		<t>cort:ar</t></v>
-<v><i>alforzar</i>		<t>ca:zar</t></v>
+<v><i>alfabetizar</i>		<t>ca:zar</t><xr><en>alphabetize</en></xr></v>
+<v><i>alfalfar</i>		<t>cort:ar</t><xr><en>make hay</en></xr></v>
+<v><i>alfar</i>		<t>cort:ar</t><xr><en>make pottery</en></xr></v>
+<v><i>alfeizar</i>		<t>ca:zar</t><xr><en>provide a windowsill</en></xr></v>
+<v><i>alfeñicarse</i>		<t>aborr:icarse</t><xr><en>become weak</en></xr></v>
+<v><i>alfilerar</i>		<t>cort:ar</t><xr><en>pin</en></xr></v>
+<v><i>alfombrar</i>		<t>cort:ar</t><xr><en>carpet</en></xr></v>
+<v><i>alforzar</i>		<t>ca:zar</t><xr><en>force</en></xr></v>
 <v><i>algaliar</i>		<t>cort:ar</t></v>
-<v><i>algodonar</i>		<t>cort:ar</t></v>
-<v><i>alhajar</i>		<t>cort:ar</t></v>
-<v><i>alheñar</i>		<t>cort:ar</t></v>
-<v><i>aliar</i>		<t>gu:iar</t></v>
-<v><i>alicatar</i>		<t>cort:ar</t></v>
-<v><i>alicortar</i>		<t>cort:ar</t></v>
-<v><i>alienar</i>		<t>cort:ar</t></v>
-<v><i>aligerar</i>		<t>cort:ar</t></v>
-<v><i>alijar</i>		<t>cort:ar</t></v>
+<v><i>algodonar</i>		<t>cort:ar</t><xr><en>cotton</en></xr></v>
+<v><i>alhajar</i>		<t>cort:ar</t><xr><en>adorn; embellish</en></xr></v>
+<v><i>alheñar</i>		<t>cort:ar</t><xr><en>weave</en></xr></v>
+<v><i>aliar</i>		<t>gu:iar</t><xr><en>ally</en></xr></v>
+<v><i>alicatar</i>		<t>cort:ar</t><xr><en>tile</en></xr></v>
+<v><i>alicortar</i>		<t>cort:ar</t><xr><en>shorten</en></xr></v>
+<v><i>alienar</i>		<t>cort:ar</t><xr><en>alienate</en></xr></v>
+<v><i>aligerar</i>		<t>cort:ar</t><xr><en>lighten; relieve</en></xr></v>
+<v><i>alijar</i>		<t>cort:ar</t><xr><en>lighten</en></xr></v>
 <v><i>alijarar</i>		<t>cort:ar</t></v>
-<v><i>alimentar</i>		<t>cort:ar</t></v>
-<v><i>alimonarse</i>		<t>abrib:onarse</t></v>
-<v><i>alindar</i>		<t>cort:ar</t></v>
-<v><i>alinderar</i>		<t>cort:ar</t></v>
-<v><i>alinear</i>		<t>cort:ar</t></v>
-<v><i>alipegarse</i>		<t>aborr:egarse</t></v>
-<v><i>aliquebrar</i>		<t>aliqu:ebrar</t></v>
-<v><i>alisar</i>		<t>cort:ar</t></v>
-<v><i>alistar</i>		<t>cort:ar</t></v>
-<v><i>alivianar</i>		<t>cort:ar</t></v>
-<v><i>aliviar</i>		<t>cort:ar</t></v>
-<v><i>aliñar</i>		<t>cort:ar</t></v>
+<v><i>alimentar</i>		<t>cort:ar</t><xr><en>feed</en></xr></v>
+<v><i>alimonarse</i>		<t>abrib:onarse</t><xr><en>mix together</en></xr></v>
+<v><i>alindar</i>		<t>cort:ar</t><xr><en>delimit; define boundaries</en></xr></v>
+<v><i>alinderar</i>		<t>cort:ar</t><xr><en>mark the boundaries</en></xr></v>
+<v><i>alinear</i>		<t>cort:ar</t><xr><en>align</en></xr></v>
+<v><i>alipegarse</i>		<t>aborr:egarse</t><xr><en>stick together</en></xr></v>
+<v><i>aliquebrar</i>		<t>aliqu:ebrar</t><xr><en>break apart</en></xr></v>
+<v><i>alisar</i>		<t>cort:ar</t><xr><en>smooth; straighten</en></xr></v>
+<v><i>alistar</i>		<t>cort:ar</t><xr><en>prepare; enlist</en></xr></v>
+<v><i>alivianar</i>		<t>cort:ar</t><xr><en>lighten</en></xr></v>
+<v><i>aliviar</i>		<t>cort:ar</t><xr><en>relieve</en></xr></v>
+<v><i>aliñar</i>		<t>cort:ar</t><xr><en>season; dress</en></xr></v>
 <v><i>aljofarar</i>		<t>cort:ar</t></v>
 <v><i>aljofifar</i>		<t>cort:ar</t></v>
-<v><i>allanar</i>		<t>cort:ar</t></v>
-<v><i>allegar</i>		<t>pag:ar</t></v>
-<v><i>almacenar</i>		<t>cort:ar</t></v>
-<v><i>almacigar</i>		<t>pag:ar</t></v>
+<v><i>allanar</i>		<t>cort:ar</t><xr><en>level; break into</en></xr></v>
+<v><i>allegar</i>		<t>pag:ar</t><xr><en>allege; claim</en></xr></v>
+<v><i>almacenar</i>		<t>cort:ar</t><xr><en>store</en></xr></v>
+<v><i>almacigar</i>		<t>pag:ar</t><xr><en>store; stash</en></xr></v>
 <v><i>almadiar</i>		<t>cort:ar</t></v>
 <v><i>almagrar</i>		<t>cort:ar</t></v>
 <v><i>almarbatar</i>		<t>cort:ar</t></v>

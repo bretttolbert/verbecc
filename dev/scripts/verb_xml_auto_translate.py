@@ -8,7 +8,6 @@ import os
 import re
 import tempfile
 import time
-from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TypeGuard
 from urllib.error import HTTPError, URLError
@@ -17,6 +16,15 @@ from xml.parsers import expat
 from xml.sax.saxutils import escape
 
 from verbecc.core.defs.constants.grammar_defines import SUPPORTED_LANGUAGES
+
+if __package__:
+    from .verb_xml_pending import PendingVerb
+    from .verb_xml_process_result import ProcessResult
+    from .verb_xml_state import VerbState
+else:
+    from verb_xml_pending import PendingVerb
+    from verb_xml_process_result import ProcessResult
+    from verb_xml_state import VerbState
 
 logger = logging.getLogger(__name__)
 VERBS_DIR = Path(__file__).resolve().parents[2] / "src/verbecc/data/xml/verbs"
@@ -30,43 +38,6 @@ def is_object(value: object) -> TypeGuard[dict[object, object]]:
 
 def is_array(value: object) -> TypeGuard[list[object]]:
     return isinstance(value, list)
-
-
-@dataclass
-class PendingVerb:
-    infinitive: str
-    start: int
-    end: int
-    replacement_prefix: bytes
-    replacement_suffix: bytes
-    element_start: int
-    element_end: int
-
-    def replacement(self, translation: str) -> bytes:
-        return (
-            self.replacement_prefix
-            + escape(translation).encode("utf-8")
-            + self.replacement_suffix
-        )
-
-
-@dataclass
-class VerbState:
-    infinitive: list[str] = field(default_factory=list[str])
-    en_text: list[str] = field(default_factory=list[str])
-    xr_count: int = 0
-    en_count: int = 0
-    xr_start: int = 0
-    xr_end: int = 0
-    en_start: int = 0
-    en_end: int = 0
-    start: int = 0
-
-
-@dataclass
-class ProcessResult:
-    attempted: int
-    failed: int
 
 
 def find_pending(data: bytes, language: str) -> list[PendingVerb]:
