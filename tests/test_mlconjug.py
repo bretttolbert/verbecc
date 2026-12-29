@@ -4,8 +4,10 @@ import pytest
 import numpy as np
 import logging
 import random
+import pickle
 from types import SimpleNamespace
 from typing import Callable, cast
+from pathlib import Path
 from sklearn.exceptions import ConvergenceWarning
 
 from verbecc.core.conjugator.complete_conjugator import CompleteConjugator
@@ -20,6 +22,7 @@ from verbecc.core.mlconjug.data_set import DataSet
 from verbecc.core.mlconjug.model import Model
 from verbecc.core.mlconjug.predictor import TemplatePredictor
 from verbecc.core.mlconjug import predictor as predictor_module
+from verbecc.core.mlconjug import model_utils
 from verbecc.core.mlconjug.feature_extract import extract_verb_features
 from verbecc.core.inflectors.lang.fr import InflectorFr
 from verbecc.core.utils.config.verbecc_config_util import VerbeccConfigUtil
@@ -160,25 +163,128 @@ def test_training_logs_iteration_limit_without_suppressing_convergence_warning(
 
 
 @pytest.fixture
+def temporary_model_cache(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    (tmp_path / "data" / "models").mkdir(parents=True)
+    monkeypatch.chdir(tmp_path)
+
+    def files(_package: str) -> Path:
+        return tmp_path
+
+    monkeypatch.setattr(model_utils, "files", files)
+
+
+@pytest.fixture
+def small_training_pairs() -> list[tuple[str, str]]:
+    return [
+        ("parler", "aim:er"), ("chanter", "aim:er"),
+        ("manger", "aim:er"), ("aimer", "aim:er"),
+        ("finir", "fin:ir"), ("grandir", "fin:ir"),
+        ("rougir", "fin:ir"), ("choisir", "fin:ir"),
+    ]
+
+
+def test_model_cache_reuses_persisted_template_labels(
+    temporary_model_cache: None,
+    small_training_pairs: list[tuple[str, str]],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    first = TemplatePredictor(small_training_pairs, Lang.fr)
+    first_result = first.predict("jouer")
+
+    def unexpected_train(_self: Model, _samples: list[str], _labels: list[int]) -> None:
+        pytest.fail("A valid cached model should not be retrained")
+
+    monkeypatch.setattr(Model, "train", unexpected_train)
+    second = TemplatePredictor(small_training_pairs, Lang.fr)
+    assert second.predict("jouer") == first_result
+    assert second.model.template_names == tuple(second.data_set.templates)
+    second.data_set.templates.reverse()
+    assert second.predict("jouer") == first_result
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "new_template", "remove_template", "changed_verb", "changed_assignment",
+        "reordered", "legacy", "version", "sklearn_version", "language", "mapping",
+    ],
+)
+def test_model_cache_retrains_when_training_data_or_metadata_changes(
+    temporary_model_cache: None,
+    small_training_pairs: list[tuple[str, str]],
+    monkeypatch: pytest.MonkeyPatch,
+    change: str,
+) -> None:
+    previous = TemplatePredictor(small_training_pairs, Lang.fr)
+    cached = pickle.loads(pickle.dumps(previous.model))
+    changed = small_training_pairs.copy()
+    if change == "new_template":
+        changed.append(("xyzre", "aaa:re"))
+    elif change == "remove_template":
+        changed = [(verb, "aim:er") for verb, _ in changed]
+        changed += [("vendre", "ven:dre"), ("prendre", "ven:dre")]
+    elif change == "changed_verb":
+        changed[0] = ("jouer", "aim:er")
+    elif change == "changed_assignment":
+        changed[0] = ("parler", "fin:ir")
+    elif change == "reordered":
+        changed.reverse()
+    elif change == "legacy":
+        del cached.template_names
+    elif change == "version":
+        cached.training_version = -1
+    elif change == "sklearn_version":
+        cached.sklearn_version = "old-version"
+    elif change == "language":
+        cached.lang = Lang.es
+    elif change == "mapping":
+        assert cached.template_names is not None
+        cached.template_names = tuple(reversed(cached.template_names))
+
+    def load_model(_lang: Lang) -> Model:
+        return cached
+
+    monkeypatch.setattr(predictor_module, "load_model", load_model)
+    calls: list[Model] = []
+    original_train = Model.train
+
+    def tracked_train(self: Model, samples: list[str], labels: list[int]) -> None:
+        calls.append(self)
+        original_train(self, samples, labels)
+
+    monkeypatch.setattr(Model, "train", tracked_train)
+    updated = TemplatePredictor(changed, Lang.fr)
+    assert calls == [updated.model]
+    assert updated.model is not cached
+    assert updated.model.template_names == tuple(updated.data_set.templates)
+
+
+@pytest.fixture
 def mock_prediction_model(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr("verbecc.core.defs.types.data.verbs.config.ENABLE_ML_PREDICTION", True)
 
     def predict_proba(_verbs: list[str]) -> np.ndarray:
         return np.array([[0.1, 0.7, 0.2]])
 
-    def predict(_verbs: list[str]) -> list[int]:
-        return [0]
+    def train(_verbs: list[str], _labels: list[int]) -> None:
+        pass
 
     pipeline = SimpleNamespace(
         classes_=np.array([2, 0, 1]),
         predict_proba=predict_proba,
     )
-    model = SimpleNamespace(pipeline=pipeline, predict=predict)
+    def make_model(lang: Lang) -> SimpleNamespace:
+        return SimpleNamespace(pipeline=pipeline, train=train)
 
-    def load_model(_lang: Lang) -> SimpleNamespace:
-        return model
+    def load_model(_lang: Lang) -> None:
+        return None
+
+    def save_model(_model: object) -> str:
+        return "mock"
 
     monkeypatch.setattr(predictor_module, "load_model", load_model)
+    monkeypatch.setattr(predictor_module, "Model", make_model)
+    monkeypatch.setattr(predictor_module, "save_model", save_model)
 
 
 def test_prediction_selects_highest_ranked_compatible_template(

@@ -72,6 +72,10 @@ class Model:
             ]
         )
         self.lang = lang
+        self.template_names: tuple[str, ...] | None = None
+        self.training_fingerprint: str | None = None
+        self.training_version: int | None = None
+        self.sklearn_version: str | None = None
         return
 
     def __repr__(self) -> str:

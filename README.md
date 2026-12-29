@@ -93,8 +93,11 @@ with the language's inflection rules. If no template is compatible, it raises
 score for the selected template; compatibility does not guarantee correctness.
 New model training uses a fixed random seed for the dataset split and default
 estimators. Training logs iteration counts and flags stages reaching their
-limits; scikit-learn convergence warnings remain visible. Existing cached models
-are not retrained automatically, and reproducibility may vary across environments.
+limits; scikit-learn convergence warnings remain visible. Cached models retain
+their template label mapping and are retrained when legacy metadata is missing,
+the training data changes, or the model format or scikit-learn version changes.
+The first use of an older cache therefore retrains and replaces it, which may
+take some time. Reproducibility may vary across environments.
 
 ## Installation
 
