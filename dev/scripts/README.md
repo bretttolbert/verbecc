@@ -47,6 +47,9 @@ uv run --locked --extra dev python dev/scripts/external/compare_verbecc_conjugat
 `--lang` is required and accepts `ca`, `es`, `fr`, `it`, `pt`, or `ro`.
 Repeat `--source` to compare multiple sources; without it, conjugare.ro is used.
 The script does not check whether a source supports the selected language.
+For a reusable Romanian two-source correction workflow, select the
+[Romanian conjugation fixer](../../.github/agents/romanian-conjugation.agent.md)
+agent and provide an infinitive.
 The dexonline extractor selects the paradigm whose infinitive matches the input,
 including paradigms nested under another entry. It omits forms marked
 unrecommended or elided, and only reports forms provided by the site.
