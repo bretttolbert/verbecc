@@ -54,10 +54,9 @@ agent and provide an infinitive.
 The [Romanian conjugation agentic workflow](../../.github/workflows/romanian-conjugation.md)
 runs hourly at 23 minutes past the hour and can also be started manually in
 Actions with an optional `infinitive` input (without `a`, preserving
-diacritics). When the input is blank, the run randomly selects a verb,
-excluding those with open Romanian conjugation pull requests. A manually
-specified verb with an open PR is skipped. Scheduled runs skip processing
-while any previous `[romanian]` pull request remains open.
+diacritics). When the input is blank, the run randomly selects a verb. A run
+is skipped only if an open PR's title contains the selected or specified
+verb, regardless of the PR's prefix.
 
 The workflow compares both sources and opens a draft pull request only for
 consensus-backed fixes. Source failures and source disagreements are not
@@ -140,9 +139,10 @@ commits saved progress, including after a translation timeout. The agent
 reviews the commit and proposes it in a draft pull request. A timeout or
 nonzero script exit leaves the run incomplete. A job-level timeout, cancellation,
 or validation failure can prevent the saved progress from being committed.
-The workflow skips translation
-while its earlier draft pull request is open; merge or close it before the
-next run. Runs can incur OpenAI API and Copilot charges.
+Pull request titles include the language, for example
+`[translations] Verb XML (fr)`. The workflow skips translation while an
+earlier translation pull request is open; merge or close it before the next
+run. Runs can incur OpenAI API and Copilot charges.
 
 The workflow uses the GitHub Actions `copilot` environment. Configure its
 environment secrets `OPENAI_API_KEY` and `COPILOT_GITHUB_TOKEN`; an Agents

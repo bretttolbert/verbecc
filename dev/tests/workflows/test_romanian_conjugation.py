@@ -117,12 +117,34 @@ def test_random_selection_can_choose_each_candidate(
     assert (tmp_path / "agent/romanian-selection.txt").read_text().strip() == expected
 
 
-def test_manual_selection_excludes_open_pr_verbs(
-    run_selection: SelectionRunner, tmp_path: Path
+@pytest.mark.parametrize("event", ["schedule", "workflow_dispatch"])
+def test_unrelated_open_pr_does_not_block_random_verb(
+    run_selection: SelectionRunner, tmp_path: Path, event: str
 ) -> None:
-    result = run_selection("workflow_dispatch", ["[romanian] Fix conjugation of CA\u0302NTA"])
+    result = run_selection(event, ["[romanian] Fix conjugation of cânta"], index=1)
     assert result.returncode == 0, result.stderr
     assert (tmp_path / "agent/romanian-selection.txt").read_text().strip() == "lucra"
+
+
+@pytest.mark.parametrize("event", ["schedule", "workflow_dispatch"])
+def test_open_pr_with_random_verb_is_skipped(
+    run_selection: SelectionRunner, tmp_path: Path, event: str
+) -> None:
+    result = run_selection(event, ["Correct the verb CA\u0302NTA in Romanian"], index=0)
+    assert result.returncode == 0, result.stderr
+    assert "already open; skipped this run" in (
+        tmp_path / "agent/romanian-selection.txt"
+    ).read_text()
+
+
+def test_verb_inside_a_longer_word_is_skipped(
+    run_selection: SelectionRunner, tmp_path: Path
+) -> None:
+    result = run_selection("schedule", ["Fix lucrare"], index=1)
+    assert result.returncode == 0, result.stderr
+    assert "already open; skipped this run" in (
+        tmp_path / "agent/romanian-selection.txt"
+    ).read_text()
 
 
 def test_manual_input_overrides_random_selection(
@@ -151,25 +173,7 @@ def test_invalid_manual_input_is_rejected(run_selection: SelectionRunner) -> Non
     assert "Infinitive must contain only letters" in result.stderr
 
 
-def test_scheduled_run_skips_open_romanian_pr(
-    run_selection: SelectionRunner, tmp_path: Path
-) -> None:
-    result = run_selection("schedule", ["[romanian] Fix conjugation of cânta"])
-    assert result.returncode == 0, result.stderr
-    assert "skipped this scheduled run" in (
-        tmp_path / "agent/romanian-selection.txt"
-    ).read_text()
-
-
-def test_exhausted_candidates_and_pr_lookup_failure_are_errors(
-    run_selection: SelectionRunner,
-) -> None:
-    result = run_selection(
-        "workflow_dispatch",
-        ["[romanian] Fix conjugation of cânta", "[romanian] Fix conjugation of lucra"],
-    )
-    assert result.returncode != 0
-    assert "No Romanian verbs remain" in result.stderr
+def test_pr_lookup_failure_is_an_error(run_selection: SelectionRunner) -> None:
     assert run_selection("workflow_dispatch", [], gh_status=1).returncode != 0
 
 

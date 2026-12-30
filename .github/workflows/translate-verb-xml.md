@@ -71,7 +71,18 @@ pre-agent-steps:
       set -eu
       mkdir -p /tmp/gh-aw/agent
       report=/tmp/gh-aw/agent/translation-run-summary.txt
-      existing="$(gh pr list --state open --search '"[translations] Verb XML" in:title' --json title --jq '[.[] | select(.title == "[translations] Verb XML")] | length')"
+      gh pr list --state open --limit 1000 --search '"[translations] Verb XML" in:title' --json title > /tmp/gh-aw/agent/translation-open-prs.json
+      existing="$(python3 - <<'PY'
+      import json
+      from pathlib import Path
+
+      pull_requests = json.loads(Path("/tmp/gh-aw/agent/translation-open-prs.json").read_text(encoding="utf-8"))
+      titles = {"[translations] Verb XML"} | {
+          f"[translations] Verb XML ({lang})" for lang in ("es", "ca", "fr", "it", "pt", "ro")
+      }
+      print(sum(pr["title"] in titles for pr in pull_requests))
+      PY
+      )"
       if [ "$existing" -gt 0 ]; then
         printf '%s\n' 'An earlier translation pull request is still open; skipped this run.' > "$report"
         exit 0
@@ -145,7 +156,8 @@ only intended translation additions. If any change is unexpected or invalid,
 report it as incomplete and do not publish a pull request.
 
 If there is a verified commit, use create-pull-request to publish it in one
-draft pull request titled `Verb XML` (the configured prefix is added
+draft pull request titled `Verb XML (<lang>)`, replacing `<lang>` with the
+language code from the run summary (the configured prefix is added
 automatically). Include the language, count limit, timeout, any
 failures or timeouts, and
 validation performed. If there are no commits, report the outcomes with noop.
