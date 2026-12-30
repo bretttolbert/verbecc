@@ -484,6 +484,34 @@ def test_cli_count_is_shared_between_languages(monkeypatch: pytest.MonkeyPatch, 
     assert len(script.find_pending((tmp_path / "verbs-es.xml").read_bytes(), "es")) == 1
 
 
+@pytest.mark.parametrize("status", [401, 403])
+def test_cli_stops_on_authentication_failure(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, status: int
+) -> None:
+    for language in ("ca", "es"):
+        (tmp_path / f"verbs-{language}.xml").write_text(
+            f"<verbs-{language}><v><i>first</i></v><v><i>second</i></v><v><i>third</i></v></verbs-{language}>"
+        )
+    calls = 0
+
+    def open_url(request: Request, timeout: int) -> io.BytesIO:
+        nonlocal calls
+        calls += 1
+        if calls == 2:
+            raise HTTPError(request.full_url, status, "unauthorized", Message(), None)
+        return io.BytesIO(b'{"choices":[{"message":{"content":"{\\"translation\\":\\"go\\"}"}}]}')
+
+    monkeypatch.setattr(script, "LANGUAGES", {"ca": "Catalan", "es": "Spanish"})
+    monkeypatch.setattr(script, "VERBS_DIR", tmp_path)
+    monkeypatch.setattr(script, "urlopen", open_url)
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    monkeypatch.setattr(sys, "argv", ["translate", "--sleep", "0"])
+    assert script.main() == 1
+    assert calls == 2
+    assert [verb.infinitive for verb in script.find_pending((tmp_path / "verbs-ca.xml").read_bytes(), "ca")] == ["second", "third"]
+    assert len(script.find_pending((tmp_path / "verbs-es.xml").read_bytes(), "es")) == 3
+
+
 def test_cli_continues_across_languages_and_counts_failures(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     for language in ("ca", "es"):
         (tmp_path / f"verbs-{language}.xml").write_text(
