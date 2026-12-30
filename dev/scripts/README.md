@@ -61,9 +61,11 @@ retried automatically.
 
 The workflow compares both sources and opens a draft pull request only for
 consensus-backed fixes. Source failures and source disagreements are not
-evidence of an error. It needs the Actions secret `COPILOT_GITHUB_TOKEN` with
-account-level Copilot Requests read permission, and repository permission for
-Actions to create pull requests. The sites must be reachable from the agent.
+evidence of an error. It uses the GitHub Actions `copilot` environment and
+its `COPILOT_GITHUB_TOKEN` secret, a personal fine-grained PAT with the
+account-level Copilot Requests read permission. The token owner needs Copilot
+access. Repository permission for Actions to create pull requests is also
+required. The sites must be reachable from the agent.
 The workflow can incur Copilot charges; its pull requests do not trigger CI by
 default, so run checks before merging.
 
@@ -145,8 +147,10 @@ The workflow uses the GitHub Actions `copilot` environment. Configure its
 environment secrets `OPENAI_API_KEY` and `COPILOT_GITHUB_TOKEN`; an Agents
 secret alone is not available to GitHub Actions. The latter must be a
 fine-grained personal access token with account-level Copilot Requests read
-permission. Environment protection rules and deployment branch restrictions
-also apply. Before translating,
+permission, and its owner needs Copilot access. The environment secret takes
+precedence over a repository secret with the same name, so updating only the
+repository secret does not change the token used by this workflow. Environment
+protection rules and deployment branch restrictions also apply. Before translating,
 the workflow makes a small Copilot inference request to check that token; this
 may incur a charge. An OpenAI 401 or 403 stops translation immediately rather
 than trying more verbs. Enable GitHub

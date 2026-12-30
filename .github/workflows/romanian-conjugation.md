@@ -12,7 +12,7 @@ on:
 permissions:
   contents: read
   pull-requests: read
-  copilot-requests: write
+environment: copilot
 engine:
   id: copilot
   agent: romanian-conjugation
