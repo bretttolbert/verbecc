@@ -11,13 +11,13 @@ on:
       count:
         description: "Maximum number of verbs to process"
         type: number
-        default: 100
+        default: 3000
       timeout_minutes:
         description: "Translation timeout in minutes (1-300)"
         type: number
-        default: 10
+        default: 300
   schedule:
-    - cron: "37 6 * * 1"
+    - cron: "42 */6 * * *"
 permissions:
   contents: read
   pull-requests: read

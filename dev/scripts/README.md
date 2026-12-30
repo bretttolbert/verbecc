@@ -52,13 +52,12 @@ For a reusable Romanian two-source correction workflow, select the
 [Romanian conjugation fixer](../../.github/agents/romanian-conjugation.agent.md)
 agent and provide an infinitive.
 The [Romanian conjugation agentic workflow](../../.github/workflows/romanian-conjugation.md)
-runs daily at 07:23 UTC, selecting one entry from the Romanian verb list based
-on the UTC date. It can also be started manually in Actions with an optional
-`infinitive` input; leave it blank to use that day's selection. Enter the verb
-without `a`, preserving its diacritics. Scheduled runs skip processing while
-a previous `[romanian]` pull request remains open; manual runs can still
-target a verb. Selection advances with the calendar, so skipped days are not
-retried automatically.
+runs hourly at 23 minutes past the hour and can also be started manually in
+Actions with an optional `infinitive` input (without `a`, preserving
+diacritics). When the input is blank, the run randomly selects a verb,
+excluding those with open Romanian conjugation pull requests. A manually
+specified verb with an open PR is skipped. Scheduled runs skip processing
+while any previous `[romanian]` pull request remains open.
 
 The workflow compares both sources and opens a draft pull request only for
 consensus-backed fixes. Source failures and source disagreements are not
