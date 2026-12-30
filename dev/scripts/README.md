@@ -141,10 +141,12 @@ The workflow skips translation
 while its earlier draft pull request is open; merge or close it before the
 next run. Runs can incur OpenAI API and Copilot charges.
 
-The workflow requires GitHub Actions repository secrets named
-`OPENAI_API_KEY` and `COPILOT_GITHUB_TOKEN`; an Agents secret alone is not
-available to GitHub Actions. The latter must be a fine-grained personal access
-token with account-level Copilot Requests read permission. Before translating,
+The workflow uses the GitHub Actions `copilot` environment. Configure its
+environment secrets `OPENAI_API_KEY` and `COPILOT_GITHUB_TOKEN`; an Agents
+secret alone is not available to GitHub Actions. The latter must be a
+fine-grained personal access token with account-level Copilot Requests read
+permission. Environment protection rules and deployment branch restrictions
+also apply. Before translating,
 the workflow makes a small Copilot inference request to check that token; this
 may incur a charge. An OpenAI 401 or 403 stops translation immediately rather
 than trying more verbs. Enable GitHub

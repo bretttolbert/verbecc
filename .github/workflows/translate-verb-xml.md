@@ -21,6 +21,7 @@ on:
 permissions:
   contents: read
   pull-requests: read
+environment: copilot
 engine:
   id: copilot
   agent: translate-verb-xml
