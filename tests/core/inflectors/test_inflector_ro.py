@@ -157,6 +157,17 @@ def test_dogori_template_variants(
 
 
 @pytest.mark.parametrize(
+    "infinitive,expected",
+    [("retrograda", "retrogradare"), ("dansa", "dansare"), ("lucra", "lucrare")],
+)
+def test_dans_a_template_long_infinitive(
+    ccg: CompleteConjugator, infinitive: str, expected: str
+):
+    result = ccg.conjugate_mood_tense(infinitive, Moods.ro.Infinitiv, Tenses.ro.Lung)
+    assert [form[0] for form in result] == [expected]
+
+
+@pytest.mark.parametrize(
     "mood,tense,first_person",
     [
         (Moods.ro.Indicativ, Tenses.ro.PerfectCompus, "eu am"),
