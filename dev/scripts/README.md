@@ -12,7 +12,8 @@ uv sync --locked --extra dev
 ```
 
 See the [developer setup](../../README.md#developer-clone-github-repo-and-install)
-for details. Run the examples below from the repository root.
+for details and the [developer workflows guide](../README.md) for GitHub Actions
+authentication. Run the examples below from the repository root.
 
 ## Evaluate verb models
 
