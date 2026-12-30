@@ -455,7 +455,7 @@
 	<v>
 		<i>abrilejar</i>
 		<t>enve:jar</t>
-	</v>
+	<xr><en>be April-like (of the weather)</en></xr></v>
 	<v>
 		<i>abrillantar</i>
 		<t>cant:ar</t>
@@ -2360,7 +2360,7 @@
 	<v>
 		<i>aglevar</i>
 		<t>cant:ar</t>
-	</v>
+	<xr><en>form clods</en></xr></v>
 	<v>
 		<i>aglomerar</i>
 		<t>cant:ar</t>
@@ -2840,7 +2840,7 @@
 	<v>
 		<i>alcadufar</i>
 		<t>cant:ar</t>
-	</v>
+	<xr><en>raise water with a waterwheel</en></xr></v>
 	<v>
 		<i>alcalinitzar</i>
 		<t>cant:ar</t>
@@ -4752,7 +4752,7 @@
 	<v>
 		<i>apradar</i>
 		<t>cant:ar</t>
-	</v>
+	<xr><en>turn into a meadow</en></xr></v>
 	<v>
 		<i>apreciar</i>
 		<t>canvi:ar</t>
@@ -7270,7 +7270,7 @@
 	<v>
 		<i>banyarriquerar</i>
 		<t>cant:ar</t>
-	</v>
+	<xr><en>infest with longhorn beetles</en></xr></v>
 	<v>
 		<i>banyegar</i>
 		<t>preg:ar</t>
@@ -7358,7 +7358,7 @@
 	<v>
 		<i>barbutir</i>
 		<t>serv:ir</t>
-	</v>
+	<xr><en>mutter; mumble</en></xr></v>
 	<v>
 		<i>barquejar</i>
 		<t>enve:jar</t>
