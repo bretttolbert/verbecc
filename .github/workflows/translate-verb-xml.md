@@ -2,16 +2,32 @@
 description: Translate missing verb meanings and propose reviewed XML updates.
 on:
   workflow_dispatch:
+    inputs:
+      lang:
+        description: "Language (random selects one supported language)"
+        type: choice
+        default: random
+        options: [random, es, ca, fr, it, pt, ro]
+      count:
+        description: "Maximum number of verbs to process"
+        type: number
+        default: 100
+      timeout_minutes:
+        description: "Translation timeout in minutes (1-300)"
+        type: number
+        default: 10
   schedule:
     - cron: "37 6 * * 1"
 permissions:
   contents: read
   pull-requests: read
-  copilot-requests: write
 engine:
   id: copilot
   agent: translate-verb-xml
-timeout-minutes: 350
+timeout-minutes: 30
+jobs:
+  agent:
+    timeout-minutes: 360
 excluded-env:
   - OPENAI_API_KEY
   - GH_TOKEN
@@ -29,10 +45,27 @@ steps:
       version: "0.13.7"
       enable-cache: false
 pre-agent-steps:
-  - name: Translate and validate each language
+  - name: Verify Copilot access
+    env:
+      COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+    run: |
+      set -eu
+      if [ -z "$COPILOT_GITHUB_TOKEN" ]; then
+        echo "::error::The Actions secret COPILOT_GITHUB_TOKEN is required."
+        exit 1
+      fi
+      cd "$RUNNER_TEMP"
+      if ! timeout 90s copilot -p 'Respond with OK.' --no-ask-user --disable-builtin-mcps > /dev/null; then
+        echo "::error::Copilot authentication or inference check failed."
+        exit 1
+      fi
+  - name: Translate and validate one language
     env:
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       GH_TOKEN: ${{ github.token }}
+      INPUT_LANG: ${{ inputs.lang }}
+      INPUT_COUNT: ${{ inputs.count }}
+      INPUT_TIMEOUT_MINUTES: ${{ inputs.timeout_minutes }}
     run: |
       set -eu
       mkdir -p /tmp/gh-aw/agent
@@ -46,25 +79,48 @@ pre-agent-steps:
         echo "::error::The Actions secret OPENAI_API_KEY is required."
         exit 1
       fi
+      python3 - <<'PY'
+      import os
+      import secrets
+      from pathlib import Path
+
+      languages = ("es", "ca", "fr", "it", "pt", "ro")
+      lang = os.environ["INPUT_LANG"] or "random"
+      if lang == "random":
+          lang = secrets.choice(languages)
+      if lang not in languages:
+          raise ValueError("Invalid language")
+      count = os.environ["INPUT_COUNT"] or "100"
+      if not count.isascii() or not count.isdecimal():
+          raise ValueError("Count must be a non-negative integer")
+      timeout_minutes = os.environ["INPUT_TIMEOUT_MINUTES"] or "10"
+      if (not timeout_minutes.isascii() or not timeout_minutes.isdecimal()
+              or not 1 <= int(timeout_minutes) <= 300):
+          raise ValueError("Timeout must be a whole number of minutes from 1 to 300")
+      Path("/tmp/gh-aw/agent/translation-parameters.txt").write_text(
+          f"{lang} {count} {timeout_minutes}\n", encoding="utf-8"
+      )
+      PY
+      read -r lang count timeout_minutes < /tmp/gh-aw/agent/translation-parameters.txt
       git switch -c "translate-verbs-${GITHUB_RUN_ID}"
-      : > "$report"
-      for lang in es ca fr it pt ro; do
-        path="src/verbecc/data/xml/verbs/verbs-${lang}.xml"
-        if timeout --signal=TERM --kill-after=30s 45m \
-          uv run --locked --extra dev python dev/scripts/xml/verb_xml_auto_translate/verb_xml_auto_translate.py --lang "$lang" --sleep 2; then
-          status=0
-        else
-          status=$?
-        fi
-        printf '%s: translator exit status %s\n' "$lang" "$status" >> "$report"
-        if ! git diff --quiet -- "$path"; then
-          git diff --check -- "$path"
-          uv run --locked --extra dev pytest "tests/core/parsers/test_verbs_parser.py::test_verb_dtd_allows_optional_translation[${lang}]"
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit --only -m "Translate ${lang} verb meanings" \
-            -m 'Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>' -- "$path"
-        fi
-      done
+      path="src/verbecc/data/xml/verbs/verbs-${lang}.xml"
+      if timeout --signal=TERM --kill-after=30s "${timeout_minutes}m" \
+        uv run --locked --extra dev python dev/scripts/xml/verb_xml_auto_translate/verb_xml_auto_translate.py --lang "$lang" --count "$count" --sleep 2; then
+        status=0
+      else
+        status=$?
+      fi
+      printf '%s: count limit %s, timeout %s minutes, translator exit status %s\n' "$lang" "$count" "$timeout_minutes" "$status" > "$report"
+      if ! git diff --quiet -- "$path"; then
+        git diff --check -- "$path"
+        uv run --locked --extra dev pytest "tests/core/parsers/test_verbs_parser.py::test_verb_dtd_allows_optional_translation[${lang}]"
+        git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+          commit --only -m "Translate ${lang} verb meanings" \
+          -m 'Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>' -- "$path"
+      elif [ "$status" -ne 0 ]; then
+        echo "::error::Translation failed before any changes were saved."
+        exit "$status"
+      fi
 safe-outputs:
   create-pull-request:
     draft: true
@@ -76,18 +132,20 @@ safe-outputs:
 
 # Translate verb XML
 
-The trusted preparation step has already run the translator, validated XML,
-and committed each changed language separately. It limits each language to
-45 minutes; exit status 124 means the language timed out and is incomplete.
+The trusted preparation step has already run the translator for one language,
+validated the XML, and committed any changes. Exit status 124 means the run
+timed out; status 137 may mean it required forcible termination. Either means
+the run is incomplete.
 Read `/tmp/gh-aw/agent/translation-run-summary.txt` for the results. Do not
 rerun the translator: its credential is available only to the preparation step.
 
-Review every language commit against its parent, verifying that it contains
+Review the translation commit against its parent, verifying that it contains
 only intended translation additions. If any change is unexpected or invalid,
 report it as incomplete and do not publish a pull request.
 
-If there are verified commits, use create-pull-request to publish them in one
+If there is a verified commit, use create-pull-request to publish it in one
 draft pull request titled `Verb XML` (the configured prefix is added
-automatically). Include each language's outcome, failures or timeouts, and
+automatically). Include the language, count limit, timeout, any
+failures or timeouts, and
 validation performed. If there are no commits, report the outcomes with noop.
 Never push directly or include credentials in output.

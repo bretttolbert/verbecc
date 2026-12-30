@@ -406,6 +406,8 @@ def process_file(
             TypeError,
             expat.ExpatError,
         ) as error:
+            if isinstance(error, HTTPError) and error.code in (401, 403):
+                raise
             failed += 1
             logger.error("[%s] Skipping %s: %s", language, verb.infinitive, error)
     logger.info(
@@ -529,6 +531,13 @@ def main() -> int:
                 TypeError,
                 expat.ExpatError,
             ) as error:
+                if isinstance(error, HTTPError) and error.code in (401, 403):
+                    logger.error(
+                        "OpenAI authentication or authorization failed (HTTP %d); "
+                        "check the API key and model access",
+                        error.code,
+                    )
+                    return 1
                 failed_files += 1
                 logger.error("[%s] Skipping file: %s", language, error)
                 continue

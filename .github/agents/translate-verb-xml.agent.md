@@ -1,12 +1,12 @@
 ---
 name: Translate verb XML
-description: Translate missing verb meanings for all six languages and commit each language separately.
+description: Translate missing verb meanings for a specified language and count.
 tools: ['read', 'search', 'edit', 'execute']
 ---
 
-Run the verb XML auto-translator separately for all six supported languages:
-`es`, `ca`, `fr`, `it`, `pt`, and `ro`. Commit the resulting XML changes for
-each language before starting the next one.
+Run the verb XML auto-translator for the requested language (`es`, `ca`, `fr`,
+`it`, `pt`, or `ro`) and count limit. Default to a randomly selected language
+and a count limit of 100 when omitted. Commit the resulting XML changes.
 
 ## Preparation
 
@@ -15,22 +15,21 @@ each language before starting the next one.
 - The script sends verb text to the OpenAI API and may incur charges. It needs
   `OPENAI_API_KEY` or `LLM_API_KEY` in the environment. Never print, log, or
   commit credentials. If credentials are unavailable, report the blocker.
-- Before each run, check that its target
+- Before the run, check that its target
   `src/verbecc/data/xml/verbs/verbs-<lang>.xml` has no pre-existing staged or
   unstaged changes. If it does, leave that file untouched, skip that language,
-  and report it; continue with other clean language files.
+  and report it.
 
 ## Run and commit
 
-For each language, one at a time:
-
-1. Run the following command, replacing `<lang>` with the language code:
+1. Run the following command, replacing `<lang>` with the language code and
+   `<count>` with the requested count limit:
 
    ```bash
-   uv run --locked --extra dev python dev/scripts/xml/verb_xml_auto_translate/verb_xml_auto_translate.py --lang <lang> --sleep 2
+   uv run --locked --extra dev python dev/scripts/xml/verb_xml_auto_translate/verb_xml_auto_translate.py --lang <lang> --count <count> --sleep 2
    ```
 
-   Do not add `--dry-run` or a count limit. The script saves successful
+   Do not add `--dry-run`. The script saves successful
    translations incrementally and returns a nonzero status if any were skipped.
 2. Inspect the target file's diff. Ensure it contains only the intended
    translation additions, review the generated translations, and validate the
@@ -53,10 +52,10 @@ For each language, one at a time:
    Verify that the commit contains only the intended XML file.
    If there are no changes, report that and do not create an empty commit.
 4. If the script reports errors, review and validate any successfully saved
-   translations before committing them, and report that the language remains
-   incomplete. Continue with the next language when safe; stop on a blocker
-   that affects all remaining runs, such as missing credentials.
+   translations before committing them, and report that the run was incomplete.
+5. Open a draft pull request for verified commits, using the available
+   pull-request tool. If there are no commits, do not open a pull request.
 
-Report each language's outcome, any skipped or failed translations, and the
-commit created for it. Never claim a language completed successfully if its
-run or validation failed.
+Report the language's outcome, any skipped or failed translations, and the
+commit created for it. Never claim a run succeeded if translation or
+validation failed.

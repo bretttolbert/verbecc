@@ -124,22 +124,30 @@ uv run --locked --extra dev python dev/scripts/xml/verb_xml_auto_translate/verb_
 ```
 
 The [Translate verb XML agent](../../.github/agents/translate-verb-xml.agent.md)
-runs the translator for each supported language and commits each changed XML
-file separately.
+runs the translator for a chosen language and count, commits verified changes,
+and opens a draft pull request. The count limit defaults to 100.
 
 The [translation agentic workflow](../../.github/workflows/translate-verb-xml.md)
 runs weekly on Monday at 06:37 UTC and can also be started from the Actions
-tab. Its preparation step runs and validates each language separately, with a
-45-minute limit per language, and commits saved progress. The agent reviews
-those commits and proposes them in a draft pull request. A timeout or nonzero
-script exit leaves that language incomplete. The workflow skips translation
+tab with optional `lang`, `count`, and `timeout_minutes` inputs. When no
+language is specified, it chooses one of the six languages at random. The
+count limit defaults to 100; the translation timeout defaults to 10 minutes
+and accepts whole minutes from 1 to 300. The preparation step validates and
+commits saved progress, including after a translation timeout. The agent
+reviews the commit and proposes it in a draft pull request. A timeout or
+nonzero script exit leaves the run incomplete. A job-level timeout, cancellation,
+or validation failure can prevent the saved progress from being committed.
+The workflow skips translation
 while its earlier draft pull request is open; merge or close it before the
 next run. Runs can incur OpenAI API and Copilot charges.
 
 The workflow requires GitHub Actions repository secrets named
 `OPENAI_API_KEY` and `COPILOT_GITHUB_TOKEN`; an Agents secret alone is not
 available to GitHub Actions. The latter must be a fine-grained personal access
-token with account-level Copilot Requests read permission. Enable GitHub
+token with account-level Copilot Requests read permission. Before translating,
+the workflow makes a small Copilot inference request to check that token; this
+may incur a charge. An OpenAI 401 or 403 stops translation immediately rather
+than trying more verbs. Enable GitHub
 Actions and allow it to create pull requests in the repository settings.
 The OpenAI key is passed to the trusted preparation step, not the agent
 sandbox. That step executes repository code and installs locked dependencies
@@ -154,7 +162,7 @@ The script logs request progress and the original and proposed `<v>` XML for
 each translation, including during a dry run. It removes the infinitive marker
 `to` at the start of generated translations and after semicolons; existing
 translations are not changed.
-The default model is `gpt-4o-mini`; select another with `--model` or
+The default model is `gpt-6-luna`; select another with `--model` or
 `LLM_MODEL`. The script sends `temperature=0.2` for known supporting GPT-4.1,
 GPT-4o (excluding search), legacy GPT, and `gpt-5-chat-latest` models. Known
 GPT-5.1, GPT-5.2, GPT-5.4, GPT-5.6, GPT-6, and GPT-6.1 models receive it only
