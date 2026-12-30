@@ -91,10 +91,10 @@ pre-agent-steps:
           lang = secrets.choice(languages)
       if lang not in languages:
           raise ValueError("Invalid language")
-      count = os.environ["INPUT_COUNT"] or "100"
+      count = os.environ["INPUT_COUNT"] or "3000"
       if not count.isascii() or not count.isdecimal():
           raise ValueError("Count must be a non-negative integer")
-      timeout_minutes = os.environ["INPUT_TIMEOUT_MINUTES"] or "10"
+      timeout_minutes = os.environ["INPUT_TIMEOUT_MINUTES"] or "300"
       if (not timeout_minutes.isascii() or not timeout_minutes.isdecimal()
               or not 1 <= int(timeout_minutes) <= 300):
           raise ValueError("Timeout must be a whole number of minutes from 1 to 300")

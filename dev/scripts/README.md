@@ -130,11 +130,12 @@ runs the translator for a chosen language and count, commits verified changes,
 and opens a draft pull request. The count limit defaults to 100.
 
 The [translation agentic workflow](../../.github/workflows/translate-verb-xml.md)
-runs weekly on Monday at 06:37 UTC and can also be started from the Actions
-tab with optional `lang`, `count`, and `timeout_minutes` inputs. When no
-language is specified, it chooses one of the six languages at random. The
-count limit defaults to 100; the translation timeout defaults to 10 minutes
-and accepts whole minutes from 1 to 300. The preparation step validates and
+runs every six hours at 42 minutes past the hour and can also be started from
+the Actions tab with optional `lang`, `count`, and `timeout_minutes` inputs.
+When no language is specified, it chooses one of the six languages at random.
+Manual and scheduled runs default to 3,000 verbs and 300 minutes.
+The timeout accepts whole minutes from 1 to 300.
+The preparation step validates and
 commits saved progress, including after a translation timeout. The agent
 reviews the commit and proposes it in a draft pull request. A timeout or
 nonzero script exit leaves the run incomplete. A job-level timeout, cancellation,

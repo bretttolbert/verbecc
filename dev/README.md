@@ -43,8 +43,9 @@ documentation](https://github.github.com/gh-aw/reference/auth/#copilot_github_to
 
 Run either workflow from the repository's **Actions** tab, or wait for its
 scheduled run. Translation defaults to a random supported language, a
-maximum of 100 verbs, and a 10-minute timeout; all three are configurable for
-manual runs. After a translation timeout, saved changes are validated and
+maximum of 3,000 verbs, and a 300-minute timeout for both scheduled and
+manual runs; all three inputs are configurable for manual runs.
+After a translation timeout, saved changes are validated and
 committed if valid. Cancellation, job timeout, or validation failure can
 prevent a commit. See the [script documentation](scripts/README.md) for
 workflow details and limitations.
