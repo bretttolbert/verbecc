@@ -184,6 +184,17 @@ def test_dogori_popular_future_variants(ccg: CompleteConjugator):
 
 
 @pytest.mark.parametrize(
+    "infinitive,expected",
+    [("retrograda", "retrogradare"), ("dansa", "dansare")],
+)
+def test_dans_a_long_infinitive(
+    ccg: CompleteConjugator, infinitive: str, expected: str
+):
+    forms = ccg.conjugate_mood_tense(infinitive, Moods.ro.Infinitiv, Tenses.ro.Lung)
+    assert [tuple(form) for form in forms] == [(expected,)]
+
+
+@pytest.mark.parametrize(
     "tense,expected",
     [
         (
