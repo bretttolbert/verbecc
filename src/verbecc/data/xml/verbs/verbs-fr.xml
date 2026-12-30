@@ -1331,7 +1331,7 @@
 	<v>
 		<i>agricher</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>hook; snag</en></xr></v>
 	<v>
 		<i>agriffer</i>
 		<t>aim:er</t>
@@ -2098,7 +2098,7 @@
 	<v>
 		<i>aniser</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>flavor with anise</en></xr></v>
 	<v>
 		<i>ankyloser</i>
 		<t>aim:er</t>
@@ -2179,7 +2179,7 @@
 	<v>
 		<i>anordir</i>
 		<t>fin:ir</t>
-	</v>
+	<xr><en>head north</en></xr></v>
 	<v>
 		<i>antéposer</i>
 		<t>aim:er</t>
@@ -2722,7 +2722,7 @@
 	<v>
 		<i>arrenter</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>lease</en></xr></v>
 	<v>
 		<i>arrérager</i>
 		<t>man:ger</t>
@@ -3230,7 +3230,7 @@
 	<v>
 		<i>attiger</i>
 		<t>man:ger</t>
-	</v>
+	<xr><en>overdo it; exaggerate; go too far</en></xr></v>
 	<v>
 		<i>attirer</i>
 		<t>aim:er</t>
@@ -4151,7 +4151,7 @@
 	<v>
 		<i>bauger</i>
 		<t>man:ger</t>
-	</v>
+	<xr><en>wallow (in mud)</en></xr></v>
 	<v>
 		<i>bavarder</i>
 		<t>aim:er</t>
@@ -4859,7 +4859,7 @@
 	<v>
 		<i>bondériser</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>bonderize</en></xr></v>
 	<v>
 		<i>bonder</i>
 		<t>aim:er</t>
@@ -4877,7 +4877,7 @@
 	<v>
 		<i>bondonner</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>bung (a barrel)</en></xr></v>
 	<v>
 		<i>bonifier</i>
 		<t>aim:er</t>
@@ -5028,7 +5028,7 @@
 	<v>
 		<i>bouéler</i>
 		<t>rév:éler</t>
-	</v>
+	<xr><en>bellow; shout</en></xr></v>
 	<v>
 		<i>bouffer</i>
 		<t>aim:er</t>
@@ -5417,7 +5417,7 @@
 	<v>
 		<i>brêler</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>lash; tie down</en></xr></v>
 	<v>
 		<i>bréler</i>
 		<t>rév:éler</t>
@@ -5967,7 +5967,7 @@
 	<v>
 		<i>cadancher</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>lock</en></xr></v>
 	<v>
 		<i>cadastrer</i>
 		<t>aim:er</t>
@@ -6255,7 +6255,7 @@
 	<v>
 		<i>cambuter</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>tumble</en></xr></v>
 	<v>
 		<i>cameloter</i>
 		<t>aim:er</t>
@@ -6753,11 +6753,11 @@
 	<v>
 		<i>caséfier</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>caseate</en></xr></v>
 	<v>
 		<i>casemater</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>shelter in a casemate; fortify with casemates</en></xr></v>
 	<v>
 		<i>caser</i>
 		<t>aim:er</t>
@@ -6852,7 +6852,7 @@
 	<v>
 		<i>catir</i>
 		<t>fin:ir</t>
-	</v>
+	<xr><en>calender; set (a gemstone)</en></xr></v>
 	<v>
 		<i>cauchemarder</i>
 		<t>aim:er</t>
@@ -7017,7 +7017,7 @@
 	<v>
 		<i>césariser</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>perform a cesarean section on</en></xr></v>
 	<v>
 		<i>cesser</i>
 		<t>aim:er</t>
@@ -7028,7 +7028,7 @@
 	<v>
 		<i>chabler</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>haul timber by cable</en></xr></v>
 	<v>
 		<i>chagriner</i>
 		<t>aim:er</t>
@@ -7372,7 +7372,7 @@
 	<v>
 		<i>chauvir</i>
 		<t>chauv:ir</t>
-	</v>
+	<xr><en>prick up one's ears</en></xr></v>
 	<v>
 		<i>chavirer</i>
 		<t>aim:er</t>
@@ -7383,7 +7383,7 @@
 	<v>
 		<i>chelinguer</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>stink; reek</en></xr></v>
 	<v>
 		<i>cheminer</i>
 		<t>aim:er</t>
@@ -7429,7 +7429,7 @@
 	<v>
 		<i>chevaler</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>overlap</en></xr></v>
 	<v>
 		<i>chevaucher</i>
 		<t>aim:er</t>
@@ -7944,7 +7944,7 @@
 	<v>
 		<i>clampser</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>die</en></xr></v>
 	<v>
 		<i>clamser</i>
 		<t>aim:er</t>
@@ -8725,7 +8725,7 @@
 	<v>
 		<i>compisser</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>urinate on</en></xr></v>
 	<v>
 		<i>complaire</i>
 		<t>pl:aire</t>
@@ -8855,7 +8855,7 @@
 	<v>
 		<i>computer</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>compute; calculate</en></xr></v>
 	<v>
 		<i>concasser</i>
 		<t>aim:er</t>
@@ -9174,7 +9174,7 @@
 	<v>
 		<i>cônir</i>
 		<t>fin:ir</t>
-	</v>
+	<xr><en>have sexual intercourse with</en></xr></v>
 	<v>
 		<i>conjecturer</i>
 		<t>aim:er</t>
@@ -10155,7 +10155,7 @@
 	<v>
 		<i>couchailler</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>sleep around</en></xr></v>
 	<v>
 		<i>coucher</i>
 		<t>aim:er</t>
@@ -10264,7 +10264,7 @@
 	<v>
 		<i>courcailler</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>call (like a quail)</en></xr></v>
 	<v>
 		<i>courir</i>
 		<t>cour:ir</t>
@@ -10296,7 +10296,7 @@
 	<v>
 		<i>courtauder</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>shorten; cut short</en></xr></v>
 	<v>
 		<i>court-circuiter</i>
 		<t>aim:er</t>
@@ -10461,7 +10461,7 @@
 	<v>
 		<i>crapaüter</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>scramble over rough terrain; hike</en></xr></v>
 	<v>
 		<i>crapuler</i>
 		<t>aim:er</t>
@@ -10864,7 +10864,7 @@
 	<v>
 		<i>cuiter</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>get drunk</en></xr></v>
 	<v>
 		<i>cuivrer</i>
 		<t>aim:er</t>
@@ -11001,7 +11001,7 @@
 	<v>
 		<i>daller</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>pave with flagstones</en></xr></v>
 	<v>
 		<i>damasquiner</i>
 		<t>aim:er</t>
@@ -11250,7 +11250,7 @@
 	<v>
 		<i>débenzoler</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>remove benzene from</en></xr></v>
 	<v>
 		<i>débiliter</i>
 		<t>aim:er</t>
@@ -11261,7 +11261,7 @@
 	<v>
 		<i>débillarder</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>bevel; shape a curved stair stringer</en></xr></v>
 	<v>
 		<i>débiner</i>
 		<t>aim:er</t>
@@ -11293,7 +11293,7 @@
 	<v>
 		<i>débleuir</i>
 		<t>fin:ir</t>
-	</v>
+	<xr><en>remove the blue tint from</en></xr></v>
 	<v>
 		<i>débloquer</i>
 		<t>aim:er</t>
@@ -12557,7 +12557,7 @@
 	<v>
 		<i>décruer</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>scour (fabric)</en></xr></v>
 	<v>
 		<i>décruser</i>
 		<t>aim:er</t>
@@ -12715,7 +12715,7 @@
 	<v>
 		<i>défarder</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>remove makeup</en></xr></v>
 	<v>
 		<i>défatiguer</i>
 		<t>aim:er</t>
@@ -13622,7 +13622,7 @@
 	<v>
 		<i>délinéamenter</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>delineate</en></xr></v>
 	<v>
 		<i>délinéer</i>
 		<t>aim:er</t>
@@ -13696,7 +13696,7 @@
 	<v>
 		<i>déluter</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>unseal</en></xr></v>
 	<v>
 		<i>démaçonner</i>
 		<t>aim:er</t>
@@ -14085,7 +14085,7 @@
 	<v>
 		<i>démurger</i>
 		<t>man:ger</t>
-	</v>
+	<xr><en>clear (land) of stones</en></xr></v>
 	<v>
 		<i>démuseler</i>
 		<t>app:eler</t>
@@ -17624,7 +17624,7 @@
 	<v>
 		<i>duplexer</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>duplex</en></xr></v>
 	<v>
 		<i>dupliquer</i>
 		<t>aim:er</t>
@@ -17866,7 +17866,7 @@
 	<v>
 		<i>écanguer</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>scutch (flax or hemp)</en></xr></v>
 	<v>
 		<i>écarquiller</i>
 		<t>aim:er</t>
@@ -17891,7 +17891,7 @@
 	<v>
 		<i>écatir</i>
 		<t>fin:ir</t>
-	</v>
+	<xr><en>calender (fabric)</en></xr></v>
 	<v>
 		<i>échafauder</i>
 		<t>aim:er</t>
@@ -17909,7 +17909,7 @@
 	<v>
 		<i>échampir</i>
 		<t>fin:ir</t>
-	</v>
+	<xr><en>paint around (a design)</en></xr></v>
 	<v>
 		<i>échancrer</i>
 		<t>aim:er</t>
@@ -18228,7 +18228,7 @@
 	<v>
 		<i>écrapoutir</i>
 		<t>fin:ir</t>
-	</v>
+	<xr><en>squash; crush</en></xr></v>
 	<v>
 		<i>écraser</i>
 		<t>aim:er</t>
@@ -19114,7 +19114,7 @@
 	<v>
 		<i>embreler</i>
 		<t>p:eler</t>
-	</v>
+	<xr><en>lash; secure with ropes</en></xr></v>
 	<v>
 		<i>embrever</i>
 		<t>l:ever</t>
@@ -19349,7 +19349,7 @@
 	<v>
 		<i>emmortaiser</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>mortise</en></xr></v>
 	<v>
 		<i>emmouscailler</i>
 		<t>aim:er</t>
@@ -20158,7 +20158,7 @@
 	<v>
 		<i>endêver</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>infuriate</en></xr></v>
 	<v>
 		<i>endiabler</i>
 		<t>aim:er</t>
@@ -20253,7 +20253,7 @@
 	<v>
 		<i>enfaîter</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>ridge (a roof)</en></xr></v>
 	<v>
 		<i>enfanter</i>
 		<t>aim:er</t>
@@ -20747,7 +20747,7 @@
 	<v>
 		<i>enlier</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>bind together</en></xr></v>
 	<v>
 		<i>enligner</i>
 		<t>aim:er</t>
@@ -20884,7 +20884,7 @@
 	<v>
 		<i>enrêner</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>put reins on</en></xr></v>
 	<v>
 		<i>enrhumer</i>
 		<t>aim:er</t>
@@ -21476,7 +21476,7 @@
 	<v>
 		<i>envider</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>wind (thread onto a reel)</en></xr></v>
 	<v>
 		<i>envieillir</i>
 		<t>fin:ir</t>
@@ -21809,11 +21809,11 @@
 	<v>
 		<i>époutier</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>remove burrs from wool or fabric</en></xr></v>
 	<v>
 		<i>époutir</i>
 		<t>fin:ir</t>
-	</v>
+	<xr><en>trim; dress (stone)</en></xr></v>
 	<v>
 		<i>épouvanter</i>
 		<t>aim:er</t>
@@ -21929,7 +21929,7 @@
 	<v>
 		<i>érayer</i>
 		<t>pa:yer</t>
-	</v>
+	<xr><en>scratch</en></xr></v>
 	<v>
 		<i>éreinter</i>
 		<t>aim:er</t>
@@ -21982,7 +21982,7 @@
 	<v>
 		<i>esbigner</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>sneak off; clear out</en></xr></v>
 	<v>
 		<i>esbroufer</i>
 		<t>aim:er</t>
@@ -22028,7 +22028,7 @@
 	<v>
 		<i>escher</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>bait (a hook)</en></xr></v>
 	<v>
 		<i>esclaffer</i>
 		<t>aim:er</t>
@@ -23369,7 +23369,7 @@
 	<v>
 		<i>faluner</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>amend soil with falun</en></xr></v>
 	<v>
 		<i>familiariser</i>
 		<t>aim:er</t>
@@ -23464,7 +23464,7 @@
 	<v>
 		<i>fasciser</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>fascistize</en></xr></v>
 	<v>
 		<i>faseiller</i>
 		<t>aim:er</t>
@@ -23475,7 +23475,7 @@
 	<v>
 		<i>faseyer</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>flap (of a sail); flutter</en></xr></v>
 	<v>
 		<i>fatiguer</i>
 		<t>aim:er</t>
@@ -24333,7 +24333,7 @@
 	<v>
 		<i>forjeter</i>
 		<t>j:eter</t>
-	</v>
+	<xr><en>cast out; expel</en></xr></v>
 	<v>
 		<i>forlancer</i>
 		<t>pla:cer</t>
@@ -24344,11 +24344,11 @@
 	<v>
 		<i>forligner</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>degenerate; fail to live up to one’s ancestors</en></xr></v>
 	<v>
 		<i>forlonger</i>
 		<t>man:ger</t>
-	</v>
+	<xr><en>prolong; extend</en></xr></v>
 	<v>
 		<i>formaliser</i>
 		<t>aim:er</t>
@@ -24436,7 +24436,7 @@
 	<v>
 		<i>fouger</i>
 		<t>man:ger</t>
-	</v>
+	<xr><en>dig; root around</en></xr></v>
 	<v>
 		<i>fouiller</i>
 		<t>aim:er</t>
@@ -24853,7 +24853,7 @@
 	<v>
 		<i>frouer</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>imitate a partridge’s call; cheat</en></xr></v>
 	<v>
 		<i>froufrouter</i>
 		<t>aim:er</t>
@@ -25676,7 +25676,7 @@
 	<v>
 		<i>gonder</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>fit with hinges</en></xr></v>
 	<v>
 		<i>gondoler</i>
 		<t>aim:er</t>
@@ -25750,7 +25750,7 @@
 	<v>
 		<i>gourer</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>deceive; be mistaken</en></xr></v>
 	<v>
 		<i>gourmander</i>
 		<t>aim:er</t>
@@ -25761,7 +25761,7 @@
 	<v>
 		<i>gourmer</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>fit a curb chain to (a horse); strike or beat; fight</en></xr></v>
 	<v>
 		<i>goûter</i>
 		<t>aim:er</t>
@@ -25933,7 +25933,7 @@
 	<v>
 		<i>grecquer</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>set in Greek type</en></xr></v>
 	<v>
 		<i>gréer</i>
 		<t>aim:er</t>
@@ -26365,7 +26365,7 @@
 		<i>habler</i>
 		<t>aim:er</t>
 		<aspirate-h />
-	</v>
+	<xr><en>boast; brag</en></xr></v>
 	<v>
 		<i>hacher</i>
 		<t>aim:er</t>
@@ -26448,7 +26448,7 @@
 		<i>hannetonner</i>
 		<t>aim:er</t>
 		<aspirate-h />
-	</v>
+	<xr><en>hunt cockchafers</en></xr></v>
 	<v>
 		<i>hanter</i>
 		<t>aim:er</t>
@@ -26493,7 +26493,7 @@
 		<i>harder</i>
 		<t>aim:er</t>
 		<aspirate-h />
-	</v>
+	<xr><en>steer</en></xr></v>
 	<v>
 		<i>harmoniser</i>
 		<t>aim:er</t>
@@ -26569,7 +26569,7 @@
 		<i>haver</i>
 		<t>aim:er</t>
 		<aspirate-h />
-	</v>
+	<xr><en>undercut (coal)</en></xr></v>
 	<v>
 		<i>havir</i>
 		<t>fin:ir</t>
@@ -26678,7 +26678,7 @@
 		<i>herscher</i>
 		<t>aim:er</t>
 		<aspirate-h />
-	</v>
+	<xr><en>haul mine carts</en></xr></v>
 	<v>
 		<i>herser</i>
 		<t>aim:er</t>
@@ -26780,7 +26780,7 @@
 		<i>hongroyer</i>
 		<t>netto:yer</t>
 		<aspirate-h />
-	</v>
+	<xr><en>soften leather by rubbing</en></xr></v>
 	<v>
 		<i>honnir</i>
 		<t>fin:ir</t>
@@ -26836,7 +26836,7 @@
 		<i>hotter</i>
 		<t>aim:er</t>
 		<aspirate-h />
-	</v>
+	<xr><en>carry in a basket on one’s back</en></xr></v>
 	<v>
 		<i>houblonner</i>
 		<t>aim:er</t>
@@ -27553,7 +27553,7 @@
 	<v>
 		<i>indulgencier</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>grant an indulgence</en></xr></v>
 	<v>
 		<i>indurer</i>
 		<t>aim:er</t>
@@ -28394,7 +28394,7 @@
 	<v>
 		<i>iouler</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>howl</en></xr></v>
 	<v>
 		<i>iraniser</i>
 		<t>aim:er</t>
@@ -28559,7 +28559,7 @@
 	<v>
 		<i>jaffer</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>eat</en></xr></v>
 	<v>
 		<i>jaillir</i>
 		<t>fin:ir</t>
@@ -28731,7 +28731,7 @@
 	<v>
 		<i>jerker</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>dance the jerk</en></xr></v>
 	<v>
 		<i>jeter</i>
 		<t>j:eter</t>
@@ -29208,7 +29208,7 @@
 	<v>
 		<i>lantiponner</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>dawdle; dilly-dally</en></xr></v>
 	<v>
 		<i>laper</i>
 		<t>aim:er</t>
@@ -29454,7 +29454,7 @@
 	<v>
 		<i>levretter</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>hunt with a greyhound</en></xr></v>
 	<v>
 		<i>lexicaliser</i>
 		<t>aim:er</t>
@@ -29479,7 +29479,7 @@
 	<v>
 		<i>liarder</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>haggle over small amounts; skimp</en></xr></v>
 	<v>
 		<i>libeller</i>
 		<t>aim:er</t>
@@ -30289,7 +30289,7 @@
 	<v>
 		<i>maquereller</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>act as a procuress</en></xr></v>
 	<v>
 		<i>maquer</i>
 		<t>aim:er</t>
@@ -30643,7 +30643,7 @@
 	<v>
 		<i>matir</i>
 		<t>men:tir</t>
-	</v>
+	<xr><en>dull; make matte</en></xr></v>
 	<v>
 		<i>matraquer</i>
 		<t>aim:er</t>
@@ -30822,7 +30822,7 @@
 	<v>
 		<i>mégisser</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>taw (skins)</en></xr></v>
 	<v>
 		<i>mégoter</i>
 		<t>aim:er</t>
@@ -31421,7 +31421,7 @@
 	<v>
 		<i>mollarder</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>spit</en></xr></v>
 	<v>
 		<i>molletonner</i>
 		<t>aim:er</t>
@@ -31789,7 +31789,7 @@
 	<v>
 		<i>mugueter</i>
 		<t>j:eter</t>
-	</v>
+	<xr><en>court; woo</en></xr></v>
 	<v>
 		<i>muloter</i>
 		<t>aim:er</t>
@@ -32248,7 +32248,7 @@
 	<v>
 		<i>noper</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>knot</en></xr></v>
 	<v>
 		<i>nordir</i>
 		<t>fin:ir</t>
@@ -32483,7 +32483,7 @@
 	<v>
 		<i>obvenir</i>
 		<t>t:enir</t>
-	</v>
+	<xr><en>fall to; accrue to</en></xr></v>
 	<v>
 		<i>obvier</i>
 		<t>aim:er</t>
@@ -32536,7 +32536,7 @@
 	<v>
 		<i>ocrer</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>color with ochre</en></xr></v>
 	<v>
 		<i>octavier</i>
 		<t>aim:er</t>
@@ -32799,7 +32799,7 @@
 	<v>
 		<i>oringuer</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>attach an anchor buoy line</en></xr></v>
 	<v>
 		<i>ornementer</i>
 		<t>aim:er</t>
@@ -33888,7 +33888,7 @@
 	<v>
 		<i>peausser</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>form a skin</en></xr></v>
 	<v>
 		<i>pêcher</i>
 		<t>aim:er</t>
@@ -36542,7 +36542,7 @@
 	<v>
 		<i>quimper</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>capsize</en></xr></v>
 	<v>
 		<i>quintessencier</i>
 		<t>aim:er</t>
@@ -37064,7 +37064,7 @@
 	<v>
 		<i>ramager</i>
 		<t>man:ger</t>
-	</v>
+	<xr><en>warble</en></xr></v>
 	<v>
 		<i>ramailler</i>
 		<t>aim:er</t>
@@ -37075,11 +37075,11 @@
 	<v>
 		<i>ramander</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>mend (a fishing net)</en></xr></v>
 	<v>
 		<i>ramarrer</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>moor again; secure again</en></xr></v>
 	<v>
 		<i>ramasser</i>
 		<t>aim:er</t>
@@ -37888,7 +37888,7 @@
 	<v>
 		<i>rebraguetter</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>do up one's fly again</en></xr></v>
 	<v>
 		<i>rebroder</i>
 		<t>aim:er</t>
@@ -40125,7 +40125,7 @@
 	<v>
 		<i>rénetter</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>pare a hoof</en></xr></v>
 	<v>
 		<i>renfaîter</i>
 		<t>aim:er</t>
@@ -40185,7 +40185,7 @@
 	<v>
 		<i>renformir</i>
 		<t>fin:ir</t>
-	</v>
+	<xr><en>fill in (a wall with mortar)</en></xr></v>
 	<v>
 		<i>renfrogner</i>
 		<t>aim:er</t>
@@ -40343,7 +40343,7 @@
 	<v>
 		<i>rentraire</i>
 		<t>extra:ire</t>
-	</v>
+	<xr><en>darn; reweave</en></xr></v>
 	<v>
 		<i>rentrer</i>
 		<t>aim:er</t>
@@ -40396,7 +40396,7 @@
 	<v>
 		<i>renvier</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>raise the stakes</en></xr></v>
 	<v>
 		<i>renvoyer</i>
 		<t>env:oyer</t>
@@ -40876,7 +40876,7 @@
 	<v>
 		<i>resaluer</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>greet again; salute again</en></xr></v>
 	<v>
 		<i>rescinder</i>
 		<t>aim:er</t>
@@ -41006,7 +41006,7 @@
 	<v>
 		<i>ressaigner</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>bleed again</en></xr></v>
 	<v>
 		<i>ressaisir</i>
 		<t>fin:ir</t>
@@ -41971,7 +41971,7 @@
 	<v>
 		<i>rocquer</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>castle</en></xr></v>
 	<v>
 		<i>rôdailler</i>
 		<t>aim:er</t>
@@ -42066,7 +42066,7 @@
 	<v>
 		<i>ronflaguer</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>snore</en></xr></v>
 	<v>
 		<i>ronfler</i>
 		<t>aim:er</t>
@@ -42655,7 +42655,7 @@
 	<v>
 		<i>sasser</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>sift; sieve</en></xr></v>
 	<v>
 		<i>sataner</i>
 		<t>aim:er</t>
@@ -42743,7 +42743,7 @@
 	<v>
 		<i>saurer</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>smoke</en></xr></v>
 	<v>
 		<i>saurir</i>
 		<t>fin:ir</t>
@@ -42884,7 +42884,7 @@
 	<v>
 		<i>sciotter</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>saw</en></xr></v>
 	<v>
 		<i>scissionner</i>
 		<t>aim:er</t>
@@ -43126,7 +43126,7 @@
 	<v>
 		<i>sérancer</i>
 		<t>pla:cer</t>
-	</v>
+	<xr><en>hackle (flax or hemp)</en></xr></v>
 	<v>
 		<i>serfouir</i>
 		<t>fin:ir</t>
@@ -43228,7 +43228,7 @@
 	<v>
 		<i>shampooingner</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>shampoo</en></xr></v>
 	<v>
 		<i>shampouiner</i>
 		<t>aim:er</t>
@@ -43442,7 +43442,7 @@
 	<v>
 		<i>smiller</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>smile</en></xr></v>
 	<v>
 		<i>sniffer</i>
 		<t>aim:er</t>
@@ -43649,7 +43649,7 @@
 	<v>
 		<i>sorguer</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>tow</en></xr></v>
 	<v>
 		<i>sortir</i>
 		<t>men:tir</t>
@@ -43667,7 +43667,7 @@
 	<v>
 		<i>soucheter</i>
 		<t>j:eter</t>
-	</v>
+	<xr><en>mark trees for felling</en></xr></v>
 	<v>
 		<i>soucier</i>
 		<t>aim:er</t>
@@ -43944,7 +43944,7 @@
 	<v>
 		<i>soutacher</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>trim with soutache braid</en></xr></v>
 	<v>
 		<i>soutenir</i>
 		<t>t:enir</t>
@@ -44011,7 +44011,7 @@
 	<v>
 		<i>sphacéler</i>
 		<t>rév:éler</t>
-	</v>
+	<xr><en>cause to become gangrenous; become gangrenous</en></xr></v>
 	<v>
 		<i>spiraler</i>
 		<t>aim:er</t>
@@ -44176,7 +44176,7 @@
 	<v>
 		<i>stérer</i>
 		<t>réf:érer</t>
-	</v>
+	<xr><en>measure in stere units</en></xr></v>
 	<v>
 		<i>stériliser</i>
 		<t>aim:er</t>
@@ -44523,7 +44523,7 @@
 	<v>
 		<i>suifer</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>grease with tallow</en></xr></v>
 	<v>
 		<i>suiffer</i>
 		<t>aim:er</t>
@@ -45602,7 +45602,7 @@
 	<v>
 		<i>taveller</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>shingle</en></xr></v>
 	<v>
 		<i>taxer</i>
 		<t>aim:er</t>
@@ -46513,7 +46513,7 @@
 	<v>
 		<i>tranchefiler</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>sew headbands onto (a book)</en></xr></v>
 	<v>
 		<i>trancher</i>
 		<t>aim:er</t>
@@ -47056,7 +47056,7 @@
 	<v>
 		<i>trisser</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>leave; clear off</en></xr></v>
 	<v>
 		<i>triturer</i>
 		<t>aim:er</t>
@@ -48224,7 +48224,7 @@
 	<v>
 		<i>violeter</i>
 		<t>j:eter</t>
-	</v>
+	<xr><en>tint violet</en></xr></v>
 	<v>
 		<i>violoner</i>
 		<t>aim:er</t>
@@ -48358,7 +48358,7 @@
 	<v>
 		<i>vituler</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>calve</en></xr></v>
 	<v>
 		<i>vitupérer</i>
 		<t>réf:érer</t>
@@ -48657,7 +48657,7 @@
 	<v>
 		<i>yoyotter</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>act crazy</en></xr></v>
 	<v>
 		<i>zapper</i>
 		<t>aim:er</t>
