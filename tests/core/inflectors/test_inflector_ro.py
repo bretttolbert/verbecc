@@ -212,6 +212,17 @@ def test_fer_i_long_infinitive(
 
 @pytest.mark.parametrize(
     "infinitive,expected",
+    [("bărdui", "bărduire"), ("locui", "locuire")],
+)
+def test_locui_template_long_infinitive(
+    ccg: CompleteConjugator, infinitive: str, expected: str
+):
+    forms = ccg.conjugate_mood_tense(infinitive, Moods.ro.Infinitiv, Tenses.ro.Lung)
+    assert [tuple(form) for form in forms] == [(expected,)]
+
+
+@pytest.mark.parametrize(
+    "infinitive,expected",
     [("circula", "circulare"), ("alunga", "alungare")],
 )
 def test_abdic_a_long_infinitive(
