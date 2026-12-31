@@ -185,7 +185,12 @@ def test_dogori_popular_future_variants(ccg: CompleteConjugator):
 
 @pytest.mark.parametrize(
     "infinitive,expected",
-    [("retrograda", "retrogradare"), ("dansa", "dansare")],
+    [
+        ("retrograda", "retrogradare"),
+        ("dansa", "dansare"),
+        ("coregrafia", "coregrafiere"),
+        ("abrevia", "abreviere"),
+    ],
 )
 def test_dans_a_long_infinitive(
     ccg: CompleteConjugator, infinitive: str, expected: str
