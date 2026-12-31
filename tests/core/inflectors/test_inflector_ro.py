@@ -184,6 +184,28 @@ def test_dogori_popular_future_variants(ccg: CompleteConjugator):
 
 
 @pytest.mark.parametrize(
+    "mood,tense,expected",
+    [
+        (Moods.ro.Indicativ, Tenses.ro.Prezent, ["ei zuzuie", "ele zuzuie"]),
+        (Moods.ro.Indicativ, Tenses.ro.Imperfect, ["ei zuzuiau", "ele zuzuiau"]),
+        (Moods.ro.Indicativ, Tenses.ro.PerfectSimplu, ["ei zuzuiră", "ele zuzuiră"]),
+        (Moods.ro.Indicativ, Tenses.ro.MaiMultCaPerfect, ["ei zuzuiseră", "ele zuzuiseră"]),
+        (Moods.ro.Conjunctiv, Tenses.ro.Prezent, ["ei să zuzuie", "ele să zuzuie"]),
+    ],
+)
+def test_zuzui_consensus_third_person_plural_forms(
+    ccg: CompleteConjugator, mood: Mood, tense: Tense, expected: list[str]
+):
+    forms = ccg.conjugate_mood_tense("zuzui", mood, tense)
+    assert [form[0] for form in forms[-2:]] == expected
+
+
+def test_zuzui_consensus_long_infinitive(ccg: CompleteConjugator):
+    forms = ccg.conjugate_mood_tense("zuzui", Moods.ro.Infinitiv, Tenses.ro.Lung)
+    assert [form[0] for form in forms] == ["zuzuire"]
+
+
+@pytest.mark.parametrize(
     "infinitive,expected",
     [
         ("retrograda", "retrogradare"),
