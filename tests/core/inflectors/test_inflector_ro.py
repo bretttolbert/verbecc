@@ -201,6 +201,17 @@ def test_dans_a_long_infinitive(
 
 @pytest.mark.parametrize(
     "infinitive,expected",
+    [("educa", "educare"), ("abdica", "abdicare")],
+)
+def test_abdic_a_long_infinitive(
+    ccg: CompleteConjugator, infinitive: str, expected: str
+):
+    forms = ccg.conjugate_mood_tense(infinitive, Moods.ro.Infinitiv, Tenses.ro.Lung)
+    assert [tuple(form) for form in forms] == [(expected,)]
+
+
+@pytest.mark.parametrize(
+    "infinitive,expected",
     [("aboli", "abolire"), ("obârși", "obârșire")],
 )
 def test_fer_i_long_infinitive(
