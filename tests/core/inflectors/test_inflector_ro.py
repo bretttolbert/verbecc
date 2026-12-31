@@ -200,6 +200,19 @@ def test_dans_a_long_infinitive(
 
 
 @pytest.mark.parametrize(
+    "infinitive",
+    [
+        "afla", "bosumfla", "consacra", "contempla", "continua", "dezumfla",
+        "insufla", "intra", "izafla", "mustra", "reafla", "răsufla", "sufla",
+        "umbla", "umfla", "urla",
+    ],
+)
+def test_afla_a_long_infinitive(ccg: CompleteConjugator, infinitive: str):
+    forms = ccg.conjugate_mood_tense(infinitive, Moods.ro.Infinitiv, Tenses.ro.Lung)
+    assert [tuple(form) for form in forms] == [(infinitive.removesuffix("a") + "are",)]
+
+
+@pytest.mark.parametrize(
     "infinitive,expected",
     [("aboli", "abolire"), ("obârși", "obârșire")],
 )
