@@ -440,6 +440,81 @@
 	</Participiu>
 </template>
 
+<template name="săbi:a">
+	<Indicativ>
+		<prezent>
+			<p><i>ez</i></p>
+			<p><i>ezi</i></p>
+			<p><i>ază</i></p>
+			<p><i>em</i></p>
+			<p><i>aţi</i></p>
+			<p><i>ază</i></p>
+		</prezent>
+		<imperfect>
+			<p><i>am</i></p>
+			<p><i>ai</i></p>
+			<p><i>a</i></p>
+			<p><i>am</i></p>
+			<p><i>aţi</i></p>
+			<p><i>au</i></p>
+		</imperfect>
+		<perfect-simplu>
+			<p><i>ai</i></p>
+			<p><i>ași</i></p>
+			<p><i>e</i></p>
+			<p><i>arăm</i></p>
+			<p><i>arăţi</i></p>
+			<p><i>ară</i></p>
+		</perfect-simplu>
+		<mai-mult-ca-perfect>
+			<p><i>asem</i></p>
+			<p><i>aseși</i></p>
+			<p><i>ase</i></p>
+			<p><i>aserăm</i></p>
+			<p><i>aserăţi</i></p>
+			<p><i>aseră</i></p>
+		</mai-mult-ca-perfect>
+	</Indicativ>
+	<Conjunctiv>
+		<prezent>
+			<p><i>ez</i></p>
+			<p><i>ezi</i></p>
+			<p><i>eze</i></p>
+			<p><i>em</i></p>
+			<p><i>aţi</i></p>
+			<p><i>eze</i></p>
+		</prezent>
+	</Conjunctiv>
+	<Infinitiv>
+		<afirmativ>
+			<p><i>a</i></p>
+		</afirmativ>
+		<lung>
+			<p><i>ere</i></p>
+		</lung>
+	</Infinitiv>
+	<Imperativ>
+		<imperativ>
+			<p><i>ază</i></p>
+			<p><i>aţi</i></p>
+		</imperativ>
+		<negativ>
+			<p><i>a</i></p>
+			<p><i>aţi</i></p>
+		</negativ>
+	</Imperativ>
+	<Gerunziu>
+		<gerunziu>
+			<p><i>ind</i></p>
+		</gerunziu>
+	</Gerunziu>
+	<Participiu>
+		<participiu>
+			<p><i>at</i></p>
+		</participiu>
+	</Participiu>
+</template>
+
 <template name="do:rmi">
 	<Indicativ>
 		<prezent>
