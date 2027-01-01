@@ -2177,6 +2177,81 @@
 	</Participiu>
 </template>
 
+<template name="hidroplan:a">
+	<Indicativ>
+		<prezent>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+			<p><i>ează</i></p>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+			<p><i>ează</i></p>
+		</prezent>
+		<imperfect>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+			<p><i>a</i></p>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+			<p><i>au</i></p>
+		</imperfect>
+		<perfect-simplu>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+			<p><i>ă</i></p>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+			<p><i>ară</i></p>
+		</perfect-simplu>
+		<mai-mult-ca-perfect>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+			<p><i>ase</i></p>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+			<p><i>aseră</i></p>
+		</mai-mult-ca-perfect>
+		</Indicativ>
+	<Conjunctiv>
+		<prezent>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+			<p><i>eze</i></p>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+			<p><i>eze</i></p>
+		</prezent>
+		</Conjunctiv>
+	<Infinitiv>
+		<afirmativ>
+			<p><i>a</i></p>
+		</afirmativ>
+		<lung>
+			<p><i>are</i></p>
+		</lung>
+	</Infinitiv>
+	<Imperativ>
+		<imperativ>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+		</imperativ>
+		<negativ>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+		</negativ>
+	</Imperativ>
+	<Gerunziu>
+		<gerunziu>
+			<p><i>ând</i></p>
+		</gerunziu>
+	</Gerunziu>
+	<Participiu>
+		<participiu>
+			<p><i>at</i></p>
+		</participiu>
+	</Participiu>
+</template>
+
 <template name="able:ga">
 	<Indicativ>
 		<prezent>

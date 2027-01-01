@@ -206,6 +206,28 @@ def test_zuzui_consensus_long_infinitive(ccg: CompleteConjugator):
 
 
 @pytest.mark.parametrize(
+    "mood,tense,expected",
+    [
+        (Moods.ro.Indicativ, Tenses.ro.Prezent, "hidroplanează"),
+        (Moods.ro.Indicativ, Tenses.ro.Imperfect, "hidroplanau"),
+        (Moods.ro.Indicativ, Tenses.ro.PerfectSimplu, "hidroplanară"),
+        (Moods.ro.Indicativ, Tenses.ro.MaiMultCaPerfect, "hidroplanaseră"),
+        (Moods.ro.Conjunctiv, Tenses.ro.Prezent, "să hidroplaneze"),
+    ],
+)
+def test_hidroplana_consensus_third_person_plural_forms(
+    ccg: CompleteConjugator, mood: Mood, tense: Tense, expected: str
+):
+    forms = ccg.conjugate_mood_tense("hidroplana", mood, tense)
+    assert [form[0] for form in forms[-2:]] == [f"ei {expected}", f"ele {expected}"]
+
+
+def test_hidroplana_consensus_long_infinitive(ccg: CompleteConjugator):
+    forms = ccg.conjugate_mood_tense("hidroplana", Moods.ro.Infinitiv, Tenses.ro.Lung)
+    assert [form[0] for form in forms] == ["hidroplanare"]
+
+
+@pytest.mark.parametrize(
     "infinitive,expected",
     [
         ("retrograda", "retrogradare"),
