@@ -5417,6 +5417,81 @@
 	</Participiu>
 </template>
 
+<template name="zuzui:">
+	<Indicativ>
+		<prezent>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+			<p><i>e</i></p>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+			<p><i>e</i></p>
+		</prezent>
+		<imperfect>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+			<p><i>a</i></p>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+			<p><i>au</i></p>
+		</imperfect>
+		<perfect-simplu>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+			<p><i/></p>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+			<p><i>ră</i></p>
+		</perfect-simplu>
+		<mai-mult-ca-perfect>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+			<p><i>se</i></p>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+			<p><i>seră</i></p>
+		</mai-mult-ca-perfect>
+	</Indicativ>
+	<Conjunctiv>
+		<prezent>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+			<p><i>e</i></p>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+			<p><i>e</i></p>
+		</prezent>
+	</Conjunctiv>
+	<Infinitiv>
+		<afirmativ>
+			<p><i/></p>
+		</afirmativ>
+		<lung>
+			<p><i>re</i></p>
+		</lung>
+	</Infinitiv>
+	<Imperativ>
+		<imperativ>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+		</imperativ>
+		<negativ>
+			<p><i>-</i></p>
+			<p><i>-</i></p>
+		</negativ>
+	</Imperativ>
+	<Gerunziu>
+		<gerunziu>
+			<p><i>nd</i></p>
+		</gerunziu>
+	</Gerunziu>
+	<Participiu>
+		<participiu>
+			<p><i>t</i></p>
+		</participiu>
+	</Participiu>
+</template>
+
 <template name="calcifi:a">
 	<Indicativ>
 		<prezent>
