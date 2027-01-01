@@ -4491,7 +4491,7 @@
 	<v>
 		<i>biloquer</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>bilocate</en></xr></v>
 	<v>
 		<i>biner</i>
 		<t>aim:er</t>
@@ -5992,7 +5992,7 @@
 	<v>
 		<i>cadmier</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>cadmium-plate</en></xr></v>
 	<v>
 		<i>cadrer</i>
 		<t>aim:er</t>
@@ -6658,7 +6658,7 @@
 	<v>
 		<i>carmer</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>calm</en></xr></v>
 	<v>
 		<i>carminer</i>
 		<t>aim:er</t>
@@ -30243,7 +30243,7 @@
 	<v>
 		<i>manoquer</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>bundle tobacco leaves</en></xr></v>
 	<v>
 		<i>manquer</i>
 		<t>aim:er</t>
@@ -41802,7 +41802,7 @@
 	<v>
 		<i>riffauder</i>
 		<t>aim:er</t>
-	</v>
+	<xr><en>rummage</en></xr></v>
 	<v>
 		<i>rifler</i>
 		<t>aim:er</t>
