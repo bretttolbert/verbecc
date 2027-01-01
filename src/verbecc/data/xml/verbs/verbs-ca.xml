@@ -6230,7 +6230,7 @@
 	<v>
 		<i>atarterar</i>
 		<t>cant:ar</t>
-	</v>
+	<xr><en>cover with scree</en></xr></v>
 	<v>
 		<i>atavellar</i>
 		<t>cant:ar</t>
@@ -39109,7 +39109,7 @@
 	<v>
 		<i>hajar</i>
 		<t>enve:jar</t>
-	</v>
+	<xr><en>eat</en></xr></v>
 	<v>
 		<i>halar</i>
 		<t>cant:ar</t>
@@ -51999,7 +51999,7 @@
 	<v>
 		<i>repeuar</i>
 		<t>cant:ar</t>
-	</v>
+	<xr><en>support</en></xr></v>
 	<v>
 		<i>repicar</i>
 		<t>tren:car</t>
