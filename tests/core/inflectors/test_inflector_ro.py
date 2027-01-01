@@ -222,6 +222,17 @@ def test_abdic_a_long_infinitive(
 
 
 @pytest.mark.parametrize(
+    "infinitive,expected",
+    [("încheia", "încheiere"), ("descheia", "descheiere")],
+)
+def test_deschei_a_long_infinitive(
+    ccg: CompleteConjugator, infinitive: str, expected: str
+):
+    forms = ccg.conjugate_mood_tense(infinitive, Moods.ro.Infinitiv, Tenses.ro.Lung)
+    assert [tuple(form) for form in forms] == [(expected,)]
+
+
+@pytest.mark.parametrize(
     "tense,expected",
     [
         (
