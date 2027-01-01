@@ -200,6 +200,63 @@ def test_dans_a_long_infinitive(
 
 
 @pytest.mark.parametrize(
+    "mood,tense,expected",
+    [
+        (
+            Moods.ro.Indicativ,
+            Tenses.ro.Prezent,
+            [
+                "eu săbiez", "tu săbiezi", "el săbiază", "ea săbiază",
+                "noi săbiem", "voi săbiaţi", "ei săbiază", "ele săbiază",
+            ],
+        ),
+        (
+            Moods.ro.Conjunctiv,
+            Tenses.ro.Prezent,
+            [
+                "eu să săbiez", "tu să săbiezi", "el să săbieze", "ea să săbieze",
+                "noi să săbiem", "voi să săbiaţi", "ei să săbieze", "ele să săbieze",
+            ],
+        ),
+        (
+            Moods.ro.Indicativ,
+            Tenses.ro.PerfectSimplu,
+            [
+                "eu săbiai", "tu săbiași", "el săbie", "ea săbie",
+                "noi săbiarăm", "voi săbiarăţi", "ei săbiară", "ele săbiară",
+            ],
+        ),
+        (Moods.ro.Imperativ, Tenses.ro.Imperativ, ["săbiază", "săbiaţi"]),
+        (Moods.ro.Gerunziu, Tenses.ro.Gerunziu, ["săbiind"]),
+        (Moods.ro.Infinitiv, Tenses.ro.Lung, ["săbiere"]),
+    ],
+)
+def test_sabia_template_consensus_forms(
+    ccg: CompleteConjugator, mood: Mood, tense: Tense, expected: list[str]
+):
+    forms = ccg.conjugate_mood_tense("săbia", mood, tense)
+    assert [form[0] for form in forms] == expected
+
+
+def test_sabia_template_compound_and_dansa_forms(ccg: CompleteConjugator):
+    popular_future = ccg.conjugate_mood_tense(
+        "săbia", Moods.ro.Indicativ, Tenses.ro.Viitor1Popular
+    )
+    assert [form[0] for form in popular_future] == [
+        "eu o să săbiez", "tu o să săbiezi", "el o să săbieze", "ea o să săbieze",
+        "noi o să săbiem", "voi o să săbiaţi", "ei o să săbieze", "ele o să săbieze",
+    ]
+
+    dansa_present = ccg.conjugate_mood_tense("dansa", Moods.ro.Indicativ, Tenses.ro.Prezent)
+    assert [form[0] for form in dansa_present] == [
+        "eu dansez", "tu dansezi", "el dansează", "ea dansează",
+        "noi dansăm", "voi dansaţi", "ei dansează", "ele dansează",
+    ]
+    assert ccg.conjugate_mood_tense("dansa", Moods.ro.Gerunziu, Tenses.ro.Gerunziu)[0][0] == "dansând"
+    assert ccg.conjugate_mood_tense("dansa", Moods.ro.Infinitiv, Tenses.ro.Lung)[0][0] == "dansare"
+
+
+@pytest.mark.parametrize(
     "infinitive,expected",
     [("aboli", "abolire"), ("obârși", "obârșire")],
 )
