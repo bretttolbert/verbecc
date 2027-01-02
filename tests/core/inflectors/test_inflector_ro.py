@@ -206,6 +206,15 @@ def test_zuzui_consensus_long_infinitive(ccg: CompleteConjugator):
 
 
 @pytest.mark.parametrize(
+    "infinitive,expected",
+    [("cosorî", "cosorâre"), ("amărî", "amărâre")],
+)
+def test_ur_î_template_long_infinitive(ccg: CompleteConjugator, infinitive: str, expected: str):
+    forms = ccg.conjugate_mood_tense(infinitive, Moods.ro.Infinitiv, Tenses.ro.Lung)
+    assert [tuple(form) for form in forms] == [(expected,)]
+
+
+@pytest.mark.parametrize(
     "mood,tense,expected",
     [
         (Moods.ro.Indicativ, Tenses.ro.Prezent, "hidroplanează"),
